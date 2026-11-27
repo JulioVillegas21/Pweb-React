@@ -99,3 +99,14 @@ export function deleteCategory(id) {
 export function getStats() {
     return pedir('/stats');
 }
+
+// Métricas de ventas (solo admin): resumen, más vendidos, menos stock, por categoría, etc.
+export function getSalesStats() {
+    return pedir('/stats/sales');
+}
+
+// ---------- Formato ----------
+// 1681299 → "$1.681.299"
+export function formatoPrecio(numero) {
+    return '$' + Number(numero).toLocaleString('es-AR');
+}

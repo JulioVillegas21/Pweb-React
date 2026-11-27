@@ -7,6 +7,7 @@ const opciones = [
     { ruta: '/', texto: 'Inicio', icono: '🏠' },
     { ruta: '/products', texto: 'Productos', icono: '📦' },
     { ruta: '/categories', texto: 'Categorías', icono: '🏷️' },
+    { ruta: '/sales', texto: 'Ventas', icono: '📈' },
 ];
 
 // Menú lateral con la navegación de la app.
