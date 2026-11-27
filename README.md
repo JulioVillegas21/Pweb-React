@@ -26,17 +26,35 @@ npm run dev            # abre en http://localhost:5173
 - Si el token vence (2 h por defecto) o la API responde 401, se cierra la sesión y vuelve al login.
 - "Cerrar sesión" (abajo en el menú) borra el token.
 
+## Usuarios de prueba
+
+Vienen cargados en la `database.db` de ProgWeb (si no están, correr `npm run seed-users` allá):
+
+| Email | Contraseña | Rol |
+|---|---|---|
+| dashboard@miecommerce.com | admin123 | admin |
+| vendedor@miecommerce.com | admin123 | admin |
+| cliente@miecommerce.com | cliente123 | consumer (el dashboard no lo deja entrar) |
+
+## Categorías
+
+- `/categories`: listado con la foto de cada categoría. Click en una para editarla.
+- `/categories/:id`: cambiar nombre y foto (`PUT /api/categories/:id`) o eliminarla (`DELETE`).
+  La API no deja eliminar una categoría que todavía tiene productos y se muestra ese aviso.
+- `/categories/new`: alta de categoría (`POST /api/categories`).
+- La foto puede ser una URL (`https://...`) o una ruta del servidor Express (`/images/Bebidas.png`).
+
 ## Estructura
 
 ```
 src/
 ├── assets/          imágenes, íconos
-├── components/      componentes reutilizables (Layout, Sidebar, Header, ProductForm, RutaProtegida)
+├── components/      componentes reutilizables (Layout, Sidebar, Header, ProductForm, CategoryForm, RutaProtegida)
 ├── pages/           una carpeta por página (componente .jsx + su .css)
 │   ├── Login/
 │   ├── Home/
 │   ├── Products/ProductsList, ProductView, ProductNew
-│   ├── Categories/CategoriesList
+│   ├── Categories/CategoriesList, CategoryView, CategoryNew
 │   ├── Profile/
 │   └── NotFound/
 ├── utils/api.js     funciones fetch para hablar con la API Rest

@@ -15,6 +15,11 @@ export function urlImagen(ruta) {
     return ruta.startsWith('http') ? ruta : `${SERVER_URL}${ruta}`;
 }
 
+// Los íconos de Express (/images/...) son chicos y blancos; una foto (http...) ocupa todo el círculo
+export function claseFoto(ruta) {
+    return ruta && ruta.startsWith('http') ? 'foto-completa' : 'foto-icono';
+}
+
 // Función base: hace el fetch, manda el token JWT y convierte la respuesta a JSON
 async function pedir(ruta, opciones = {}) {
     const token = getToken();
@@ -71,6 +76,23 @@ export function updateProduct(id, producto) {
 // ---------- Categorías ----------
 export function getCategories() {
     return pedir('/categories');
+}
+
+export function getCategory(id) {
+    return pedir(`/categories/${id}`);
+}
+
+export function createCategory(categoria) {
+    return pedir('/categories', { method: 'POST', body: JSON.stringify(categoria) });
+}
+
+export function updateCategory(id, categoria) {
+    return pedir(`/categories/${id}`, { method: 'PUT', body: JSON.stringify(categoria) });
+}
+
+// La API no deja borrar una categoría que todavía tiene productos (responde 409)
+export function deleteCategory(id) {
+    return pedir(`/categories/${id}`, { method: 'DELETE' });
 }
 
 // ---------- Estadísticas (cantidad de productos y categorías) ----------

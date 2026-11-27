@@ -13,7 +13,13 @@
     align-items: center;
     gap: 6px;
     padding: 20px 16px;
+    height: 100%;
     text-align: center;
+    transition: outline 0.1s;
+}
+
+.categoria:hover {
+    outline: 2px solid var(--color-primario);
 }
 
 /* Los íconos de categoría de la app Express son blancos: los mostramos sobre el mismo fondo oscuro de su barra */
@@ -27,7 +33,11 @@
     background: #111827;
 }
 
-.categoria-foto img {
+.categoria-foto {
+    overflow: hidden;
+}
+
+.categoria-foto .foto-icono {
     width: 52px;
     height: 52px;
     object-fit: contain;
@@ -36,4 +46,11 @@
 .categoria-id {
     color: var(--color-gris);
     font-size: 13px;
+}
+
+.categoria-editar {
+    margin-top: 6px;
+    color: var(--color-primario);
+    font-size: 13px;
+    font-weight: 600;
 }
