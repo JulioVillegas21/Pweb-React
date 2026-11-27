@@ -1,157 +1,195 @@
 /* =====================================================================
-   Presentación (/presentacion) — tema oscuro tipo slide.
+   Presentación (/presentacion) — estilo sobrio, inspirado en apple.com:
+   fondo gris claro, superficies blancas, tipografía del sistema y un solo color de acento.
    Todas las clases empiezan con "pres-" para no chocar con el dashboard.
    ===================================================================== */
 
 .pres {
-    --pres-fondo: #0b1120;
-    --pres-superficie: rgba(255, 255, 255, 0.04);
-    --pres-superficie-2: rgba(255, 255, 255, 0.07);
-    --pres-borde: rgba(255, 255, 255, 0.09);
-    --pres-texto: #e5e7eb;
-    --pres-texto-suave: #94a3b8;
-    --pres-acento: #10b981;
-    --pres-acento-claro: #34d399;
-    --pres-marca: #44c79a;
-    --pres-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    --pres-fondo: #f5f5f7;
+    --pres-superficie: #ffffff;
+    --pres-texto: #1d1d1f;
+    --pres-texto-2: #424245;
+    --pres-texto-3: #6e6e73;
+    --pres-texto-4: #86868b;
+    --pres-borde: rgba(0, 0, 0, 0.08);
+    --pres-linea: #d2d2d7;
+    --pres-azul: #0071e3;
+    --pres-azul-hover: #0077ed;
+    --pres-azul-suave: rgba(0, 113, 227, 0.08);
+    --pres-sombra: 0 2px 6px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+    --pres-sombra-alta: 0 4px 12px rgba(0, 0, 0, 0.06), 0 20px 48px rgba(0, 0, 0, 0.1);
+    --pres-fuente: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Inter, sans-serif;
+    --pres-mono: 'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace;
+    --pres-curva: cubic-bezier(0.28, 0.11, 0.32, 1); /* la curva de animación que usa apple.com */
 
     position: fixed;
     inset: 0;
     overflow: auto;
     color: var(--pres-texto);
-    background:
-        radial-gradient(1200px 600px at 10% -10%, rgba(16, 185, 129, 0.16), transparent 60%),
-        radial-gradient(900px 500px at 110% 110%, rgba(56, 189, 248, 0.1), transparent 60%),
-        var(--pres-fondo);
-    font-family: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+    background: var(--pres-fondo);
+    font-family: var(--pres-fuente);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
 }
 
-/* Barras de scroll oscuras (código, pestañas, panel) */
 .pres,
 .pres * {
-    scrollbar-color: #334155 transparent;
+    scrollbar-color: #c7c7cc transparent;
     scrollbar-width: thin;
 }
 
 .pres button {
     font: inherit;
     color: inherit;
+    letter-spacing: inherit;
 }
 
 .pres button:focus-visible {
-    outline: 2px solid var(--pres-acento-claro);
+    outline: 2px solid var(--pres-azul);
     outline-offset: 2px;
 }
 
+.pres-icono {
+    flex-shrink: 0;
+}
+
 .pres kbd {
-    padding: 1px 7px;
-    border: 1px solid var(--pres-borde);
-    border-bottom-width: 2px;
-    border-radius: 6px;
-    background: var(--pres-superficie-2);
-    font-family: var(--pres-mono);
+    padding: 1px 6px;
+    border: 1px solid var(--pres-linea);
+    border-radius: 5px;
+    background: var(--pres-superficie);
+    color: var(--pres-texto-2);
+    font-family: var(--pres-fuente);
     font-size: 12px;
 }
 
 /* ---------- Botones ---------- */
 .pres-boton {
-    padding: 9px 16px;
-    border: 1px solid var(--pres-borde);
-    border-radius: 12px;
-    background: var(--pres-superficie-2);
-    font-size: 14px;
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 980px; /* píldora */
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--pres-texto) !important;
+    font-size: 15px;
+    font-weight: 500;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    transition: background 0.2s;
 }
 
 .pres-boton:hover {
-    border-color: rgba(52, 211, 153, 0.5);
-    background: rgba(16, 185, 129, 0.12);
-}
-
-.pres-boton:active {
-    transform: scale(0.97);
+    background: rgba(0, 0, 0, 0.08);
 }
 
 .pres-boton-principal {
-    border-color: var(--pres-acento);
-    background: var(--pres-acento);
-    color: #04261b !important;
+    background: var(--pres-azul);
+    color: #fff !important;
 }
 
 .pres-boton-principal:hover {
-    background: var(--pres-acento-claro);
+    background: var(--pres-azul-hover);
 }
 
-.pres-boton-activo {
-    border-color: var(--pres-acento);
-    color: var(--pres-acento-claro) !important;
+.pres-enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--pres-azul) !important;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.pres-enlace:hover {
+    text-decoration: underline;
+}
+
+.pres-boton-icono {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--pres-texto) !important;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.pres-boton-icono:hover {
+    background: rgba(0, 0, 0, 0.09);
+}
+
+.pres-sobretitulo {
+    margin: 0;
+    color: var(--pres-texto-3);
+    font-size: 15px;
+    font-weight: 500;
 }
 
 /* ---------- Portada ---------- */
 .pres-portada {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 40px;
-    max-width: 1100px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 56px 24px 40px;
+    padding: 96px 24px 56px;
+}
+
+.pres-portada-cabecera {
     text-align: center;
+    animation: pres-aparecer 0.9s var(--pres-curva) both;
 }
 
-.pres-sobretitulo {
-    margin: 0 0 8px;
-    color: var(--pres-acento-claro);
-    font-size: 14px;
+.pres-titular {
+    text-wrap: balance;
+    margin: 10px 0 0;
+    font-size: clamp(44px, 7vw, 80px);
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.pres-logo-grande {
-    margin: 0;
-    color: var(--pres-marca);
-    font-size: clamp(48px, 8vw, 84px);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-}
-
-.pres-logo-grande strong {
-    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
 }
 
 .pres-bajada {
-    margin: 8px 0 20px;
-    color: var(--pres-texto-suave);
-    font-size: 20px;
+    max-width: 680px;
+    text-wrap: balance;
+    margin: 18px auto 0;
+    color: var(--pres-texto-3);
+    font-size: clamp(19px, 2vw, 24px);
+    line-height: 1.35;
 }
 
 .pres-tecnologias {
+    margin: 22px 0 0;
+    color: var(--pres-texto-4);
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.pres-portada-acciones {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    align-items: center;
+    gap: 28px;
+    margin-top: 32px;
 }
 
-.pres-tecnologias li {
-    padding: 4px 12px;
-    border: 1px solid var(--pres-borde);
-    border-radius: 999px;
-    background: var(--pres-superficie);
-    color: var(--pres-texto-suave);
-    font-size: 13px;
+.pres-portada-acciones .pres-boton {
+    padding: 12px 26px;
+    font-size: 17px;
 }
 
 .pres-flujos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 16px;
-    width: 100%;
+    gap: 20px;
+    margin-top: 72px;
 }
 
 .pres-flujo-card {
@@ -160,90 +198,92 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
-    padding: 22px;
-    border: 1px solid var(--pres-borde);
+    padding: 28px;
+    border: none;
     border-radius: 18px;
     background: var(--pres-superficie);
+    box-shadow: var(--pres-sombra);
     text-align: left;
     cursor: pointer;
-    transition: transform 0.2s, border-color 0.2s, background 0.2s;
-    animation: pres-aparecer 0.5s both;
-    animation-delay: calc(var(--i) * 70ms);
+    transition: transform 0.4s var(--pres-curva), box-shadow 0.4s var(--pres-curva);
+    animation: pres-aparecer 0.8s var(--pres-curva) both;
+    animation-delay: calc(150ms + var(--i) * 60ms);
 }
 
 .pres-flujo-card:hover {
-    border-color: rgba(52, 211, 153, 0.55);
-    background: rgba(16, 185, 129, 0.08);
-    transform: translateY(-3px);
+    box-shadow: var(--pres-sombra-alta);
+    transform: scale(1.015);
 }
 
-.pres-flujo-card strong {
-    font-size: 18px;
+.pres-flujo-icono {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: var(--pres-fondo);
+    color: var(--pres-texto);
 }
 
 .pres-flujo-numero {
     position: absolute;
-    top: 16px;
-    right: 18px;
-    color: var(--pres-texto-suave);
-    font-family: var(--pres-mono);
+    top: 28px;
+    right: 28px;
+    color: var(--pres-texto-4);
     font-size: 13px;
+    font-variant-numeric: tabular-nums;
 }
 
-.pres-flujo-icono {
-    font-size: 30px;
+.pres-flujo-card strong {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
 }
 
 .pres-flujo-sub {
-    color: var(--pres-texto-suave);
-    font-family: var(--pres-mono);
-    font-size: 13px;
+    color: var(--pres-texto-3);
+    font-size: 14px;
 }
 
 .pres-flujo-pasos {
-    margin-top: 6px;
-    color: var(--pres-acento-claro);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.pres-portada-pie {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
-}
-
-.pres-portada-pie .pres-boton {
-    padding: 12px 26px;
-    font-size: 16px;
+    gap: 2px;
+    margin-top: 12px;
+    color: var(--pres-azul);
+    font-size: 15px;
 }
 
 .pres-atajos {
-    flex-basis: 100%;
-    margin: 6px 0 0;
-    color: var(--pres-texto-suave);
+    margin: 48px 0 0;
+    color: var(--pres-texto-4);
     font-size: 13px;
+    text-align: center;
 }
 
 /* ---------- Escena (un flujo) ---------- */
 .pres-escena {
     display: grid;
     grid-template-columns: minmax(0, 1fr); /* deja que el contenido se achique en pantallas chicas */
-    grid-template-rows: auto auto minmax(280px, 1fr) auto auto;
+    grid-template-rows: auto auto minmax(260px, 1fr) auto auto;
     min-height: 100vh;
 }
 
+/* Barra superior translúcida (como la navegación de apple.com) */
 .pres-barra {
-    min-width: 0;
+    position: sticky;
+    top: 0;
+    z-index: 5;
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 12px 24px;
+    gap: 20px;
+    min-width: 0;
+    padding: 10px 24px;
     border-bottom: 1px solid var(--pres-borde);
-    background: rgba(11, 17, 32, 0.7);
-    backdrop-filter: blur(8px);
+    background: rgba(245, 245, 247, 0.8);
+    backdrop-filter: saturate(180%) blur(20px);
 }
 
 .pres-logo {
@@ -251,73 +291,52 @@
     padding: 0;
     border: none;
     background: none;
-    color: var(--pres-marca) !important;
-    font-size: 22px;
+    font-size: 17px !important;
+    font-weight: 600;
     cursor: pointer;
 }
 
-.pres-logo strong {
-    font-weight: 900;
-}
-
-.pres-pestanias {
+/* Control segmentado */
+.pres-segmentos {
+    display: flex;
+    gap: 2px;
     min-width: 0;
-    display: flex;
-    flex: 1;
-    gap: 6px;
+    margin: 0 auto;
+    padding: 2px;
     overflow-x: auto;
+    border-radius: 9px;
+    background: rgba(118, 118, 128, 0.12);
 }
 
-.pres-pestania {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+.pres-segmento {
     flex-shrink: 0;
-    padding: 7px 12px;
-    border: 1px solid transparent;
-    border-radius: 10px;
+    padding: 5px 14px;
+    border: none;
+    border-radius: 7px;
     background: none;
-    color: var(--pres-texto-suave) !important;
+    color: var(--pres-texto-2) !important;
     font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
 }
 
-.pres-pestania:hover {
-    background: var(--pres-superficie-2);
-}
-
-.pres-pestania-activa {
-    border-color: rgba(52, 211, 153, 0.4);
-    background: rgba(16, 185, 129, 0.12);
+.pres-segmento-activo {
+    background: var(--pres-superficie);
     color: var(--pres-texto) !important;
-}
-
-.pres-boton-play {
-    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
 }
 
 .pres-titulo-flujo {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 22px 32px 6px;
-}
-
-.pres-titulo-icono {
-    font-size: 40px;
+    padding: 40px 40px 8px;
+    animation: pres-aparecer 0.6s var(--pres-curva) both;
 }
 
 .pres-titulo-flujo h1 {
-    margin: 0;
-    font-size: clamp(24px, 3vw, 34px);
-    letter-spacing: -0.02em;
-}
-
-.pres-titulo-flujo p {
-    margin: 2px 0 0;
-    color: var(--pres-acento-claro);
-    font-family: var(--pres-mono);
-    font-size: 14px;
+    margin: 4px 0 0;
+    font-size: clamp(30px, 3.6vw, 44px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
 }
 
 /* ---------- Diagrama de carriles ---------- */
@@ -325,73 +344,76 @@
     position: relative;
     display: grid;
     grid-template-columns: repeat(var(--carriles), 1fr);
-    margin: 12px 24px;
+    margin: 20px 32px 16px;
 }
 
 .pres-carril {
-    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0 5px;
+    min-width: 0;
+    padding: 0 6px;
 }
 
 .pres-carril-cabeza {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
     width: 100%;
-    padding: 12px 6px;
-    border: 1px solid var(--pres-borde);
+    padding: 16px 8px 14px;
     border-radius: 14px;
     background: var(--pres-superficie);
+    color: var(--pres-texto-4);
     text-align: center;
-    opacity: 0.45;
-    transition: opacity 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: color 0.5s var(--pres-curva), box-shadow 0.5s var(--pres-curva), transform 0.5s var(--pres-curva);
 }
 
 .pres-carril-cabeza strong {
     max-width: 100%;
     overflow: hidden;
+    color: var(--pres-texto-3);
     font-size: 14px;
+    font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
+    transition: color 0.5s;
 }
 
 .pres-carril-cabeza span:last-child {
-    color: var(--pres-texto-suave);
     font-size: 11px;
 }
 
 .pres-carril-icono {
-    font-size: 24px;
+    display: grid;
+    place-items: center;
+    height: 26px;
+    margin-bottom: 2px;
 }
 
-.pres-carril-visitado .pres-carril-cabeza {
-    opacity: 0.75;
+.pres-carril-visitado .pres-carril-cabeza strong {
+    color: var(--pres-texto);
 }
 
 .pres-carril-activo .pres-carril-cabeza {
-    border-color: var(--pres-acento);
-    background: rgba(16, 185, 129, 0.12);
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12), 0 8px 30px rgba(16, 185, 129, 0.25);
-    opacity: 1;
-    transform: translateY(-3px);
+    color: var(--pres-azul);
+    box-shadow: var(--pres-sombra-alta);
+    transform: translateY(-4px);
+}
+
+.pres-carril-activo .pres-carril-cabeza strong {
+    color: var(--pres-texto);
 }
 
 .pres-carril-linea {
     flex: 1;
-    width: 2px;
-    margin-top: 8px;
-    background: repeating-linear-gradient(to bottom, rgba(148, 163, 184, 0.35) 0 6px, transparent 6px 12px);
+    width: 1px;
+    margin-top: 12px;
+    background: var(--pres-linea);
 }
 
-.pres-carril-activo .pres-carril-linea {
-    background: repeating-linear-gradient(to bottom, rgba(52, 211, 153, 0.8) 0 6px, transparent 6px 12px);
-}
-
-/* Capa del recorrido (flecha + paquete) a la altura de las líneas */
+/* Capa del recorrido (flecha + paquete) */
 .pres-recorrido {
     position: absolute;
     inset: 0;
@@ -401,34 +423,33 @@
 .pres-flecha {
     position: absolute;
     top: 62%;
-    height: 3px;
-    border-radius: 3px;
-    background: linear-gradient(90deg, rgba(52, 211, 153, 0.15), var(--pres-acento-claro));
+    height: 2px;
+    border-radius: 2px;
+    background: var(--pres-azul);
     transform-origin: left center;
-    animation: pres-crecer 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+    animation: pres-crecer 0.9s var(--pres-curva) both;
 }
 
 .pres-flecha::after {
     content: '';
     position: absolute;
     top: 50%;
-    right: -2px;
-    border: 7px solid transparent;
-    border-left: 10px solid var(--pres-acento-claro);
-    border-right: 0;
-    transform: translateY(-50%);
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--pres-azul);
+    border-right: 2px solid var(--pres-azul);
+    transform: translateY(-50%) rotate(45deg);
 }
 
 .pres-flecha-izq {
-    background: linear-gradient(270deg, rgba(52, 211, 153, 0.15), var(--pres-acento-claro));
     transform-origin: right center;
 }
 
 .pres-flecha-izq::after {
     right: auto;
-    left: -2px;
-    border-right: 10px solid var(--pres-acento-claro);
-    border-left: 0;
+    left: -1px;
+    transform: translateY(-50%) rotate(-135deg);
 }
 
 .pres-paquete {
@@ -438,107 +459,113 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    transform: translate(-50%, -9px);
-    animation: pres-viaje 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+    transform: translate(-50%, -6px);
+    animation: pres-viaje 0.9s var(--pres-curva) both;
 }
 
 .pres-paquete-punto {
-    width: 18px;
-    height: 18px;
-    border: 3px solid #04261b;
+    width: 14px;
+    height: 14px;
+    border: 3px solid #fff;
     border-radius: 50%;
-    background: var(--pres-acento-claro);
-    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.25), 0 0 24px rgba(52, 211, 153, 0.9);
+    background: var(--pres-azul);
+    box-shadow: 0 2px 8px rgba(0, 113, 227, 0.35);
 }
 
 .pres-paquete-mensaje {
     position: absolute;
-    bottom: 28px;
-    padding: 5px 10px;
-    border: 1px solid rgba(52, 211, 153, 0.5);
+    bottom: 24px;
+    padding: 6px 12px;
     border-radius: 8px;
-    background: #052e22;
-    color: #a7f3d0;
+    background: var(--pres-superficie);
+    color: var(--pres-texto);
     font-family: var(--pres-mono);
     font-size: 12px;
     white-space: nowrap;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--pres-sombra-alta);
 }
 
-/* Paso que ocurre dentro de una misma capa: el paquete late en su lugar */
+/* Paso que ocurre dentro de una misma capa: el punto "respira" en su lugar */
 .pres-paquete-procesa {
     animation: none;
 }
 
 .pres-paquete-procesa .pres-paquete-punto {
-    animation: pres-latido 1.2s ease-in-out infinite;
+    animation: pres-respirar 1.6s ease-in-out infinite;
 }
 
 /* ---------- Paso actual ---------- */
 .pres-paso {
     position: relative;
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 24px;
-    margin: 0 24px;
-    padding: 20px 24px;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 32px;
+    margin: 0 32px;
+    padding: 28px 32px;
     overflow: hidden;
-    border: 1px solid var(--pres-borde);
     border-radius: 18px;
     background: var(--pres-superficie);
-    animation: pres-aparecer 0.45s both;
+    box-shadow: var(--pres-sombra);
+    animation: pres-aparecer 0.6s var(--pres-curva) both;
 }
 
 .pres-paso-numero {
-    color: var(--pres-acento-claro);
-    font-family: var(--pres-mono);
-    font-size: 44px;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.pres-paso-numero span {
-    color: var(--pres-texto-suave);
-    font-size: 18px;
-    font-weight: 400;
+    margin: 0 0 6px;
+    color: var(--pres-texto-4);
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
 }
 
 .pres-paso-texto h2 {
-    margin: 0 0 6px;
-    font-size: 22px;
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
 }
 
-.pres-paso-texto p {
-    max-width: 900px;
+.pres-paso-texto > p:not(.pres-paso-numero) {
+    max-width: 860px;
     margin: 0;
-    color: #cbd5e1;
-    font-size: 16px;
-    line-height: 1.55;
+    color: var(--pres-texto-2);
+    font-size: 17px;
+    line-height: 1.5;
 }
 
 .pres-cierre {
-    margin-top: 12px !important;
-    padding: 10px 14px;
-    border-left: 3px solid var(--pres-acento);
-    border-radius: 8px;
-    background: rgba(16, 185, 129, 0.1);
-    color: #d1fae5 !important;
+    max-width: 860px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--pres-borde);
+}
+
+.pres-cierre span {
+    color: var(--pres-texto-4);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.pres-cierre p {
+    margin: 4px 0 0;
+    color: var(--pres-texto);
+    font-size: 17px;
+    line-height: 1.5;
 }
 
 .pres-paso-acciones {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
 }
 
-/* Barra de progreso del autoplay */
+/* Barra de progreso del modo reproducir */
 .pres-progreso {
     position: absolute;
     left: 0;
     bottom: 0;
-    height: 3px;
-    background: var(--pres-acento-claro);
+    height: 2px;
+    background: var(--pres-azul);
     animation: pres-progreso linear both;
 }
 
@@ -546,23 +573,8 @@
 .pres-pie {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 16px 24px 20px;
-}
-
-.pres-flecha-nav {
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--pres-borde);
-    border-radius: 50%;
-    background: var(--pres-superficie-2);
-    font-size: 18px !important;
-    cursor: pointer;
-}
-
-.pres-flecha-nav:hover {
-    border-color: var(--pres-acento);
+    gap: 16px;
+    padding: 24px 32px 28px;
 }
 
 .pres-linea-tiempo {
@@ -576,7 +588,7 @@
 
 .pres-linea-tiempo li {
     flex: 1;
-    min-width: 92px;
+    min-width: 90px;
 }
 
 .pres-hito {
@@ -584,7 +596,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
     width: 100%;
     padding: 4px;
     border: none;
@@ -592,15 +604,15 @@
     cursor: pointer;
 }
 
-/* Línea que une los hitos */
+/* Línea fina que une los hitos */
 .pres-hito::before {
     content: '';
     position: absolute;
-    top: 18px;
+    top: 9px;
     left: -50%;
     width: 100%;
-    height: 2px;
-    background: var(--pres-borde);
+    height: 1px;
+    background: var(--pres-linea);
 }
 
 .pres-linea-tiempo li:first-child .pres-hito::before {
@@ -609,64 +621,64 @@
 
 .pres-hito-hecho::before,
 .pres-hito-actual::before {
-    background: var(--pres-acento);
+    background: var(--pres-texto);
 }
 
 .pres-hito-punto {
     position: relative;
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border: 2px solid var(--pres-borde);
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--pres-linea);
     border-radius: 50%;
     background: var(--pres-fondo);
-    color: var(--pres-texto-suave);
-    font-family: var(--pres-mono);
-    font-size: 12px;
-    transition: transform 0.2s;
+    transition: transform 0.3s var(--pres-curva), background 0.3s;
 }
 
 .pres-hito:hover .pres-hito-punto {
-    transform: scale(1.12);
+    transform: scale(1.3);
 }
 
 .pres-hito-hecho .pres-hito-punto {
-    border-color: var(--pres-acento);
-    color: var(--pres-acento-claro);
+    border-color: var(--pres-texto);
+    background: var(--pres-texto);
 }
 
 .pres-hito-actual .pres-hito-punto {
-    border-color: var(--pres-acento-claro);
-    background: var(--pres-acento);
-    color: #04261b;
-    box-shadow: 0 0 16px rgba(52, 211, 153, 0.7);
+    border-color: var(--pres-azul);
+    background: var(--pres-azul);
+    box-shadow: 0 0 0 4px var(--pres-azul-suave);
+    transform: scale(1.3);
 }
 
 .pres-hito-texto {
     display: -webkit-box;
     overflow: hidden;
-    color: var(--pres-texto-suave);
-    font-size: 11px;
+    color: var(--pres-texto-4);
+    font-size: 12px;
     line-height: 1.3;
     text-align: center;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
 }
 
-.pres-hito-actual .pres-hito-texto {
-    color: var(--pres-texto);
+.pres-hito-hecho .pres-hito-texto {
+    color: var(--pres-texto-3);
 }
 
-/* ---------- Panel de código ---------- */
+.pres-hito-actual .pres-hito-texto {
+    color: var(--pres-texto);
+    font-weight: 500;
+}
+
+/* ---------- Panel de código (hoja que entra desde la derecha) ---------- */
 .pres-velo {
     position: fixed;
     inset: 0;
     z-index: 10;
-    background: rgba(2, 6, 23, 0.55);
+    background: rgba(0, 0, 0, 0.2);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s;
+    transition: opacity 0.4s var(--pres-curva);
 }
 
 .pres-velo-visible {
@@ -676,21 +688,21 @@
 
 .pres-panel {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
     z-index: 11;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    width: min(780px, 94vw);
-    padding: 24px;
+    gap: 16px;
+    width: min(780px, calc(100vw - 24px));
+    padding: 32px;
     overflow-y: auto;
-    border-left: 1px solid var(--pres-borde);
-    background: #0d1526;
-    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
-    transform: translateX(105%);
-    transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+    border-radius: 20px;
+    background: var(--pres-superficie);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+    transform: translateX(calc(100% + 24px));
+    transition: transform 0.5s var(--pres-curva);
 }
 
 .pres-panel-abierto {
@@ -706,46 +718,54 @@
 
 .pres-panel-cabecera h2 {
     margin: 4px 0 0;
-    font-size: 24px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
 }
 
 .pres-panel-paso {
-    color: var(--pres-acento-claro);
+    color: var(--pres-texto-4);
     font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: 500;
 }
 
 .pres-cerrar {
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--pres-borde);
-    border-radius: 10px;
-    background: var(--pres-superficie-2);
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--pres-texto-3) !important;
     cursor: pointer;
+}
+
+.pres-cerrar:hover {
+    background: rgba(0, 0, 0, 0.09);
 }
 
 .pres-panel-explicacion {
     margin: 0;
-    color: #cbd5e1;
-    font-size: 15px;
-    line-height: 1.6;
+    color: var(--pres-texto-2);
+    font-size: 17px;
+    line-height: 1.5;
 }
 
 .pres-panel-mensaje {
     margin: 0;
-    color: var(--pres-texto-suave);
+    color: var(--pres-texto-3);
     font-size: 14px;
 }
 
 .pres-panel-mensaje code {
     padding: 2px 8px;
     border-radius: 6px;
-    background: #052e22;
-    color: #a7f3d0;
+    background: var(--pres-fondo);
+    color: var(--pres-texto);
     font-family: var(--pres-mono);
+    font-size: 13px;
 }
 
 .pres-panel-codigo {
@@ -756,7 +776,7 @@
 
 .pres-panel-ayuda {
     margin: 0;
-    color: var(--pres-texto-suave);
+    color: var(--pres-texto-4);
     font-size: 12px;
 }
 
@@ -764,54 +784,47 @@
     overflow: hidden;
     border: 1px solid var(--pres-borde);
     border-radius: 12px;
-    background: #011627; /* fondo del tema nightOwl */
+    background: #fbfbfd;
 }
 
 .pres-fragmento-archivo {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 14px;
+    padding: 10px 16px;
     border-bottom: 1px solid var(--pres-borde);
-    background: rgba(255, 255, 255, 0.03);
     font-size: 13px;
 }
 
 .pres-fragmento-archivo code {
-    color: #cbd5e1;
+    color: var(--pres-texto-2);
     font-family: var(--pres-mono);
+    font-size: 12px;
 }
 
 .pres-repo {
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
+    color: var(--pres-texto-4);
+    font-size: 12px;
+    font-weight: 500;
 }
 
-.pres-repo-express {
-    background: rgba(16, 185, 129, 0.18);
-    color: #6ee7b7;
-}
-
-.pres-repo-react {
-    background: rgba(56, 189, 248, 0.18);
-    color: #7dd3fc;
+.pres-repo::after {
+    content: ' /';
 }
 
 .pres-fragmento-salto {
-    padding: 2px 0 2px 58px;
-    color: #4b6479;
+    padding: 2px 0 2px 60px;
+    color: var(--pres-texto-4);
 }
 
 .pres-codigo {
     margin: 0;
-    font-variant-ligatures: none; /* que !== y => se vean tal cual se escriben */
-    padding: 10px 0;
+    padding: 12px 0;
     overflow-x: auto;
     font-family: var(--pres-mono);
-    font-size: 13px;
-    line-height: 1.65;
+    font-size: 13.5px;
+    font-variant-ligatures: none; /* que !== y => se vean tal cual se escriben */
+    line-height: 1.7;
 }
 
 .pres-linea {
@@ -823,8 +836,8 @@
 .pres-linea-numero {
     flex-shrink: 0;
     width: 52px;
-    padding-right: 16px;
-    color: #4b6479;
+    padding-right: 18px;
+    color: #b0b0b5;
     text-align: right;
     user-select: none;
 }
@@ -834,12 +847,12 @@
 }
 
 .pres-linea-importante {
-    background: rgba(16, 185, 129, 0.14);
-    box-shadow: inset 3px 0 0 var(--pres-acento-claro);
+    background: var(--pres-azul-suave);
+    box-shadow: inset 2px 0 0 var(--pres-azul);
 }
 
 .pres-linea-importante .pres-linea-numero {
-    color: var(--pres-acento-claro);
+    color: var(--pres-azul);
 }
 
 /* ---------- Demo JWT ---------- */
@@ -849,78 +862,79 @@
     z-index: 20;
     display: grid;
     place-items: center;
-    padding: 20px;
-    background: rgba(2, 6, 23, 0.7);
-    animation: pres-fundido 0.2s both;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(6px);
+    animation: pres-fundido 0.3s both;
 }
 
 .pres-modal {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    width: min(1000px, 100%);
-    max-height: 92vh;
-    padding: 24px;
+    gap: 20px;
+    width: min(980px, 100%);
+    max-height: 90vh;
+    padding: 32px;
     overflow-y: auto;
-    border: 1px solid var(--pres-borde);
-    border-radius: 20px;
-    background: #0d1526;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-    animation: pres-aparecer 0.3s both;
+    border-radius: 22px;
+    background: var(--pres-superficie);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+    animation: pres-aparecer 0.5s var(--pres-curva) both;
 }
 
 .pres-demo-form {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
 }
 
 .pres-demo-form input {
     flex: 1;
     min-width: 200px;
-    padding: 9px 12px;
-    border: 1px solid var(--pres-borde);
+    padding: 10px 14px;
+    border: 1px solid var(--pres-linea);
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--pres-superficie);
     color: var(--pres-texto);
     font: inherit;
+    font-size: 15px;
 }
 
 .pres-demo-form input:focus {
-    border-color: var(--pres-acento);
-    outline: none;
+    border-color: var(--pres-azul);
+    outline: 3px solid var(--pres-azul-suave);
 }
 
 .pres-demo-error {
     margin: 0;
-    padding: 10px 14px;
-    border-radius: 10px;
-    background: rgba(239, 68, 68, 0.15);
-    color: #fca5a5;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #fff2f2;
+    color: #c41e1e;
+    font-size: 15px;
 }
 
-/* Colores de cada parte del token (como en jwt.io) */
+/* Cada parte del token con un color (como en jwt.io, pero más sobrio) */
 .pres-token {
-    padding: 14px;
-    border: 1px solid var(--pres-borde);
+    padding: 16px 18px;
     border-radius: 12px;
-    background: #011627;
+    background: var(--pres-fondo);
     font-family: var(--pres-mono);
     font-size: 13px;
-    line-height: 1.6;
+    line-height: 1.7;
     word-break: break-all;
 }
 
 .pres-token-header {
-    color: #fb7185;
+    color: #d1003f;
 }
 
 .pres-token-payload {
-    color: #d8b4fe;
+    color: #8944ab;
 }
 
 .pres-token-firma {
-    color: #67e8f9;
+    color: #0071a4;
 }
 
 .pres-token-partes {
@@ -930,78 +944,100 @@
 }
 
 .pres-token-parte {
-    padding: 14px;
+    padding: 18px;
     border: 1px solid var(--pres-borde);
-    border-top-width: 3px;
-    border-radius: 12px;
-    background: var(--pres-superficie);
+    border-radius: 14px;
 }
 
 .pres-token-parte h3 {
-    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
     font-size: 15px;
+    font-weight: 600;
+}
+
+.pres-token-parte h3::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.pres-borde-header h3::before {
+    background: #d1003f;
+}
+
+.pres-borde-payload h3::before {
+    background: #8944ab;
+}
+
+.pres-borde-firma h3::before {
+    background: #0071a4;
 }
 
 .pres-token-parte pre {
     margin: 0;
+    color: var(--pres-texto-2);
     font-family: var(--pres-mono);
     font-size: 12px;
     white-space: pre-wrap;
-    word-break: break-all;
+    word-break: break-word;
 }
 
 .pres-token-parte p {
-    margin: 10px 0 0;
-    color: var(--pres-texto-suave);
+    margin: 12px 0 0;
+    color: var(--pres-texto-3);
     font-size: 13px;
-}
-
-.pres-borde-header {
-    border-top-color: #fb7185;
-}
-
-.pres-borde-payload {
-    border-top-color: #d8b4fe;
-}
-
-.pres-borde-firma {
-    border-top-color: #67e8f9;
+    line-height: 1.45;
 }
 
 .pres-demo-nota {
     margin: 0;
-    color: var(--pres-texto-suave);
-    font-size: 14px;
+    color: var(--pres-texto-3);
+    font-size: 15px;
 }
 
 .pres-demo-pruebas {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
 }
 
 .pres-respuesta {
-    padding: 12px 14px;
-    border: 1px solid;
+    padding: 14px 18px;
     border-radius: 12px;
-    animation: pres-aparecer 0.3s both;
+    animation: pres-aparecer 0.4s var(--pres-curva) both;
+}
+
+.pres-respuesta strong {
+    font-size: 15px;
+    font-weight: 600;
 }
 
 .pres-respuesta pre {
     margin: 8px 0 0;
+    color: var(--pres-texto-2);
     font-family: var(--pres-mono);
     font-size: 12px;
     white-space: pre-wrap;
 }
 
 .pres-respuesta-ok {
-    border-color: rgba(52, 211, 153, 0.5);
-    background: rgba(16, 185, 129, 0.1);
+    background: #effaf2;
+}
+
+.pres-respuesta-ok strong {
+    color: #1d7a3a;
 }
 
 .pres-respuesta-error {
-    border-color: rgba(248, 113, 113, 0.5);
-    background: rgba(239, 68, 68, 0.1);
+    background: #fff2f2;
+}
+
+.pres-respuesta-error strong {
+    color: #c41e1e;
 }
 
 /* ---------- Animaciones ---------- */
@@ -1023,20 +1059,20 @@
     }
 }
 
-@keyframes pres-latido {
+@keyframes pres-respirar {
     0%,
     100% {
-        box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.25), 0 0 24px rgba(52, 211, 153, 0.9);
+        box-shadow: 0 0 0 0 rgba(0, 113, 227, 0.25);
     }
     50% {
-        box-shadow: 0 0 0 16px rgba(52, 211, 153, 0.05), 0 0 36px rgba(52, 211, 153, 1);
+        box-shadow: 0 0 0 10px rgba(0, 113, 227, 0);
     }
 }
 
 @keyframes pres-aparecer {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(16px);
     }
     to {
         opacity: 1;
@@ -1071,18 +1107,21 @@
 
 /* ---------- Pantallas chicas ---------- */
 @media (max-width: 1100px) {
-    .pres-pestania-texto,
     .pres-carril-cabeza span:last-child {
         display: none;
     }
 
     .pres-paso {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 16px;
     }
 
     .pres-paso-acciones {
         flex-direction: row;
+    }
+
+    .pres-barra .pres-logo {
+        display: none;
     }
 }
 

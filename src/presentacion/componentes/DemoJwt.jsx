@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Icono from './Icono';
 import { API_URL, USUARIO_DEMO } from '../datos/config';
 
 // ---- Base64URL (el formato de cada parte del JWT) ----
@@ -74,16 +75,18 @@ function DemoJwt({ onCerrar }) {
                 <header className="pres-panel-cabecera">
                     <div>
                         <span className="pres-panel-paso">Demo en vivo contra la API</span>
-                        <h2>🔑 Anatomía de un JWT</h2>
+                        <h2>Anatomía de un JWT</h2>
                     </div>
-                    <button className="pres-cerrar" onClick={onCerrar} aria-label="Cerrar (Esc)">✕</button>
+                    <button className="pres-cerrar" onClick={onCerrar} aria-label="Cerrar (Esc)">
+                        <Icono nombre="cerrar" tamano={16} />
+                    </button>
                 </header>
 
                 <form className="pres-demo-form" onSubmit={pedirToken}>
                     <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required aria-label="Email" />
                     <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required aria-label="Contraseña" />
                     <button className="pres-boton pres-boton-principal" type="submit">
-                        1 · POST /api/auth/login
+                        Pedir token
                     </button>
                 </form>
                 {error && <p className="pres-demo-error">{error}</p>}
@@ -122,9 +125,9 @@ function DemoJwt({ onCerrar }) {
                         </p>
 
                         <div className="pres-demo-pruebas">
-                            <button className="pres-boton" onClick={() => probar('Con el token', token)}>2 · GET /auth/me con el token</button>
-                            <button className="pres-boton" onClick={() => probar('Payload alterado', tokenAlterado())}>3 · Alterar el payload</button>
-                            <button className="pres-boton" onClick={() => probar('Sin token', null)}>4 · Sin token</button>
+                            <button className="pres-boton" onClick={() => probar('Con el token', token)}>Usar el token</button>
+                            <button className="pres-boton" onClick={() => probar('Payload alterado', tokenAlterado())}>Alterar el payload</button>
+                            <button className="pres-boton" onClick={() => probar('Sin token', null)}>Sin token</button>
                         </div>
 
                         {pruebas.map((prueba, i) => (

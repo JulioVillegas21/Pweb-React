@@ -1,3 +1,4 @@
+import Icono from './Icono';
 import { carriles as catalogo } from '../datos/flujos';
 
 // Diagrama de carriles: una columna por capa del proyecto y un "paquete" que viaja
@@ -27,7 +28,9 @@ function Diagrama({ flujo, paso }) {
                 return (
                     <div key={id} className={clases}>
                         <div className="pres-carril-cabeza">
-                            <span className="pres-carril-icono">{carril.icono}</span>
+                            <span className="pres-carril-icono">
+                                <Icono nombre={carril.icono} tamano={22} />
+                            </span>
                             <strong>{carril.nombre}</strong>
                             <span>{carril.detalle}</span>
                         </div>
