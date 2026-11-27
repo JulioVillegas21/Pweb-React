@@ -8,6 +8,8 @@ import ProductsList from './pages/Products/ProductsList/ProductsList';
 import ProductView from './pages/Products/ProductView/ProductView';
 import ProductNew from './pages/Products/ProductNew/ProductNew';
 import CategoriesList from './pages/Categories/CategoriesList/CategoriesList';
+import CategoryView from './pages/Categories/CategoryView/CategoryView';
+import CategoryNew from './pages/Categories/CategoryNew/CategoryNew';
 import Profile from './pages/Profile/Profile';
 import NotFound from './pages/NotFound/NotFound';
 
@@ -33,6 +35,8 @@ function App() {
                 <Route path="/products/new" element={<ProductNew />} />
                 <Route path="/products/:id" element={<ProductView />} />
                 <Route path="/categories" element={<CategoriesList />} />
+                <Route path="/categories/new" element={<CategoryNew />} />
+                <Route path="/categories/:id" element={<CategoryView />} />
                 <Route path="/profile" element={<Profile />} />
                 {/* Ruta por defecto: cualquier otra dirección (o que todavía no existe) muestra el 404 */}
                 <Route path="*" element={<NotFound />} />
