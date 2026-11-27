@@ -1,0 +1,1097 @@
+/* =====================================================================
+   Presentación (/presentacion) — tema oscuro tipo slide.
+   Todas las clases empiezan con "pres-" para no chocar con el dashboard.
+   ===================================================================== */
+
+.pres {
+    --pres-fondo: #0b1120;
+    --pres-superficie: rgba(255, 255, 255, 0.04);
+    --pres-superficie-2: rgba(255, 255, 255, 0.07);
+    --pres-borde: rgba(255, 255, 255, 0.09);
+    --pres-texto: #e5e7eb;
+    --pres-texto-suave: #94a3b8;
+    --pres-acento: #10b981;
+    --pres-acento-claro: #34d399;
+    --pres-marca: #44c79a;
+    --pres-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+    position: fixed;
+    inset: 0;
+    overflow: auto;
+    color: var(--pres-texto);
+    background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(16, 185, 129, 0.16), transparent 60%),
+        radial-gradient(900px 500px at 110% 110%, rgba(56, 189, 248, 0.1), transparent 60%),
+        var(--pres-fondo);
+    font-family: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+}
+
+/* Barras de scroll oscuras (código, pestañas, panel) */
+.pres,
+.pres * {
+    scrollbar-color: #334155 transparent;
+    scrollbar-width: thin;
+}
+
+.pres button {
+    font: inherit;
+    color: inherit;
+}
+
+.pres button:focus-visible {
+    outline: 2px solid var(--pres-acento-claro);
+    outline-offset: 2px;
+}
+
+.pres kbd {
+    padding: 1px 7px;
+    border: 1px solid var(--pres-borde);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: var(--pres-superficie-2);
+    font-family: var(--pres-mono);
+    font-size: 12px;
+}
+
+/* ---------- Botones ---------- */
+.pres-boton {
+    padding: 9px 16px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 12px;
+    background: var(--pres-superficie-2);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.pres-boton:hover {
+    border-color: rgba(52, 211, 153, 0.5);
+    background: rgba(16, 185, 129, 0.12);
+}
+
+.pres-boton:active {
+    transform: scale(0.97);
+}
+
+.pres-boton-principal {
+    border-color: var(--pres-acento);
+    background: var(--pres-acento);
+    color: #04261b !important;
+}
+
+.pres-boton-principal:hover {
+    background: var(--pres-acento-claro);
+}
+
+.pres-boton-activo {
+    border-color: var(--pres-acento);
+    color: var(--pres-acento-claro) !important;
+}
+
+/* ---------- Portada ---------- */
+.pres-portada {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 24px 40px;
+    text-align: center;
+}
+
+.pres-sobretitulo {
+    margin: 0 0 8px;
+    color: var(--pres-acento-claro);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.pres-logo-grande {
+    margin: 0;
+    color: var(--pres-marca);
+    font-size: clamp(48px, 8vw, 84px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+}
+
+.pres-logo-grande strong {
+    font-weight: 900;
+}
+
+.pres-bajada {
+    margin: 8px 0 20px;
+    color: var(--pres-texto-suave);
+    font-size: 20px;
+}
+
+.pres-tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pres-tecnologias li {
+    padding: 4px 12px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 999px;
+    background: var(--pres-superficie);
+    color: var(--pres-texto-suave);
+    font-size: 13px;
+}
+
+.pres-flujos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.pres-flujo-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 22px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 18px;
+    background: var(--pres-superficie);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    animation: pres-aparecer 0.5s both;
+    animation-delay: calc(var(--i) * 70ms);
+}
+
+.pres-flujo-card:hover {
+    border-color: rgba(52, 211, 153, 0.55);
+    background: rgba(16, 185, 129, 0.08);
+    transform: translateY(-3px);
+}
+
+.pres-flujo-card strong {
+    font-size: 18px;
+}
+
+.pres-flujo-numero {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    color: var(--pres-texto-suave);
+    font-family: var(--pres-mono);
+    font-size: 13px;
+}
+
+.pres-flujo-icono {
+    font-size: 30px;
+}
+
+.pres-flujo-sub {
+    color: var(--pres-texto-suave);
+    font-family: var(--pres-mono);
+    font-size: 13px;
+}
+
+.pres-flujo-pasos {
+    margin-top: 6px;
+    color: var(--pres-acento-claro);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pres-portada-pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.pres-portada-pie .pres-boton {
+    padding: 12px 26px;
+    font-size: 16px;
+}
+
+.pres-atajos {
+    flex-basis: 100%;
+    margin: 6px 0 0;
+    color: var(--pres-texto-suave);
+    font-size: 13px;
+}
+
+/* ---------- Escena (un flujo) ---------- */
+.pres-escena {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* deja que el contenido se achique en pantallas chicas */
+    grid-template-rows: auto auto minmax(280px, 1fr) auto auto;
+    min-height: 100vh;
+}
+
+.pres-barra {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--pres-borde);
+    background: rgba(11, 17, 32, 0.7);
+    backdrop-filter: blur(8px);
+}
+
+.pres-logo {
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--pres-marca) !important;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.pres-logo strong {
+    font-weight: 900;
+}
+
+.pres-pestanias {
+    min-width: 0;
+    display: flex;
+    flex: 1;
+    gap: 6px;
+    overflow-x: auto;
+}
+
+.pres-pestania {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: none;
+    color: var(--pres-texto-suave) !important;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.pres-pestania:hover {
+    background: var(--pres-superficie-2);
+}
+
+.pres-pestania-activa {
+    border-color: rgba(52, 211, 153, 0.4);
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--pres-texto) !important;
+}
+
+.pres-boton-play {
+    flex-shrink: 0;
+}
+
+.pres-titulo-flujo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 32px 6px;
+}
+
+.pres-titulo-icono {
+    font-size: 40px;
+}
+
+.pres-titulo-flujo h1 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: -0.02em;
+}
+
+.pres-titulo-flujo p {
+    margin: 2px 0 0;
+    color: var(--pres-acento-claro);
+    font-family: var(--pres-mono);
+    font-size: 14px;
+}
+
+/* ---------- Diagrama de carriles ---------- */
+.pres-diagrama {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--carriles), 1fr);
+    margin: 12px 24px;
+}
+
+.pres-carril {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 5px;
+}
+
+.pres-carril-cabeza {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    padding: 12px 6px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 14px;
+    background: var(--pres-superficie);
+    text-align: center;
+    opacity: 0.45;
+    transition: opacity 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+}
+
+.pres-carril-cabeza strong {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pres-carril-cabeza span:last-child {
+    color: var(--pres-texto-suave);
+    font-size: 11px;
+}
+
+.pres-carril-icono {
+    font-size: 24px;
+}
+
+.pres-carril-visitado .pres-carril-cabeza {
+    opacity: 0.75;
+}
+
+.pres-carril-activo .pres-carril-cabeza {
+    border-color: var(--pres-acento);
+    background: rgba(16, 185, 129, 0.12);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12), 0 8px 30px rgba(16, 185, 129, 0.25);
+    opacity: 1;
+    transform: translateY(-3px);
+}
+
+.pres-carril-linea {
+    flex: 1;
+    width: 2px;
+    margin-top: 8px;
+    background: repeating-linear-gradient(to bottom, rgba(148, 163, 184, 0.35) 0 6px, transparent 6px 12px);
+}
+
+.pres-carril-activo .pres-carril-linea {
+    background: repeating-linear-gradient(to bottom, rgba(52, 211, 153, 0.8) 0 6px, transparent 6px 12px);
+}
+
+/* Capa del recorrido (flecha + paquete) a la altura de las líneas */
+.pres-recorrido {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.pres-flecha {
+    position: absolute;
+    top: 62%;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.15), var(--pres-acento-claro));
+    transform-origin: left center;
+    animation: pres-crecer 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.pres-flecha::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -2px;
+    border: 7px solid transparent;
+    border-left: 10px solid var(--pres-acento-claro);
+    border-right: 0;
+    transform: translateY(-50%);
+}
+
+.pres-flecha-izq {
+    background: linear-gradient(270deg, rgba(52, 211, 153, 0.15), var(--pres-acento-claro));
+    transform-origin: right center;
+}
+
+.pres-flecha-izq::after {
+    right: auto;
+    left: -2px;
+    border-right: 10px solid var(--pres-acento-claro);
+    border-left: 0;
+}
+
+.pres-paquete {
+    position: absolute;
+    top: 62%;
+    left: var(--hasta);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translate(-50%, -9px);
+    animation: pres-viaje 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.pres-paquete-punto {
+    width: 18px;
+    height: 18px;
+    border: 3px solid #04261b;
+    border-radius: 50%;
+    background: var(--pres-acento-claro);
+    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.25), 0 0 24px rgba(52, 211, 153, 0.9);
+}
+
+.pres-paquete-mensaje {
+    position: absolute;
+    bottom: 28px;
+    padding: 5px 10px;
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    border-radius: 8px;
+    background: #052e22;
+    color: #a7f3d0;
+    font-family: var(--pres-mono);
+    font-size: 12px;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Paso que ocurre dentro de una misma capa: el paquete late en su lugar */
+.pres-paquete-procesa {
+    animation: none;
+}
+
+.pres-paquete-procesa .pres-paquete-punto {
+    animation: pres-latido 1.2s ease-in-out infinite;
+}
+
+/* ---------- Paso actual ---------- */
+.pres-paso {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 24px;
+    margin: 0 24px;
+    padding: 20px 24px;
+    overflow: hidden;
+    border: 1px solid var(--pres-borde);
+    border-radius: 18px;
+    background: var(--pres-superficie);
+    animation: pres-aparecer 0.45s both;
+}
+
+.pres-paso-numero {
+    color: var(--pres-acento-claro);
+    font-family: var(--pres-mono);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.pres-paso-numero span {
+    color: var(--pres-texto-suave);
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.pres-paso-texto h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+.pres-paso-texto p {
+    max-width: 900px;
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.pres-cierre {
+    margin-top: 12px !important;
+    padding: 10px 14px;
+    border-left: 3px solid var(--pres-acento);
+    border-radius: 8px;
+    background: rgba(16, 185, 129, 0.1);
+    color: #d1fae5 !important;
+}
+
+.pres-paso-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Barra de progreso del autoplay */
+.pres-progreso {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--pres-acento-claro);
+    animation: pres-progreso linear both;
+}
+
+/* ---------- Línea de tiempo ---------- */
+.pres-pie {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px 20px;
+}
+
+.pres-flecha-nav {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 50%;
+    background: var(--pres-superficie-2);
+    font-size: 18px !important;
+    cursor: pointer;
+}
+
+.pres-flecha-nav:hover {
+    border-color: var(--pres-acento);
+}
+
+.pres-linea-tiempo {
+    display: flex;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+}
+
+.pres-linea-tiempo li {
+    flex: 1;
+    min-width: 92px;
+}
+
+.pres-hito {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 4px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* Línea que une los hitos */
+.pres-hito::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: -50%;
+    width: 100%;
+    height: 2px;
+    background: var(--pres-borde);
+}
+
+.pres-linea-tiempo li:first-child .pres-hito::before {
+    display: none;
+}
+
+.pres-hito-hecho::before,
+.pres-hito-actual::before {
+    background: var(--pres-acento);
+}
+
+.pres-hito-punto {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--pres-borde);
+    border-radius: 50%;
+    background: var(--pres-fondo);
+    color: var(--pres-texto-suave);
+    font-family: var(--pres-mono);
+    font-size: 12px;
+    transition: transform 0.2s;
+}
+
+.pres-hito:hover .pres-hito-punto {
+    transform: scale(1.12);
+}
+
+.pres-hito-hecho .pres-hito-punto {
+    border-color: var(--pres-acento);
+    color: var(--pres-acento-claro);
+}
+
+.pres-hito-actual .pres-hito-punto {
+    border-color: var(--pres-acento-claro);
+    background: var(--pres-acento);
+    color: #04261b;
+    box-shadow: 0 0 16px rgba(52, 211, 153, 0.7);
+}
+
+.pres-hito-texto {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--pres-texto-suave);
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.pres-hito-actual .pres-hito-texto {
+    color: var(--pres-texto);
+}
+
+/* ---------- Panel de código ---------- */
+.pres-velo {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(2, 6, 23, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.pres-velo-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.pres-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 11;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(780px, 94vw);
+    padding: 24px;
+    overflow-y: auto;
+    border-left: 1px solid var(--pres-borde);
+    background: #0d1526;
+    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+    transform: translateX(105%);
+    transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.pres-panel-abierto {
+    transform: translateX(0);
+}
+
+.pres-panel-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.pres-panel-cabecera h2 {
+    margin: 4px 0 0;
+    font-size: 24px;
+}
+
+.pres-panel-paso {
+    color: var(--pres-acento-claro);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.pres-cerrar {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 10px;
+    background: var(--pres-superficie-2);
+    cursor: pointer;
+}
+
+.pres-panel-explicacion {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.pres-panel-mensaje {
+    margin: 0;
+    color: var(--pres-texto-suave);
+    font-size: 14px;
+}
+
+.pres-panel-mensaje code {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #052e22;
+    color: #a7f3d0;
+    font-family: var(--pres-mono);
+}
+
+.pres-panel-codigo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pres-panel-ayuda {
+    margin: 0;
+    color: var(--pres-texto-suave);
+    font-size: 12px;
+}
+
+.pres-fragmento {
+    overflow: hidden;
+    border: 1px solid var(--pres-borde);
+    border-radius: 12px;
+    background: #011627; /* fondo del tema nightOwl */
+}
+
+.pres-fragmento-archivo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--pres-borde);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 13px;
+}
+
+.pres-fragmento-archivo code {
+    color: #cbd5e1;
+    font-family: var(--pres-mono);
+}
+
+.pres-repo {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pres-repo-express {
+    background: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+}
+
+.pres-repo-react {
+    background: rgba(56, 189, 248, 0.18);
+    color: #7dd3fc;
+}
+
+.pres-fragmento-salto {
+    padding: 2px 0 2px 58px;
+    color: #4b6479;
+}
+
+.pres-codigo {
+    margin: 0;
+    font-variant-ligatures: none; /* que !== y => se vean tal cual se escriben */
+    padding: 10px 0;
+    overflow-x: auto;
+    font-family: var(--pres-mono);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.pres-linea {
+    display: flex;
+    min-width: max-content;
+    padding-right: 16px;
+}
+
+.pres-linea-numero {
+    flex-shrink: 0;
+    width: 52px;
+    padding-right: 16px;
+    color: #4b6479;
+    text-align: right;
+    user-select: none;
+}
+
+.pres-linea-codigo {
+    white-space: pre;
+}
+
+.pres-linea-importante {
+    background: rgba(16, 185, 129, 0.14);
+    box-shadow: inset 3px 0 0 var(--pres-acento-claro);
+}
+
+.pres-linea-importante .pres-linea-numero {
+    color: var(--pres-acento-claro);
+}
+
+/* ---------- Demo JWT ---------- */
+.pres-modal-fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(2, 6, 23, 0.7);
+    animation: pres-fundido 0.2s both;
+}
+
+.pres-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(1000px, 100%);
+    max-height: 92vh;
+    padding: 24px;
+    overflow-y: auto;
+    border: 1px solid var(--pres-borde);
+    border-radius: 20px;
+    background: #0d1526;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    animation: pres-aparecer 0.3s both;
+}
+
+.pres-demo-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pres-demo-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 9px 12px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--pres-texto);
+    font: inherit;
+}
+
+.pres-demo-form input:focus {
+    border-color: var(--pres-acento);
+    outline: none;
+}
+
+.pres-demo-error {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+}
+
+/* Colores de cada parte del token (como en jwt.io) */
+.pres-token {
+    padding: 14px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 12px;
+    background: #011627;
+    font-family: var(--pres-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    word-break: break-all;
+}
+
+.pres-token-header {
+    color: #fb7185;
+}
+
+.pres-token-payload {
+    color: #d8b4fe;
+}
+
+.pres-token-firma {
+    color: #67e8f9;
+}
+
+.pres-token-partes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.pres-token-parte {
+    padding: 14px;
+    border: 1px solid var(--pres-borde);
+    border-top-width: 3px;
+    border-radius: 12px;
+    background: var(--pres-superficie);
+}
+
+.pres-token-parte h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.pres-token-parte pre {
+    margin: 0;
+    font-family: var(--pres-mono);
+    font-size: 12px;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.pres-token-parte p {
+    margin: 10px 0 0;
+    color: var(--pres-texto-suave);
+    font-size: 13px;
+}
+
+.pres-borde-header {
+    border-top-color: #fb7185;
+}
+
+.pres-borde-payload {
+    border-top-color: #d8b4fe;
+}
+
+.pres-borde-firma {
+    border-top-color: #67e8f9;
+}
+
+.pres-demo-nota {
+    margin: 0;
+    color: var(--pres-texto-suave);
+    font-size: 14px;
+}
+
+.pres-demo-pruebas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pres-respuesta {
+    padding: 12px 14px;
+    border: 1px solid;
+    border-radius: 12px;
+    animation: pres-aparecer 0.3s both;
+}
+
+.pres-respuesta pre {
+    margin: 8px 0 0;
+    font-family: var(--pres-mono);
+    font-size: 12px;
+    white-space: pre-wrap;
+}
+
+.pres-respuesta-ok {
+    border-color: rgba(52, 211, 153, 0.5);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.pres-respuesta-error {
+    border-color: rgba(248, 113, 113, 0.5);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes pres-viaje {
+    from {
+        left: var(--desde);
+    }
+    to {
+        left: var(--hasta);
+    }
+}
+
+@keyframes pres-crecer {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes pres-latido {
+    0%,
+    100% {
+        box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.25), 0 0 24px rgba(52, 211, 153, 0.9);
+    }
+    50% {
+        box-shadow: 0 0 0 16px rgba(52, 211, 153, 0.05), 0 0 36px rgba(52, 211, 153, 1);
+    }
+}
+
+@keyframes pres-aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pres-fundido {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes pres-progreso {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+/* Respeta la preferencia de reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+    .pres *,
+    .pres *::before,
+    .pres *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ---------- Pantallas chicas ---------- */
+@media (max-width: 1100px) {
+    .pres-pestania-texto,
+    .pres-carril-cabeza span:last-child {
+        display: none;
+    }
+
+    .pres-paso {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .pres-paso-acciones {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 700px) {
+    .pres-diagrama {
+        min-width: 640px;
+    }
+
+    .pres-escena {
+        overflow-x: auto;
+    }
+}

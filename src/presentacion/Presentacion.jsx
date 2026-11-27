@@ -1,0 +1,147 @@
+import { useCallback, useEffect, useState } from 'react';
+import Portada from './componentes/Portada';
+import Escena from './componentes/Escena';
+import PanelCodigo from './componentes/PanelCodigo';
+import DemoJwt from './componentes/DemoJwt';
+import { flujos } from './datos/flujos';
+import { DURACION_AUTOPLAY } from './datos/config';
+import './Presentacion.css';
+
+// Presentación para defender el proyecto (ruta pública /presentacion).
+// Todo lo de esta carpeta es independiente del dashboard: sus propios componentes y estilos (clases "pres-").
+function Presentacion() {
+    const [flujoIdx, setFlujoIdx] = useState(null); // null = portada
+    const [paso, setPaso] = useState(0);
+    const [panelAbierto, setPanelAbierto] = useState(false);
+    const [demoAbierta, setDemoAbierta] = useState(false);
+    const [autoplay, setAutoplay] = useState(false);
+
+    const flujo = flujoIdx === null ? null : flujos[flujoIdx];
+
+    const abrirFlujo = useCallback((indice) => {
+        setFlujoIdx(indice);
+        setPaso(0);
+    }, []);
+
+    const irAPortada = useCallback(() => {
+        setFlujoIdx(null);
+        setPanelAbierto(false);
+        setAutoplay(false);
+    }, []);
+
+    // Avanza un paso; al final de un flujo pasa al siguiente. Devuelve false si ya no hay más.
+    const siguiente = useCallback(() => {
+        if (flujoIdx === null) {
+            abrirFlujo(0);
+            return true;
+        }
+        if (paso < flujos[flujoIdx].pasos.length - 1) {
+            setPaso(paso + 1);
+            return true;
+        }
+        if (flujoIdx < flujos.length - 1) {
+            abrirFlujo(flujoIdx + 1);
+            return true;
+        }
+        return false;
+    }, [flujoIdx, paso, abrirFlujo]);
+
+    const anterior = useCallback(() => {
+        if (flujoIdx === null) return;
+        if (paso > 0) {
+            setPaso(paso - 1);
+        } else if (flujoIdx > 0) {
+            setFlujoIdx(flujoIdx - 1);
+            setPaso(flujos[flujoIdx - 1].pasos.length - 1);
+        } else {
+            irAPortada();
+        }
+    }, [flujoIdx, paso, irAPortada]);
+
+    // Autoplay: cada DURACION_AUTOPLAY avanza solo; se apaga al terminar el último flujo
+    useEffect(() => {
+        if (!autoplay || demoAbierta) return;
+        const timer = setTimeout(() => {
+            if (!siguiente()) setAutoplay(false);
+        }, DURACION_AUTOPLAY);
+        return () => clearTimeout(timer);
+    }, [autoplay, demoAbierta, siguiente]);
+
+    // Atajos de teclado
+    useEffect(() => {
+        function alApretar(e) {
+            // No interceptar cuando se escribe en un input (demo del JWT)
+            if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+
+            if (e.key === 'Escape') {
+                if (demoAbierta) setDemoAbierta(false);
+                else if (panelAbierto) setPanelAbierto(false);
+                else irAPortada();
+            } else if (demoAbierta) {
+                return;
+            } else if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                siguiente();
+            } else if (e.key === 'ArrowLeft') {
+                anterior();
+            } else if (e.key === 'Enter' && flujo) {
+                setPanelAbierto((abierto) => !abierto);
+            } else if (e.key.toLowerCase() === 'p') {
+                setAutoplay((a) => !a);
+            } else if (e.key >= '1' && e.key <= String(flujos.length)) {
+                abrirFlujo(Number(e.key) - 1);
+            }
+        }
+        window.addEventListener('keydown', alApretar);
+        return () => window.removeEventListener('keydown', alApretar);
+    }, [siguiente, anterior, irAPortada, abrirFlujo, panelAbierto, demoAbierta, flujo]);
+
+    // Título de la pestaña
+    useEffect(() => {
+        const anteriorTitulo = document.title;
+        document.title = 'Presentación · MiEcommerce';
+        return () => {
+            document.title = anteriorTitulo;
+        };
+    }, []);
+
+    return (
+        <div className="pres">
+            {flujo ? (
+                <Escena
+                    flujos={flujos}
+                    flujoIdx={flujoIdx}
+                    paso={paso}
+                    autoplay={autoplay}
+                    onElegirFlujo={abrirFlujo}
+                    onElegirPaso={(i) => {
+                        setPaso(i);
+                        setPanelAbierto(true);
+                    }}
+                    onSiguiente={siguiente}
+                    onAnterior={anterior}
+                    onPortada={irAPortada}
+                    onAutoplay={() => setAutoplay((a) => !a)}
+                    onVerCodigo={() => setPanelAbierto(true)}
+                    onDemo={() => setDemoAbierta(true)}
+                />
+            ) : (
+                <Portada flujos={flujos} onElegirFlujo={abrirFlujo} onDemo={() => setDemoAbierta(true)} />
+            )}
+
+            {flujo && (
+                <PanelCodigo
+                    abierto={panelAbierto}
+                    paso={flujo.pasos[paso]}
+                    numero={paso + 1}
+                    total={flujo.pasos.length}
+                    onCerrar={() => setPanelAbierto(false)}
+                />
+            )}
+
+            {demoAbierta && <DemoJwt onCerrar={() => setDemoAbierta(false)} />}
+        </div>
+    );
+}
+
+export default Presentacion;
