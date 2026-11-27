@@ -12,6 +12,48 @@
     font-weight: bold;
 }
 
+.sidebar-perfil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-avatar {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-primario);
+    font-weight: bold;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-nav a {
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: #d1d5db;
+}
+
+.sidebar-nav a:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Opción activa (la pone NavLink) */
+.sidebar-nav a.active {
+    background: var(--color-primario);
+    color: white;
+}
+
 /* 1024px o menos: el menú se esconde a la izquierda y se desliza al abrirse */
 @media (max-width: 1024px) {
     .sidebar {
