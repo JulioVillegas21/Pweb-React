@@ -1,7 +1,10 @@
+/* Igual al buscador del header de Express */
 .productos-buscador {
-    padding: 8px 10px;
-    border: 1px solid var(--color-borde);
-    border-radius: 6px;
+    width: 260px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-gris);
+    border-radius: 12px;
+    font: inherit;
     font-size: 14px;
 }
 
@@ -20,8 +23,6 @@
     align-items: center;
     gap: 16px;
     padding: 10px 16px;
-    border-radius: 8px;
-    background: white;
 }
 
 .producto-item:hover {

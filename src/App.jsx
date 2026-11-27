@@ -1,6 +1,8 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 import Layout from './components/Layout/Layout';
+import RutaProtegida from './components/RutaProtegida/RutaProtegida';
+import Login from './pages/Login/Login';
 import Home from './pages/Home/Home';
 import ProductsList from './pages/Products/ProductsList/ProductsList';
 import ProductView from './pages/Products/ProductView/ProductView';
@@ -10,11 +12,20 @@ import Profile from './pages/Profile/Profile';
 import NotFound from './pages/NotFound/NotFound';
 
 // Mapa de rutas de la app: cada path muestra una página.
-// Todas están anidadas dentro de Layout, así comparten el Sidebar y el Main Area.
 function App() {
     return (
         <Routes>
-            <Route element={<Layout />}>
+            {/* Pública: inicio de sesión */}
+            <Route path="/login" element={<Login />} />
+
+            {/* Todas las demás necesitan sesión (RutaProtegida) y comparten el Layout (Sidebar + Main Area) */}
+            <Route
+                element={
+                    <RutaProtegida>
+                        <Layout />
+                    </RutaProtegida>
+                }
+            >
                 <Route path="/" element={<Home />} />
                 <Route path="/home" element={<Navigate to="/" replace />} />
                 <Route path="/products" element={<ProductsList />} />

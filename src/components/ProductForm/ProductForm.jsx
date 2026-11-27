@@ -54,7 +54,7 @@ function ProductForm({ valoresIniciales, categorias, onGuardar }) {
     }
 
     return (
-        <form className="product-form" onSubmit={handleSubmit}>
+        <form className="product-form tarjeta" onSubmit={handleSubmit}>
             <label>
                 Nombre
                 <input name="name" value={producto.name} onChange={handleChange} required />

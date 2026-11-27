@@ -29,7 +29,7 @@ function Home() {
                 {error && <p className="aviso aviso-error">{error}</p>}
 
                 <div className="home-tarjetas">
-                    <section className="home-tarjeta">
+                    <section className="home-tarjeta tarjeta">
                         <h2>Productos</h2>
                         <p className="home-numero">{totalProductos}</p>
                         <p className="home-detalle">productos distintos cargados</p>
@@ -39,7 +39,7 @@ function Home() {
                         </div>
                     </section>
 
-                    <section className="home-tarjeta">
+                    <section className="home-tarjeta tarjeta">
                         <h2>Categorías</h2>
                         <p className="home-numero">{totalCategorias}</p>
                         <p className="home-detalle">categorías registradas</p>

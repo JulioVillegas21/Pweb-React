@@ -1,5 +1,5 @@
-import { NavLink, Link } from 'react-router-dom';
-import { getUsuarioActual } from '../../utils/session';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
+import { getUsuarioActual, cerrarSesion } from '../../utils/session';
 import './Sidebar.css';
 
 // Opciones del menú principal
@@ -13,11 +13,20 @@ const opciones = [
 // - abierto: si el menú se ve (solo importa en pantallas de 1024px o menos)
 // - cerrarMenu: lo cierra al elegir una opción
 function Sidebar({ abierto, cerrarMenu }) {
+    const navigate = useNavigate();
     const usuario = getUsuarioActual();
+
+    // Borra el token guardado y vuelve al login
+    function salir() {
+        cerrarSesion();
+        navigate('/login');
+    }
 
     return (
         <aside className={abierto ? 'sidebar sidebar-abierto' : 'sidebar'}>
-            <div className="sidebar-logo">Mi Ecommerce</div>
+            <Link to="/" className="logo sidebar-logo" onClick={cerrarMenu}>
+                <strong>Mi</strong>Ecommerce
+            </Link>
 
             {/* Botón de perfil */}
             <Link to="/profile" className="sidebar-perfil" onClick={cerrarMenu}>
@@ -34,6 +43,10 @@ function Sidebar({ abierto, cerrarMenu }) {
                     </NavLink>
                 ))}
             </nav>
+
+            <button className="sidebar-salir" onClick={salir}>
+                Cerrar sesión
+            </button>
         </aside>
     );
 }

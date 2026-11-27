@@ -4,8 +4,6 @@
     gap: 14px;
     max-width: 640px;
     padding: 20px;
-    border-radius: 10px;
-    background: white;
 }
 
 .product-form label {
@@ -21,9 +19,16 @@
 .product-form select {
     padding: 8px 10px;
     border: 1px solid var(--color-borde);
-    border-radius: 6px;
+    border-radius: 12px;
     font: inherit;
     font-weight: normal;
+}
+
+.product-form input:focus,
+.product-form textarea:focus,
+.product-form select:focus {
+    border-color: var(--color-primario);
+    outline: none;
 }
 
 .product-form-fila {

@@ -1,0 +1,56 @@
+/* Misma caja que el login de la app Express (blanca, redondeada y con sombra) */
+.login {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-caja {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 384px;
+    padding: 40px 28px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+}
+
+.login-caja .logo {
+    margin: 0;
+    font-size: 30px;
+    text-align: center;
+}
+
+.login-subtitulo {
+    margin: -12px 0 8px;
+    color: var(--color-gris);
+    text-align: center;
+}
+
+.login-caja label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-caja input {
+    padding: 12px 16px;
+    border: 2px solid #d1d5db;
+    border-radius: 999px;
+    font: inherit;
+}
+
+.login-caja input:focus {
+    border-color: var(--color-primario);
+    outline: none;
+}
+
+.login-caja .boton {
+    padding: 12px;
+    font-size: 16px;
+}
