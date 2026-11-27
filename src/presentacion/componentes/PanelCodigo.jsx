@@ -1,4 +1,5 @@
 import { Highlight, themes } from 'prism-react-renderer';
+import Icono from './Icono';
 import codigo from '../datos/codigo.json';
 
 // Un fragmento de código con número de línea real y las líneas importantes resaltadas
@@ -18,7 +19,7 @@ function Fragmento({ id }) {
             {fragmento.bloques.map((bloque, b) => (
                 <div key={b}>
                     {b > 0 && <div className="pres-fragmento-salto">⋮</div>}
-                    <Highlight theme={themes.nightOwl} code={bloque.lineas.join('\n')} language={lenguaje}>
+                    <Highlight theme={themes.oneLight} code={bloque.lineas.join('\n')} language={lenguaje}>
                         {({ tokens, getLineProps, getTokenProps }) => (
                             <pre className="pres-codigo">
                                 {tokens.map((linea, i) => {
@@ -56,7 +57,9 @@ function PanelCodigo({ abierto, paso, numero, total, onCerrar }) {
                         <span className="pres-panel-paso">Paso {numero} de {total}</span>
                         <h2>{paso.titulo}</h2>
                     </div>
-                    <button className="pres-cerrar" onClick={onCerrar} aria-label="Cerrar (Esc)">✕</button>
+                    <button className="pres-cerrar" onClick={onCerrar} aria-label="Cerrar (Esc)">
+                        <Icono nombre="cerrar" tamano={16} />
+                    </button>
                 </header>
 
                 <p className="pres-panel-explicacion">{paso.explicacion}</p>

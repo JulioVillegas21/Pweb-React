@@ -1,45 +1,45 @@
+import Icono from './Icono';
+
 // Pantalla inicial: título, tecnologías y un acceso a cada flujo
-const tecnologias = ['Node.js', 'Express 5', 'EJS', 'SQLite', 'express-session', 'bcrypt', 'JWT', 'WebSocket', 'React + Vite'];
+const tecnologias = ['Node.js', 'Express', 'EJS', 'SQLite', 'express-session', 'bcrypt', 'JWT', 'WebSocket', 'React'];
 
 function Portada({ flujos, onElegirFlujo, onDemo }) {
     return (
         <main className="pres-portada">
-            <div className="pres-portada-cabecera">
-                <p className="pres-sobretitulo">Programación Web · Defensa del proyecto</p>
-                <h1 className="pres-logo-grande">
-                    <strong>Mi</strong>Ecommerce
-                </h1>
-                <p className="pres-bajada">Cómo viaja una petición por nuestro proyecto, paso a paso y con el código real.</p>
-                <ul className="pres-tecnologias">
-                    {tecnologias.map((t) => (
-                        <li key={t}>{t}</li>
-                    ))}
-                </ul>
-            </div>
+            <header className="pres-portada-cabecera">
+                <p className="pres-sobretitulo">MiEcommerce · Programación Web</p>
+                <h1 className="pres-titular">Cómo viaja una petición.</h1>
+                <p className="pres-bajada">Seis recorridos por el proyecto, paso a paso y con el código real.</p>
+                <p className="pres-tecnologias">{tecnologias.join('  ·  ')}</p>
+                <div className="pres-portada-acciones">
+                    <button className="pres-boton pres-boton-principal" onClick={() => onElegirFlujo(0)}>
+                        Empezar
+                    </button>
+                    <button className="pres-enlace" onClick={onDemo}>
+                        Demo en vivo del JWT <Icono nombre="derecha" tamano={16} />
+                    </button>
+                </div>
+            </header>
 
             <div className="pres-flujos">
                 {flujos.map((flujo, i) => (
                     <button key={flujo.id} className="pres-flujo-card" onClick={() => onElegirFlujo(i)} style={{ '--i': i }}>
-                        <span className="pres-flujo-numero">{i + 1}</span>
-                        <span className="pres-flujo-icono">{flujo.icono}</span>
+                        <span className="pres-flujo-icono">
+                            <Icono nombre={flujo.icono} tamano={22} />
+                        </span>
+                        <span className="pres-flujo-numero">0{i + 1}</span>
                         <strong>{flujo.titulo}</strong>
                         <span className="pres-flujo-sub">{flujo.subtitulo}</span>
-                        <span className="pres-flujo-pasos">{flujo.pasos.length} pasos →</span>
+                        <span className="pres-flujo-pasos">
+                            {flujo.pasos.length} pasos <Icono nombre="derecha" tamano={14} />
+                        </span>
                     </button>
                 ))}
             </div>
 
-            <div className="pres-portada-pie">
-                <button className="pres-boton pres-boton-principal" onClick={() => onElegirFlujo(0)}>
-                    Empezar
-                </button>
-                <button className="pres-boton" onClick={onDemo}>
-                    🔑 Demo en vivo del JWT
-                </button>
-                <p className="pres-atajos">
-                    <kbd>←</kbd> <kbd>→</kbd> pasos · <kbd>Enter</kbd> código · <kbd>P</kbd> autoplay · <kbd>1</kbd>–<kbd>{flujos.length}</kbd> flujos · <kbd>Esc</kbd> volver
-                </p>
-            </div>
+            <p className="pres-atajos">
+                <kbd>←</kbd> <kbd>→</kbd> pasos · <kbd>Enter</kbd> código · <kbd>P</kbd> reproducir · <kbd>1</kbd>–<kbd>{flujos.length}</kbd> flujos · <kbd>Esc</kbd> volver
+            </p>
         </main>
     );
 }

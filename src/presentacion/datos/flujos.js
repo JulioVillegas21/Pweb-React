@@ -4,17 +4,17 @@
 
 // Carriles posibles (columnas del diagrama)
 export const carriles = {
-    navegador: { nombre: 'Navegador', icono: '🌐', detalle: 'Chrome / la persona usuaria' },
-    react: { nombre: 'React', icono: '⚛️', detalle: 'Dashboard (Vite)' },
-    storage: { nombre: 'localStorage', icono: '🗄️', detalle: 'Guarda el JWT' },
-    express: { nombre: 'Express', icono: '🚂', detalle: 'app.js / router' },
-    middleware: { nombre: 'Middlewares', icono: '🛡️', detalle: 'Filtros antes del controller' },
-    controller: { nombre: 'Controller', icono: '🎮', detalle: 'Recibe req y arma res' },
-    service: { nombre: 'Service', icono: '⚙️', detalle: 'Reglas de negocio' },
-    model: { nombre: 'Model', icono: '🧩', detalle: 'Consultas SQL' },
-    db: { nombre: 'SQLite', icono: '💾', detalle: 'database.db' },
-    vista: { nombre: 'Vista EJS', icono: '📄', detalle: 'HTML en el servidor' },
-    websocket: { nombre: 'WebSocket', icono: '🔌', detalle: 'Avisos en tiempo real' },
+    navegador: { nombre: 'Navegador', icono: 'navegador', detalle: 'Chrome / la persona usuaria' },
+    react: { nombre: 'React', icono: 'react', detalle: 'Dashboard (Vite)' },
+    storage: { nombre: 'localStorage', icono: 'storage', detalle: 'Guarda el JWT' },
+    express: { nombre: 'Express', icono: 'express', detalle: 'app.js / router' },
+    middleware: { nombre: 'Middlewares', icono: 'middleware', detalle: 'Filtros antes del controller' },
+    controller: { nombre: 'Controller', icono: 'controller', detalle: 'Recibe req y arma res' },
+    service: { nombre: 'Service', icono: 'service', detalle: 'Reglas de negocio' },
+    model: { nombre: 'Model', icono: 'model', detalle: 'Consultas SQL' },
+    db: { nombre: 'SQLite', icono: 'db', detalle: 'database.db' },
+    vista: { nombre: 'Vista EJS', icono: 'vista', detalle: 'HTML en el servidor' },
+    websocket: { nombre: 'WebSocket', icono: 'websocket', detalle: 'Avisos en tiempo real' },
 };
 
 export const flujos = [
@@ -23,7 +23,7 @@ export const flujos = [
         corto: 'Inicio Express',
         titulo: 'Entrar al inicio de la tienda',
         subtitulo: 'GET / → HTML renderizado con EJS',
-        icono: '🏠',
+        icono: 'casa',
         carriles: ['navegador', 'express', 'middleware', 'controller', 'service', 'model', 'db', 'vista'],
         pasos: [
             {
@@ -94,7 +94,7 @@ export const flujos = [
         corto: 'Login JWT',
         titulo: 'Login en el dashboard y el JWT',
         subtitulo: 'POST /api/auth/login → token firmado',
-        icono: '🔑',
+        icono: 'llave',
         demoJwt: true,
         carriles: ['storage', 'react', 'express', 'controller', 'service', 'model', 'db'],
         pasos: [
@@ -167,7 +167,7 @@ export const flujos = [
         corto: 'Ruta protegida',
         titulo: 'Petición protegida: editar un producto',
         subtitulo: 'PUT /api/products/:id con Bearer token',
-        icono: '🛡️',
+        icono: 'candado',
         carriles: ['storage', 'react', 'express', 'middleware', 'controller', 'service', 'model', 'db'],
         pasos: [
             {
@@ -239,7 +239,7 @@ export const flujos = [
         corto: 'Carrito',
         titulo: 'Agregar un producto al carrito',
         subtitulo: 'POST /cart/add → sesión + stock + WebSocket',
-        icono: '🛒',
+        icono: 'carrito',
         carriles: ['navegador', 'express', 'middleware', 'controller', 'service', 'model', 'db', 'websocket'],
         pasos: [
             {
@@ -298,7 +298,7 @@ export const flujos = [
         corto: 'Login sesión',
         titulo: 'Login en la tienda con sesión',
         subtitulo: 'POST /login → cookie connect.sid',
-        icono: '🍪',
+        icono: 'cookie',
         carriles: ['navegador', 'express', 'middleware', 'controller', 'service', 'db'],
         pasos: [
             {
@@ -351,7 +351,7 @@ export const flujos = [
         corto: 'Registro',
         titulo: 'Registro de un usuario',
         subtitulo: 'POST /register → bcrypt.hash → INSERT',
-        icono: '📝',
+        icono: 'registro',
         carriles: ['navegador', 'express', 'controller', 'service', 'model', 'db'],
         pasos: [
             {

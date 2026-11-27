@@ -1,4 +1,5 @@
 import Diagrama from './Diagrama';
+import Icono from './Icono';
 import { DURACION_AUTOPLAY } from '../datos/config';
 
 // Pantalla de un flujo: barra superior, diagrama animado, el paso actual y la línea de tiempo
@@ -14,56 +15,57 @@ function Escena({
         <div className="pres-escena">
             <header className="pres-barra">
                 <button className="pres-logo" onClick={onPortada} title="Volver a la portada (Esc)">
-                    <strong>Mi</strong>Ecommerce
+                    MiEcommerce
                 </button>
 
-                <nav className="pres-pestanias">
+                {/* Control segmentado con los flujos */}
+                <nav className="pres-segmentos">
                     {flujos.map((f, i) => (
                         <button
                             key={f.id}
-                            className={i === flujoIdx ? 'pres-pestania pres-pestania-activa' : 'pres-pestania'}
+                            className={i === flujoIdx ? 'pres-segmento pres-segmento-activo' : 'pres-segmento'}
                             onClick={() => onElegirFlujo(i)}
                             title={`${f.titulo} (${i + 1})`}
                         >
-                            <span>{f.icono}</span>
-                            <span className="pres-pestania-texto">{f.corto}</span>
+                            {f.corto}
                         </button>
                     ))}
                 </nav>
 
-                <button className={autoplay ? 'pres-boton pres-boton-play pres-boton-activo' : 'pres-boton pres-boton-play'} onClick={onAutoplay} title="Autoplay (P)">
-                    {autoplay ? '⏸ Pausa' : '▶ Autoplay'}
+                <button className="pres-boton-icono" onClick={onAutoplay} title={autoplay ? 'Pausar (P)' : 'Reproducir (P)'} aria-label={autoplay ? 'Pausar' : 'Reproducir'}>
+                    <Icono nombre={autoplay ? 'pausa' : 'play'} tamano={16} />
                 </button>
             </header>
 
             <section className="pres-titulo-flujo">
-                <span className="pres-titulo-icono">{flujo.icono}</span>
-                <div>
-                    <h1>{flujo.titulo}</h1>
-                    <p>{flujo.subtitulo}</p>
-                </div>
+                <p className="pres-sobretitulo">{flujo.subtitulo}</p>
+                <h1>{flujo.titulo}</h1>
             </section>
 
             <Diagrama flujo={flujo} paso={paso} />
 
             {/* Paso actual. key: se reinicia la animación de entrada en cada paso */}
             <section className="pres-paso" key={`${flujo.id}-${paso}`}>
-                <div className="pres-paso-numero">
-                    {paso + 1}
-                    <span>/{flujo.pasos.length}</span>
-                </div>
                 <div className="pres-paso-texto">
+                    <p className="pres-paso-numero">
+                        Paso {paso + 1} de {flujo.pasos.length}
+                    </p>
                     <h2>{actual.titulo}</h2>
                     <p>{actual.explicacion}</p>
-                    {esUltimo && flujo.cierre && <p className="pres-cierre">💡 {flujo.cierre}</p>}
+                    {esUltimo && flujo.cierre && (
+                        <div className="pres-cierre">
+                            <span>En resumen</span>
+                            <p>{flujo.cierre}</p>
+                        </div>
+                    )}
                 </div>
                 <div className="pres-paso-acciones">
                     <button className="pres-boton pres-boton-principal" onClick={onVerCodigo}>
-                        {'</>'} Ver código
+                        <Icono nombre="codigo" tamano={16} /> Ver código
                     </button>
                     {actual.demo && (
                         <button className="pres-boton" onClick={onDemo}>
-                            🔑 Probar en vivo
+                            Probar en vivo
                         </button>
                     )}
                 </div>
@@ -71,7 +73,9 @@ function Escena({
             </section>
 
             <footer className="pres-pie">
-                <button className="pres-flecha-nav" onClick={onAnterior} aria-label="Paso anterior">←</button>
+                <button className="pres-boton-icono" onClick={onAnterior} aria-label="Paso anterior">
+                    <Icono nombre="izquierda" tamano={18} />
+                </button>
 
                 {/* Línea de tiempo: click en un paso = ir a ese paso y abrir su código */}
                 <ol className="pres-linea-tiempo">
@@ -82,14 +86,16 @@ function Escena({
                                 onClick={() => onElegirPaso(i)}
                                 title={`${i + 1}. ${p.titulo}`}
                             >
-                                <span className="pres-hito-punto">{i + 1}</span>
+                                <span className="pres-hito-punto" />
                                 <span className="pres-hito-texto">{p.titulo}</span>
                             </button>
                         </li>
                     ))}
                 </ol>
 
-                <button className="pres-flecha-nav" onClick={onSiguiente} aria-label="Paso siguiente">→</button>
+                <button className="pres-boton-icono" onClick={onSiguiente} aria-label="Paso siguiente">
+                    <Icono nombre="derecha" tamano={18} />
+                </button>
             </footer>
         </div>
     );
