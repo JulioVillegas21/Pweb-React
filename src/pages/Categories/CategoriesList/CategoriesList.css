@@ -1,0 +1,19 @@
+.categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.categoria {
+    padding: 16px;
+    border-radius: 8px;
+    background: white;
+}
+
+.categoria-id {
+    margin-right: 8px;
+    color: var(--color-gris);
+}

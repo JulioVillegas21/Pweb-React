@@ -1,0 +1,76 @@
+.sidebar {
+    /* En escritorio queda fijo a la izquierda aunque se haga scroll */
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 240px;
+    flex-shrink: 0;
+    padding: 20px 16px;
+    background: var(--color-sidebar);
+    color: white;
+}
+
+.sidebar-logo {
+    margin-bottom: 24px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.sidebar-perfil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-avatar {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-primario);
+    font-weight: bold;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-nav a {
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: #d1d5db;
+}
+
+.sidebar-nav a:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Opción activa (la pone NavLink) */
+.sidebar-nav a.active {
+    background: var(--color-primario);
+    color: white;
+}
+
+/* 1024px o menos: el menú se esconde a la izquierda y se desliza al abrirse */
+@media (max-width: 1024px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 20;
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar-abierto {
+        transform: translateX(0);
+    }
+}

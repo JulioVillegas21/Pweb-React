@@ -1,0 +1,58 @@
+.productos-buscador {
+    padding: 8px 10px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.productos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.producto-item {
+    display: grid;
+    grid-template-columns: 56px 1fr 100px 110px;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: white;
+}
+
+.producto-item:hover {
+    outline: 2px solid var(--color-primario);
+}
+
+.producto-item img {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.producto-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.producto-info span {
+    color: var(--color-gris);
+    font-size: 13px;
+}
+
+.producto-precio {
+    font-weight: bold;
+    text-align: right;
+}
+
+@media (max-width: 600px) {
+    .producto-item {
+        grid-template-columns: 56px 1fr;
+    }
+}

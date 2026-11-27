@@ -1,0 +1,41 @@
+/* El header queda fijo arriba aunque se haga scroll del contenido */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--color-borde);
+    background: white;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.header-izquierda,
+.header-derecha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* El botón ☰ solo aparece en pantallas de 1024px o menos */
+.header-menu {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+    .header-menu {
+        display: block;
+    }
+}

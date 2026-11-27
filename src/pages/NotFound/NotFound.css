@@ -1,0 +1,10 @@
+.not-found {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.not-found h2 {
+    margin: 0;
+    font-size: 64px;
+    color: var(--color-primario);
+}
