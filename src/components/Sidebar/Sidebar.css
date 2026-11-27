@@ -1,4 +1,8 @@
 .sidebar {
+    /* En escritorio queda fijo a la izquierda aunque se haga scroll */
+    position: sticky;
+    top: 0;
+    height: 100vh;
     width: 240px;
     flex-shrink: 0;
     padding: 20px 16px;
