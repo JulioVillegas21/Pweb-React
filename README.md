@@ -36,6 +36,15 @@ Vienen cargados en la `database.db` de ProgWeb (si no están, correr `npm run se
 | vendedor@miecommerce.com | admin123 | admin |
 | cliente@miecommerce.com | cliente123 | consumer (el dashboard no lo deja entrar) |
 
+## Ventas
+
+- `/sales` (menú **Ventas**): métricas que vienen de `GET /api/stats/sales` (solo admin).
+- Total vendido, cantidad de pedidos, ticket promedio y unidades vendidas.
+- Productos más vendidos y ventas por categoría (barras hechas con CSS, componente `BarList`).
+- Productos con menos stock (click para ir a reponerlo), pedidos por estado y últimos pedidos.
+- El Home muestra además una tarjeta con el total vendido.
+- Los datos salen de los pedidos de prueba de ProgWeb (`npm run seed-orders`).
+
 ## Categorías
 
 - `/categories`: listado con la foto de cada categoría. Click en una para editarla.
@@ -49,12 +58,13 @@ Vienen cargados en la `database.db` de ProgWeb (si no están, correr `npm run se
 ```
 src/
 ├── assets/          imágenes, íconos
-├── components/      componentes reutilizables (Layout, Sidebar, Header, ProductForm, CategoryForm, RutaProtegida)
+├── components/      componentes reutilizables (Layout, Sidebar, Header, ProductForm, CategoryForm, BarList, RutaProtegida)
 ├── pages/           una carpeta por página (componente .jsx + su .css)
 │   ├── Login/
 │   ├── Home/
 │   ├── Products/ProductsList, ProductView, ProductNew
 │   ├── Categories/CategoriesList, CategoryView, CategoryNew
+│   ├── Sales/
 │   ├── Profile/
 │   └── NotFound/
 ├── utils/api.js     funciones fetch para hablar con la API Rest
