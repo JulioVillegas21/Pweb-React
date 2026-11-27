@@ -48,11 +48,11 @@ function ProductsList() {
                     {productosFiltrados.map((producto) => (
                         <li key={producto.id}>
                             {/* Cada producto es un link a su página /products/:id */}
-                            <Link to={`/products/${producto.id}`} className="producto-item">
+                            <Link to={`/products/${producto.id}`} className="producto-item tarjeta">
                                 <img src={producto.images_main} alt={producto.name} />
                                 <div className="producto-info">
                                     <strong>{producto.name}</strong>
-                                    <span>ID: {producto.id}</span>
+                                    <span>ID: {producto.id} · {producto.category_name}</span>
                                 </div>
                                 <span>Stock: {producto.stock}</span>
                                 <span className="producto-precio">${producto.price}</span>

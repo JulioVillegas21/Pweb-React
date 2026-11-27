@@ -51,7 +51,7 @@ function ProductView() {
             <Header titulo={producto.name} />
             <div className="content">
                 {/* Resumen rápido del producto */}
-                <div className="producto-resumen">
+                <div className="producto-resumen tarjeta">
                     {producto.images_main && <img src={producto.images_main} alt={producto.name} />}
                     <div>
                         <h2>{producto.name}</h2>

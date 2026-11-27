@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import Header from '../../../components/Header/Header';
-import { getCategories } from '../../../utils/api';
+import { getCategories, urlImagen } from '../../../utils/api';
 import './CategoriesList.css';
 
-// Listado simple de las categorías que devuelve la API
+// Listado de las categorías que devuelve la API, cada una con su foto
 function CategoriesList() {
     const [categorias, setCategorias] = useState([]);
     const [cargando, setCargando] = useState(true);
@@ -25,9 +25,13 @@ function CategoriesList() {
 
                 <ul className="categorias">
                     {categorias.map((categoria) => (
-                        <li key={categoria.id} className="categoria">
-                            <span className="categoria-id">#{categoria.id}</span>
-                            {categoria.name}
+                        <li key={categoria.id} className="categoria tarjeta">
+                            {/* La foto está en el servidor Express (public/images), por eso usamos urlImagen */}
+                            <div className="categoria-foto">
+                                <img src={urlImagen(categoria.photo)} alt={categoria.name} />
+                            </div>
+                            <strong>{categoria.name}</strong>
+                            <span className="categoria-id">ID: {categoria.id}</span>
                         </li>
                     ))}
                 </ul>

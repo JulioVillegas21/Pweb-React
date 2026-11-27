@@ -1,19 +1,39 @@
 .categorias {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .categoria {
-    padding: 16px;
-    border-radius: 8px;
-    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 20px 16px;
+    text-align: center;
+}
+
+/* Los íconos de categoría de la app Express son blancos: los mostramos sobre el mismo fondo oscuro de su barra */
+.categoria-foto {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: #111827;
+}
+
+.categoria-foto img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
 }
 
 .categoria-id {
-    margin-right: 8px;
     color: var(--color-gris);
+    font-size: 13px;
 }

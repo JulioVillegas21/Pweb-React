@@ -10,7 +10,7 @@ function Profile() {
         <>
             <Header titulo="Perfil" />
             <div className="content">
-                <div className="perfil">
+                <div className="perfil tarjeta">
                     <p><strong>Nombre:</strong> {usuario.name}</p>
                     <p><strong>Email:</strong> {usuario.email}</p>
                     <p><strong>Rol:</strong> {usuario.role}</p>
