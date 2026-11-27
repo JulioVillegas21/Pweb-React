@@ -1,0 +1,24 @@
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-area {
+    flex: 1;
+    min-width: 0; /* evita que el contenido ancho rompa el flex */
+}
+
+/* Pantallas de 1024px o menos: el sidebar sale del flujo y se abre encima del Main Area */
+.layout-fondo {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .layout-fondo {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: rgba(0, 0, 0, 0.4);
+    }
+}
