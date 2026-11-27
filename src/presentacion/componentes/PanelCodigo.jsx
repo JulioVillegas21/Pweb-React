@@ -19,7 +19,7 @@ function Fragmento({ id }) {
             {fragmento.bloques.map((bloque, b) => (
                 <div key={b}>
                     {b > 0 && <div className="pres-fragmento-salto">⋮</div>}
-                    <Highlight theme={themes.oneLight} code={bloque.lineas.join('\n')} language={lenguaje}>
+                    <Highlight theme={themes.oneDark} code={bloque.lineas.join('\n')} language={lenguaje}>
                         {({ tokens, getLineProps, getTokenProps }) => (
                             <pre className="pres-codigo">
                                 {tokens.map((linea, i) => {
