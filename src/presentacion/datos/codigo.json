@@ -1,0 +1,1582 @@
+{
+  "app.server": {
+    "repo": "ProgWeb",
+    "archivo": "app.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 62,
+        "lineas": [
+          "const server = http.createServer(app);",
+          "ws.init(server);",
+          "server.listen(PORT, () => console.log(\"Server is Ready! ☝️🤓\"));"
+        ]
+      }
+    ],
+    "resaltar": [
+      62,
+      63,
+      64
+    ]
+  },
+  "app.middlewares": {
+    "repo": "ProgWeb",
+    "archivo": "app.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 37,
+        "lineas": [
+          "app.use(express.static(\"public\"));",
+          "",
+          "// API REST (JSON) bajo /api. Va antes de la sesión para que sea stateless (no crea cookies ni carrito).",
+          "// Adentro tiene CORS, express.json() y errores en formato JSON (ver src/routes/api/index.js)",
+          "app.use(\"/api\", apiRoutes);",
+          "",
+          "app.use(express.json()); //parsea el body en formato JSON",
+          "app.use(express.urlencoded({ extended: true })); //parsea el body de formularios HTML (<form method=\"POST\">). Sin esto, req.body sería undefined",
+          "app.use(session);",
+          "app.use(initCart);",
+          "app.use(cargarUsuario); // deja el usuario logueado en res.locals.user para las vistas",
+          "",
+          "////////////////////////////////////////////////////////////////////////////////////////////////////////////////",
+          "// ----------------------------------  Rutas (ver src/routes/index.js)  --------------------------------------//",
+          "////////////////////////////////////////////////////////////////////////////////////////////////////////////////",
+          "",
+          "app.use(routes);"
+        ]
+      }
+    ],
+    "resaltar": [
+      37,
+      41,
+      45,
+      46,
+      47,
+      53
+    ]
+  },
+  "app.parsers": {
+    "repo": "ProgWeb",
+    "archivo": "app.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 43,
+        "lineas": [
+          "app.use(express.json()); //parsea el body en formato JSON",
+          "app.use(express.urlencoded({ extended: true })); //parsea el body de formularios HTML (<form method=\"POST\">). Sin esto, req.body sería undefined",
+          "app.use(session);",
+          "app.use(initCart);",
+          "app.use(cargarUsuario); // deja el usuario logueado en res.locals.user para las vistas"
+        ]
+      }
+    ],
+    "resaltar": [
+      44,
+      45
+    ]
+  },
+  "session.config": {
+    "repo": "ProgWeb",
+    "archivo": "src/config/session.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 1,
+        "lineas": [
+          "const session = require('express-session');",
+          "const { SESSION_SECRET } = require('./env');",
+          "",
+          "module.exports = session({",
+          "    secret: SESSION_SECRET,  //Esto es la firma que valida las cookies (viene del .env)",
+          "    resave: false, //Esto hace que la sesion no se vuelva a reescribir si alguien la toco",
+          "    saveUninitialized: false, //no crea / manda cookie hasta que guardemos algo de verdad",
+          "    cookie: {",
+          "        httpOnly : true,",
+          "        sameSite: 'lax'",
+          "        //aca puede ir un parametro para que la sesion dure aun si el navegador se cierra \"maxAge\"",
+          "    }",
+          "});"
+        ]
+      }
+    ],
+    "resaltar": [
+      4,
+      5,
+      7,
+      9
+    ]
+  },
+  "cart.initCart": {
+    "repo": "ProgWeb",
+    "archivo": "src/middlewares/cart.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 3,
+        "lineas": [
+          "// Inicializa el carrito en la sesion y deja el contador disponible en todas las vistas",
+          "function initCart(req, res, next) {",
+          "    if (!req.session) {",
+          "        return next();",
+          "    }",
+          "    if (!req.session.carrito) {",
+          "        /** @type {objetocarrito[]} */",
+          "        req.session.carrito = [];",
+          "    }",
+          "    res.locals.contador = contadorCarrito(req.session.carrito);",
+          "    next();",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      8,
+      10,
+      12
+    ]
+  },
+  "sessionAuth.cargarUsuario": {
+    "repo": "ProgWeb",
+    "archivo": "src/middlewares/sessionAuth.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 4,
+        "lineas": [
+          "/**",
+          " * Carga el usuario de la sesión y lo deja disponible en todas las vistas (res.locals.user).",
+          " * Se vuelve a leer de la base para tener el rol actualizado.",
+          " */",
+          "function cargarUsuario(req, res, next) {",
+          "    res.locals.user = null;",
+          "",
+          "    if (req.session && req.session.user) {",
+          "        const usuario = userService.getUsuarioPorId(req.session.user.id);",
+          "        if (usuario) {",
+          "            req.session.user = usuario;",
+          "            res.locals.user = usuario;",
+          "        } else {",
+          "            delete req.session.user; // el usuario ya no existe",
+          "        }",
+          "    }",
+          "",
+          "    next();",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      11,
+      12,
+      15
+    ]
+  },
+  "sessionAuth.requireLogin": {
+    "repo": "ProgWeb",
+    "archivo": "src/middlewares/sessionAuth.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 24,
+        "lineas": [
+          "// Solo personas logueadas (si no, al login)",
+          "function requireLogin(req, res, next) {",
+          "    if (req.session.user) {",
+          "        return next();",
+          "    }",
+          "    req.session.flash = 'Iniciá sesión para continuar.';",
+          "    res.redirect('/login');",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      26,
+      29,
+      30
+    ]
+  },
+  "sessionAuth.soloInvitados": {
+    "repo": "ProgWeb",
+    "archivo": "src/middlewares/sessionAuth.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 33,
+        "lineas": [
+          "// Solo personas NO logueadas (login y registro)",
+          "function soloInvitados(req, res, next) {",
+          "    if (!req.session.user) {",
+          "        return next();",
+          "    }",
+          "    res.redirect('/');",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      35,
+      38
+    ]
+  },
+  "routes.home": {
+    "repo": "ProgWeb",
+    "archivo": "src/routes/index.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 19,
+        "lineas": [
+          "router.get(\"/\", (req, res) => {",
+          "    const productos = productService.getRandomProducts();",
+          "    const flash = req.session.flash;",
+          "    req.session.flash = null;",
+          "    const productosMasLlevados = productService.getMostRequestedProducts();",
+          "    const contador = contadorCarrito(req.session.carrito);",
+          "    res.render(\"pages/index\", {",
+          "        titulo: \"Inicio\",",
+          "        categories: getCategorias(),",
+          "        productos,",
+          "        productosMasLlevados,",
+          "        flash,",
+          "        contador",
+          "    });",
+          "});"
+        ]
+      }
+    ],
+    "resaltar": [
+      20,
+      23,
+      25,
+      27
+    ]
+  },
+  "routes.cart": {
+    "repo": "ProgWeb",
+    "archivo": "src/routes/index.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 42,
+        "lineas": [
+          "// ------------------- Usuarios autenticados -------------------",
+          "",
+          "router.use(\"/cart\", requireLogin, cartRoutes);",
+          "router.use(\"/orders\", requireLogin, ordersRoutes);"
+        ]
+      }
+    ],
+    "resaltar": [
+      44
+    ]
+  },
+  "productService.home": {
+    "repo": "ProgWeb",
+    "archivo": "src/services/productService.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 4,
+        "lineas": [
+          "function getRandomProducts(excludedId) {",
+          "    return productsModel.productosRandom(excludedId);",
+          "}"
+        ]
+      },
+      {
+        "desde": 25,
+        "lineas": [
+          "function getMostRequestedProducts() {",
+          "    return productsModel.productosMasLlevados();",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      5,
+      26
+    ]
+  },
+  "productModel.home": {
+    "repo": "ProgWeb",
+    "archivo": "src/models/productModel.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 5,
+        "lineas": [
+          "function productosRandom(id){",
+          "    ",
+          "    const productosDisponibles = database.prepare(\"SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON c.id = p.id_Category\").all(); // hago esto ya que no tengo una llamada que me productos ramdom ",
+          "    ",
+          "        const filtrados = id === undefined",
+          "        ? productosDisponibles",
+          "        : productosDisponibles.filter(product => product.id !== parseInt(id));",
+          "",
+          "    return [...filtrados]",
+          "        .sort(() => Math.random() - 0.5)",
+          "        .slice(0, 5);",
+          "}"
+        ]
+      },
+      {
+        "desde": 105,
+        "lineas": [
+          "function productosMasLlevados(){",
+          "    return database.prepare(\"SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON c.id = p.id_Category ORDER BY p.maspedido DESC LIMIT 5\").all();",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      7,
+      106
+    ]
+  },
+  "views.layout": {
+    "repo": "ProgWeb",
+    "archivo": "src/views/pages/layouts.ejs",
+    "lenguaje": "markup",
+    "bloques": [
+      {
+        "desde": 10,
+        "lineas": [
+          "<body class=\"bg-[#E5E5E5] min-h-screen flex flex-col\">",
+          "    <%- include('../partials/header', { contador: typeof contador !== 'undefined' ? contador : 0 }) %>",
+          "",
+          "    <main class=\"flex-1\">",
+          "        <%- body %>",
+          "    </main>"
+        ]
+      }
+    ],
+    "resaltar": [
+      11,
+      14
+    ]
+  },
+  "views.indexLoop": {
+    "repo": "ProgWeb",
+    "archivo": "src/views/pages/index.ejs",
+    "lenguaje": "markup",
+    "bloques": [
+      {
+        "desde": 37,
+        "lineas": [
+          "            <div class=\"contenedor-tarjetas\">",
+          "                <% productos.forEach(producto => { %>",
+          "                    <%- include('../partials/productCard', { producto: producto }) %>",
+          "                <% }) %>",
+          "            </div>"
+        ]
+      }
+    ],
+    "resaltar": [
+      38,
+      39
+    ]
+  },
+  "views.productCard": {
+    "repo": "ProgWeb",
+    "archivo": "src/views/partials/productCard.ejs",
+    "lenguaje": "markup",
+    "bloques": [
+      {
+        "desde": 13,
+        "lineas": [
+          "    <div class=\"flex flex-col flex-1\">",
+          "        <span class=\"text-xs font-semibold text-emerald-600 uppercase mb-1\">",
+          "            <%= producto.category_name || 'Sin categoría' %>",
+          "        </span>",
+          "        <a href=\"/product/<%= producto.id %>\" class=\"font-bold text-gray-800 text-lg leading-snug line-clamp-2 min-h-[3.5rem] hover:text-emerald-600\">",
+          "            <%= producto.name %>",
+          "        </a>",
+          "        <p class=\"mt-2\">",
+          "            <span class=\"text-2xl font-black text-gray-900\"><%= producto.price %></span>",
+          "            <span class=\"text-sm font-bold text-gray-500 uppercase\">puntos</span>",
+          "        </p>",
+          "        <p class=\"text-xs font-bold uppercase tracking-wide mb-4 <%= producto.stock > 0 ? 'text-gray-700' : 'text-red-500' %>\">",
+          "            Stock: <%= producto.stock %>",
+          "        </p>"
+        ]
+      }
+    ],
+    "resaltar": [
+      15,
+      18,
+      21,
+      24
+    ]
+  },
+  "views.cartForm": {
+    "repo": "ProgWeb",
+    "archivo": "src/views/partials/productCard.ejs",
+    "lenguaje": "markup",
+    "bloques": [
+      {
+        "desde": 29,
+        "lineas": [
+          "            <% if (producto.stock > 0) { %>",
+          "                <form action=\"/cart/add\" method=\"POST\">",
+          "                    <input type=\"hidden\" name=\"productId\" value=\"<%= producto.id %>\">",
+          "                    <button type=\"submit\" class=\"w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2 px-4 rounded-xl transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer\">",
+          "                        <img src=\"/images/Carrito.svg\" class=\"h-5 w-5\" alt=\"\">",
+          "                        <span>Agregar al carrito</span>",
+          "                    </button>",
+          "                </form>"
+        ]
+      }
+    ],
+    "resaltar": [
+      30,
+      31
+    ]
+  },
+  "authRoutes": {
+    "repo": "ProgWeb",
+    "archivo": "src/routes/authRoutes.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 6,
+        "lineas": [
+          "// Login y registro: solo para quienes no iniciaron sesión",
+          "router.get('/register', soloInvitados, auth.metodoGet);",
+          "router.post('/register', soloInvitados, auth.metodoPost);",
+          "router.get('/login', soloInvitados, auth.loginGet);",
+          "router.post('/login', soloInvitados, auth.loginPost);",
+          "",
+          "// Cerrar sesión: solo usuarios logueados",
+          "router.post('/logout', requireLogin, auth.logout);"
+        ]
+      }
+    ],
+    "resaltar": [
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "authController.registerPost": {
+    "repo": "ProgWeb",
+    "archivo": "src/controllers/authController.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 10,
+        "lineas": [
+          "// POST /register",
+          "async function metodoPost(req, res) {",
+          "    const datos = {",
+          "        nombre: req.body.nombre ?? req.body.Nombre,",
+          "        apellido: req.body.apellido ?? req.body.Apellido,",
+          "        email: req.body.email ?? req.body.Email,",
+          "        password: req.body.password",
+          "    };",
+          "",
+          "    const resultado = await userService.registrarUsuario(datos);",
+          "    if (resultado.usuario) {",
+          "        req.session.flash = 'Te registraste correctamente. Ya podés iniciar sesión.';",
+          "        return res.redirect(\"/login\");",
+          "    }",
+          "",
+          "    // No devolvemos la contraseña a la vista",
+          "    return renderRegister(res, { ...datos, password: '' }, resultado.errores);",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      19,
+      20,
+      21,
+      22,
+      26
+    ]
+  },
+  "authController.loginPost": {
+    "repo": "ProgWeb",
+    "archivo": "src/controllers/authController.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 36,
+        "lineas": [
+          "// POST /login  (usa el mismo servicio de credenciales que la API)",
+          "async function loginPost(req, res, next) {",
+          "    const email = typeof req.body.email === 'string' ? req.body.email.trim() : '';",
+          "    const password = typeof req.body.password === 'string' ? req.body.password : '';",
+          "",
+          "    const usuario = await authService.verificarCredenciales(email, password);",
+          "    if (!usuario) {",
+          "        return res.status(401).render(\"pages/login\", {",
+          "            titulo: \"Login\",",
+          "            flash: null,",
+          "            error: 'Email o contraseña incorrectos',",
+          "            email",
+          "        });",
+          "    }"
+        ]
+      }
+    ],
+    "resaltar": [
+      41,
+      42,
+      43
+    ]
+  },
+  "authController.regenerate": {
+    "repo": "ProgWeb",
+    "archivo": "src/controllers/authController.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 51,
+        "lineas": [
+          "    // Nueva sesión al loguearse (evita reutilizar un id de sesión anterior)",
+          "    req.session.regenerate(err => {",
+          "        if (err) return next(err);",
+          "",
+          "        req.session.user = usuario;",
+          "        req.session.carrito = [];",
+          "        req.session.flash = `¡Hola, ${usuario.name}!`;",
+          "        req.session.save(errGuardar => {",
+          "            if (errGuardar) return next(errGuardar);",
+          "            res.redirect('/');",
+          "        });",
+          "    });",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      52,
+      55,
+      56,
+      58,
+      60
+    ]
+  },
+  "userService.registrar": {
+    "repo": "ProgWeb",
+    "archivo": "src/services/userService.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 19,
+        "lineas": [
+          "async function registrarUsuario(datosCrudos) {",
+          "    const datos = {",
+          "        nombre: texto(datosCrudos.nombre),",
+          "        apellido: texto(datosCrudos.apellido),",
+          "        email: texto(datosCrudos.email).toLowerCase(),",
+          "        password: typeof datosCrudos.password === 'string' ? datosCrudos.password : ''",
+          "    };",
+          "",
+          "    const errores = validarFormulario(datos);",
+          "    if (errores.length > 0) {",
+          "        return { errores };",
+          "    }",
+          "",
+          "    if (userModel.existeEmail(datos.email)) {",
+          "        return {",
+          "            errores: [{ campo: 'email', mensaje: 'El email ya está registrado' }],",
+          "            emailDuplicado: true",
+          "        };",
+          "    }"
+        ]
+      }
+    ],
+    "resaltar": [
+      27,
+      32
+    ]
+  },
+  "validacion.form": {
+    "repo": "ProgWeb",
+    "archivo": "src/utils/validacion.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 80,
+        "lineas": [
+          "function validarFormulario(datos) {",
+          "    const errores = [];",
+          "",
+          "    const chkNombre = validarNoVacio(datos.nombre, \"Nombre\");",
+          "    if (!chkNombre.valido) errores.push({ campo: \"nombre\", mensaje: chkNombre.mensaje });"
+        ]
+      },
+      {
+        "desde": 97,
+        "lineas": [
+          "    const chkPassVacia = validarNoVacio(datos.password, \"Contraseña\");",
+          "    if (!chkPassVacia.valido) {",
+          "        errores.push({ campo: \"password\", mensaje: chkPassVacia.mensaje });",
+          "    } else {",
+          "        const reglasPassword = [",
+          "            validarPasswordLongitud(datos.password),",
+          "            validarPasswordTieneLetra(datos.password),",
+          "            validarPasswordTieneNumero(datos.password),",
+          "            validarPasswordTieneCaracterEspecial(datos.password),",
+          "            validarPasswordSinCadenasProhibidas(datos.password, datos.nombre, datos.apellido),",
+          "            validarPasswordDistintaDelEmail(datos.password, datos.email),",
+          "        ];",
+          "",
+          "        reglasPassword.forEach((resultado) => {",
+          "            if (!resultado.valido) errores.push({ campo: \"password\", mensaje: resultado.mensaje });",
+          "        });",
+          "    }",
+          "",
+          "    return errores;",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107
+    ]
+  },
+  "userModel.existeEmail": {
+    "repo": "ProgWeb",
+    "archivo": "src/models/userModel.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 23,
+        "lineas": [
+          "function existeEmail(email) {",
+          "    return Boolean(db.prepare(\"SELECT 1 FROM users WHERE LOWER(email) = LOWER(?)\").get(email));",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      24
+    ]
+  },
+  "userService.hash": {
+    "repo": "ProgWeb",
+    "archivo": "src/services/userService.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 39,
+        "lineas": [
+          "    // La contraseña nunca se guarda en texto plano",
+          "    const password_hash = await bcrypt.hash(datos.password, BCRYPT_SALT_ROUNDS);",
+          "",
+          "    const usuario = userModel.crearUsuario({",
+          "        name: `${datos.nombre} ${datos.apellido}`,",
+          "        email: datos.email,",
+          "        password_hash,",
+          "        role: ROL_POR_DEFECTO",
+          "    });",
+          "",
+          "    return { usuario };"
+        ]
+      }
+    ],
+    "resaltar": [
+      40,
+      45
+    ]
+  },
+  "userModel.crearUsuario": {
+    "repo": "ProgWeb",
+    "archivo": "src/models/userModel.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 6,
+        "lineas": [
+          "function crearUsuario({ name, email, password_hash, role }) {",
+          "    const resultado = db.prepare(",
+          "        \"INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)\"",
+          "    ).run(name, email, password_hash, role);",
+          "",
+          "    return getUsuarioPorId(resultado.lastInsertRowid);",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      7,
+      8
+    ]
+  },
+  "userModel.porEmail": {
+    "repo": "ProgWeb",
+    "archivo": "src/models/userModel.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 18,
+        "lineas": [
+          "// Incluye password_hash: solo se usa para verificar la contraseña en el login",
+          "function getUsuarioConPasswordPorEmail(email) {",
+          "    return db.prepare(\"SELECT * FROM users WHERE LOWER(email) = LOWER(?)\").get(email);",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      20
+    ]
+  },
+  "authService.verificar": {
+    "repo": "ProgWeb",
+    "archivo": "src/services/authService.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 6,
+        "lineas": [
+          "// Hash de una contraseña cualquiera: se compara contra este cuando el email no existe,",
+          "// así la respuesta tarda lo mismo y no se puede adivinar qué emails están registrados.",
+          "const HASH_FALSO = bcrypt.hashSync('contraseña-que-no-existe', 10);",
+          "",
+          "function sinPassword(usuario) {",
+          "    const { password_hash, ...publico } = usuario;",
+          "    return publico;",
+          "}",
+          "",
+          "/**",
+          " * Verifica email y contraseña (lo usan el login de la API y el de las vistas EJS).",
+          " * Devuelve el usuario (sin el hash) o null si las credenciales no son válidas.",
+          " */",
+          "async function verificarCredenciales(email, password) {",
+          "    if (typeof email !== 'string' || typeof password !== 'string') {",
+          "        return null;",
+          "    }",
+          "",
+          "    const usuario = userModel.getUsuarioConPasswordPorEmail(email.trim());",
+          "    const coincide = await bcrypt.compare(password, usuario ? usuario.password_hash : HASH_FALSO);",
+          "",
+          "    if (!usuario || !coincide) {",
+          "        return null;",
+          "    }",
+          "",
+          "    return sinPassword(usuario);",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      8,
+      24,
+      25,
+      27
+    ]
+  },
+  "authService.generar": {
+    "repo": "ProgWeb",
+    "archivo": "src/services/authService.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 34,
+        "lineas": [
+          "// Genera un JWT con los datos necesarios para identificar al usuario",
+          "function generarToken(usuario) {",
+          "    const payload = { id: usuario.id, email: usuario.email, name: usuario.name, role: usuario.role };",
+          "    return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN, subject: String(usuario.id) });",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      36,
+      37
+    ]
+  },
+  "authService.verificarToken": {
+    "repo": "ProgWeb",
+    "archivo": "src/services/authService.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 40,
+        "lineas": [
+          "/**",
+          " * Verifica que el token sea auténtico y no esté vencido.",
+          " * Devuelve el payload o lanza el error de jsonwebtoken (TokenExpiredError / JsonWebTokenError).",
+          " */",
+          "function verificarToken(token) {",
+          "    return jwt.verify(token, JWT_SECRET);",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      45
+    ]
+  },
+  "api.index": {
+    "repo": "ProgWeb",
+    "archivo": "src/routes/api/index.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 11,
+        "lineas": [
+          "// CORS: permite que clientes de otros dominios/puertos (ej: el dashboard en React) consuman la API",
+          "router.use(cors());",
+          "// Interpreta el body en formato JSON (POST / PUT)",
+          "router.use(express.json());",
+          "",
+          "// Estado de la API",
+          "router.get('/', (req, res) => {",
+          "    res.json({ status: 'ok', message: 'API de Mi Ecommerce' });",
+          "});",
+          "",
+          "router.use('/products', productsApiRoutes);",
+          "router.use('/categories', categoriesApiRoutes);",
+          "router.use('/stats', statsApiRoutes);",
+          "router.use('/auth', authApiRoutes);"
+        ]
+      }
+    ],
+    "resaltar": [
+      12,
+      14,
+      24
+    ]
+  },
+  "authApiRoutes": {
+    "repo": "ProgWeb",
+    "archivo": "src/routes/api/authApiRoutes.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 6,
+        "lineas": [
+          "router.post('/register', authApi.register);",
+          "router.post('/login', authApi.login);",
+          "router.get('/me', verifyToken, authApi.me);"
+        ]
+      }
+    ],
+    "resaltar": [
+      7,
+      8
+    ]
+  },
+  "authApiController.login": {
+    "repo": "ProgWeb",
+    "archivo": "src/controllers/api/authApiController.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 21,
+        "lineas": [
+          "// POST /api/auth/login  body: { \"email\": \"...\", \"password\": \"...\" }",
+          "async function login(req, res) {",
+          "    const { email, password } = req.body || {};",
+          "",
+          "    if (!email || !password) {",
+          "        return res.status(400).json({ error: 'email y password son obligatorios' });",
+          "    }",
+          "",
+          "    const usuario = await authService.verificarCredenciales(email, password);",
+          "    if (!usuario) {",
+          "        // Mismo mensaje para email inexistente y contraseña incorrecta",
+          "        return res.status(401).json({ error: 'Credenciales inválidas' });",
+          "    }",
+          "",
+          "    res.status(200).json({",
+          "        token: authService.generarToken(usuario),",
+          "        tokenType: 'Bearer',",
+          "        expiresIn: authService.JWT_EXPIRES_IN,",
+          "        usuario",
+          "    });",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      25,
+      29,
+      32
+    ]
+  },
+  "authApiController.respuesta": {
+    "repo": "ProgWeb",
+    "archivo": "src/controllers/api/authApiController.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 35,
+        "lineas": [
+          "    res.status(200).json({",
+          "        token: authService.generarToken(usuario),",
+          "        tokenType: 'Bearer',",
+          "        expiresIn: authService.JWT_EXPIRES_IN,",
+          "        usuario",
+          "    });"
+        ]
+      }
+    ],
+    "resaltar": [
+      36,
+      37,
+      39
+    ]
+  },
+  "productsApiRoutes": {
+    "repo": "ProgWeb",
+    "archivo": "src/routes/api/productsApiRoutes.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 10,
+        "lineas": [
+          "// Solo administradores (token válido + rol admin)",
+          "router.post('/', verifyToken, requireAdmin, productsApi.create);",
+          "router.put('/:id', verifyToken, requireAdmin, productsApi.update);",
+          "router.delete('/:id', verifyToken, requireAdmin, productsApi.remove);"
+        ]
+      }
+    ],
+    "resaltar": [
+      12
+    ]
+  },
+  "auth.verifyToken": {
+    "repo": "ProgWeb",
+    "archivo": "src/middlewares/auth.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 3,
+        "lineas": [
+          "/**",
+          " * Middleware de autenticación para la API.",
+          " * Exige la cabecera \"Authorization: Bearer <token>\" con un JWT válido y no vencido.",
+          " * Si todo está bien, deja los datos del usuario en req.user.",
+          " */",
+          "function verifyToken(req, res, next) {",
+          "    const header = req.headers.authorization;",
+          "",
+          "    if (!header) {",
+          "        return res.status(401).json({ error: 'Falta la cabecera Authorization' });",
+          "    }",
+          "",
+          "    const [esquema, token] = header.split(' ');",
+          "    if (esquema !== 'Bearer' || !token) {",
+          "        return res.status(401).json({ error: 'Formato inválido. Usá: Authorization: Bearer <token>' });",
+          "    }",
+          "",
+          "    try {",
+          "        const payload = authService.verificarToken(token);",
+          "        req.user = { id: payload.id, email: payload.email, name: payload.name, role: payload.role };",
+          "        next();",
+          "    } catch (error) {",
+          "        if (error.name === 'TokenExpiredError') {",
+          "            return res.status(401).json({ error: 'El token expiró, volvé a iniciar sesión' });",
+          "        }",
+          "        return res.status(401).json({ error: 'Token inválido' });",
+          "    }",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      9,
+      15,
+      21,
+      22,
+      25,
+      28
+    ]
+  },
+  "auth.requireAdmin": {
+    "repo": "ProgWeb",
+    "archivo": "src/middlewares/auth.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 32,
+        "lineas": [
+          "/**",
+          " * Middleware de autorización: solo deja pasar a usuarios con rol admin.",
+          " * Se usa DESPUÉS de verifyToken (necesita req.user).",
+          " */",
+          "function requireAdmin(req, res, next) {",
+          "    if (!req.user) {",
+          "        return res.status(401).json({ error: 'Necesitás iniciar sesión' });",
+          "    }",
+          "    if (req.user.role !== 'admin') {",
+          "        return res.status(403).json({ error: 'No tenés permisos para realizar esta operación' });",
+          "    }",
+          "    next();",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      40,
+      41
+    ]
+  },
+  "productsApi.update": {
+    "repo": "ProgWeb",
+    "archivo": "src/controllers/api/productsApiController.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 35,
+        "lineas": [
+          "// PUT /api/products/:id",
+          "function update(req, res) {",
+          "    const id = normalizeId(req.params.id);",
+          "    if (id === null) {",
+          "        return res.status(400).json({ error: 'El id tiene que ser un número entero positivo' });",
+          "    }",
+          "",
+          "    const resultado = productService.updateProduct(id, req.body || {});",
+          "    if (!resultado) {",
+          "        return res.status(404).json({ error: 'Producto no encontrado' });",
+          "    }",
+          "    if (resultado.errores) {",
+          "        return res.status(400).json({ error: 'Datos inválidos', detalles: resultado.errores });",
+          "    }",
+          "",
+          "    res.status(200).json(resultado.producto);",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      42,
+      47,
+      50
+    ]
+  },
+  "productService.update": {
+    "repo": "ProgWeb",
+    "archivo": "src/services/productService.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 118,
+        "lineas": [
+          "function updateProduct(id, body) {",
+          "    const existente = productsModel.getProductoPorId(id);",
+          "    if (!existente) {",
+          "        return null;",
+          "    }",
+          "",
+          "    const producto = { ...existente, ...tomarCampos(body) };",
+          "",
+          "    const errores = validarProducto(producto);",
+          "    if (errores.length > 0) {",
+          "        return { errores };",
+          "    }",
+          "",
+          "    return { producto: productsModel.actualizarProducto(id, producto) };",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      124,
+      126,
+      131
+    ]
+  },
+  "productModel.actualizar": {
+    "repo": "ProgWeb",
+    "archivo": "src/models/productModel.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 187,
+        "lineas": [
+          "function actualizarProducto(id, producto) {",
+          "    database.prepare(`",
+          "        UPDATE products SET",
+          "            id_Category = @id_Category,",
+          "            name = @name,",
+          "            price = @price,",
+          "            images_main = @images_main,",
+          "            images_2 = @images_2,",
+          "            images_3 = @images_3,",
+          "            images_4 = @images_4,",
+          "            description = @description,",
+          "            stock = @stock,",
+          "            maspedido = @maspedido",
+          "        WHERE id = @id",
+          "    `).run({ ...producto, id });",
+          "",
+          "    return getProductoPorId(id);"
+        ]
+      }
+    ],
+    "resaltar": [
+      188,
+      200
+    ]
+  },
+  "cartRoutes": {
+    "repo": "ProgWeb",
+    "archivo": "src/routes/cartRoutes.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 1,
+        "lineas": [
+          "const express = require('express');",
+          "const router = express.Router();",
+          "const { addToCart, cargarCarrito, incrementarCantidad, decrementarCantidad, quitarProducto } = require('../controllers/cartController');",
+          "",
+          "router.get('/', (req, res) => res.redirect('/cart/list'));",
+          "router.post('/add', addToCart);"
+        ]
+      }
+    ],
+    "resaltar": [
+      6
+    ]
+  },
+  "cartController.add": {
+    "repo": "ProgWeb",
+    "archivo": "src/controllers/cartController.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 30,
+        "lineas": [
+          "function addToCart(req, res) {",
+          "    const productId = Number(req.body.productId);",
+          "    const producto = productsService.getProductById(productId);",
+          "",
+          "    if (!producto) {",
+          "        return res.status(404).send('Producto no encontrado');",
+          "    }",
+          "",
+          "    const { message } = cartService.addProduct(req.session, productId, producto.name);",
+          "    req.session.flash = message;",
+          "",
+          "    stockDown(productId);",
+          "",
+          "    broadcastCart(req.session);",
+          "",
+          "    res.redirect(req.get('Referer'));",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      32,
+      38,
+      39,
+      41,
+      43,
+      45
+    ]
+  },
+  "cartService.add": {
+    "repo": "ProgWeb",
+    "archivo": "src/services/cartService.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 4,
+        "lineas": [
+          "function ensureCart(session) {",
+          "    if (!session.carrito) {",
+          "        session.carrito = [];",
+          "    }",
+          "",
+          "    return session.carrito;",
+          "}",
+          "",
+          "function addProduct(session, productId, productName) {",
+          "    const carrito = ensureCart(session);",
+          "    const item = carrito.find(producto => producto.productId === productId);",
+          "",
+          "    if (item) {",
+          "        item.quantity += 1;",
+          "        return {",
+          "            carrito,",
+          "            message: `${productName} ya estaba en el carrito, se sumó otra unidad`",
+          "        };",
+          "    }",
+          "",
+          "    carrito.push({ productId, quantity: 1 });",
+          "    return {",
+          "        carrito,",
+          "        message: `${productName} se agregó al carrito`",
+          "    };",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      13,
+      14,
+      17,
+      24
+    ]
+  },
+  "productModel.stockDown": {
+    "repo": "ProgWeb",
+    "archivo": "src/models/productModel.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 151,
+        "lineas": [
+          "function stockDown(id) {",
+          "  return database.prepare(",
+          "    \"UPDATE products SET stock = stock - 1 WHERE id = ?\"",
+          "  ).run(id);",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      153
+    ]
+  },
+  "cartController.broadcast": {
+    "repo": "ProgWeb",
+    "archivo": "src/controllers/cartController.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 7,
+        "lineas": [
+          "// Arma y envía el estado completo del carrito por WS",
+          "function broadcastCart(session) {",
+          "    const carrito = cartService.getCart(session);",
+          "    const items = carrito.map(item => {",
+          "        const obj = productsService.getProductById(item.productId);",
+          "        if (!obj) return null;",
+          "        return {",
+          "            id: obj.id,",
+          "            name: obj.name,",
+          "            image: obj.images_main || obj.image || '/images/images.jpg',",
+          "            stock: obj.stock,",
+          "            cantidad: item.quantity,",
+          "            precio: obj.price,",
+          "            subtotal: item.quantity * obj.price",
+          "        };",
+          "    }).filter(Boolean);",
+          "    const total = items.reduce((s, i) => s + i.subtotal, 0);",
+          "    const count = contadorCarrito(session.carrito);",
+          "",
+          "    broadcast({ type: 'cart-update', count });",
+          "    broadcast({ type: 'cart-sync', items, total, count });",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      26,
+      27
+    ]
+  },
+  "websocket.broadcast": {
+    "repo": "ProgWeb",
+    "archivo": "src/websocket.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 21,
+        "lineas": [
+          "/**",
+          " * Envía un mensaje JSON a TODOS los clientes conectados.",
+          " * @param {object} data - objeto que se serializa y envía",
+          " */",
+          "function broadcast(data) {",
+          "  if (!wss) return;",
+          "  const msg = JSON.stringify(data);",
+          "  for (const client of wss.clients) {",
+          "    if (client.readyState === 1) client.send(msg);   // 1 = OPEN",
+          "  }",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      28,
+      29
+    ]
+  },
+  "react.loginSubmit": {
+    "repo": "Pweb-React",
+    "archivo": "src/pages/Login/Login.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 20,
+        "lineas": [
+          "    async function handleSubmit(e) {",
+          "        e.preventDefault();",
+          "        setError('');",
+          "        setEnviando(true);",
+          "",
+          "        try {",
+          "            // POST /api/auth/login → { token, usuario }",
+          "            const respuesta = await login(email, password);",
+          "",
+          "            // El dashboard es solo para el personal de la tienda (rol admin)",
+          "            if (respuesta.usuario.role !== 'admin') {",
+          "                setError('Solo los administradores pueden entrar al dashboard.');",
+          "                return;",
+          "            }",
+          "",
+          "            guardarSesion(respuesta.token, respuesta.usuario);",
+          "            navigate('/');",
+          "        } catch (err) {",
+          "            setError(err.message); // ej: \"Credenciales inválidas\"",
+          "        } finally {",
+          "            setEnviando(false);",
+          "        }",
+          "    }"
+        ]
+      }
+    ],
+    "resaltar": [
+      27,
+      30,
+      35,
+      36
+    ]
+  },
+  "react.apiLogin": {
+    "repo": "Pweb-React",
+    "archivo": "src/utils/api.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 23,
+        "lineas": [
+          "// Función base: hace el fetch, manda el token JWT y convierte la respuesta a JSON",
+          "async function pedir(ruta, opciones = {}) {",
+          "    const token = getToken();",
+          "",
+          "    const respuesta = await fetch(`${API_URL}${ruta}`, {",
+          "        ...opciones,",
+          "        headers: {",
+          "            'Content-Type': 'application/json',",
+          "            // Si hay sesión, mandamos el token como pide el middleware verifyToken de la API",
+          "            ...(token && { Authorization: `Bearer ${token}` }),",
+          "        },",
+          "    });"
+        ]
+      },
+      {
+        "desde": 55,
+        "lineas": [
+          "export function login(email, password) {",
+          "    return pedir('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      27,
+      32,
+      56
+    ]
+  },
+  "react.guardarSesion": {
+    "repo": "Pweb-React",
+    "archivo": "src/utils/session.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 8,
+        "lineas": [
+          "export function guardarSesion(token, usuario) {",
+          "    localStorage.setItem(CLAVE_TOKEN, token);",
+          "    localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario));",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      9,
+      10
+    ]
+  },
+  "react.getToken": {
+    "repo": "Pweb-React",
+    "archivo": "src/utils/session.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 18,
+        "lineas": [
+          "// El JWT tiene 3 partes separadas por puntos: header.payload.firma",
+          "// El payload es JSON en base64 y trae \"exp\": la fecha de vencimiento (en segundos)",
+          "function tokenVencido(token) {",
+          "    try {",
+          "        const payload = JSON.parse(atob(token.split('.')[1]));",
+          "        return payload.exp * 1000 < Date.now();",
+          "    } catch {",
+          "        return true; // si no se puede leer, lo tomamos como inválido",
+          "    }",
+          "}",
+          "",
+          "// Devuelve el token si existe y no venció; si venció, borra la sesión",
+          "export function getToken() {",
+          "    const token = localStorage.getItem(CLAVE_TOKEN);",
+          "    if (!token) return null;",
+          "",
+          "    if (tokenVencido(token)) {",
+          "        cerrarSesion();",
+          "        return null;",
+          "    }",
+          "    return token;",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      22,
+      23,
+      34,
+      35
+    ]
+  },
+  "react.rutaProtegida": {
+    "repo": "Pweb-React",
+    "archivo": "src/components/RutaProtegida/RutaProtegida.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 4,
+        "lineas": [
+          "// Envuelve las rutas que necesitan sesión iniciada.",
+          "// Si no hay usuario logueado (o el token venció), redirige a /login.",
+          "function RutaProtegida({ children }) {",
+          "    const usuario = getUsuarioActual();",
+          "",
+          "    if (!usuario) {",
+          "        return <Navigate to=\"/login\" replace />;",
+          "    }",
+          "",
+          "    return children;",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      7,
+      9,
+      10
+    ]
+  },
+  "react.productViewGuardar": {
+    "repo": "Pweb-React",
+    "archivo": "src/pages/Products/ProductView/ProductView.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 29,
+        "lineas": [
+          "    // Guardar: PUT a la API con todos los atributos del producto",
+          "    async function guardar(datos) {",
+          "        const actualizado = await updateProduct(id, datos);",
+          "        setProducto(actualizado); // actualiza el resumen con lo que quedó guardado",
+          "    }"
+        ]
+      }
+    ],
+    "resaltar": [
+      31
+    ]
+  },
+  "react.updateProduct": {
+    "repo": "Pweb-React",
+    "archivo": "src/utils/api.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 72,
+        "lineas": [
+          "export function updateProduct(id, producto) {",
+          "    return pedir(`/products/${id}`, { method: 'PUT', body: JSON.stringify(producto) });",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      73
+    ]
+  },
+  "react.pedirHeaders": {
+    "repo": "Pweb-React",
+    "archivo": "src/utils/api.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 23,
+        "lineas": [
+          "// Función base: hace el fetch, manda el token JWT y convierte la respuesta a JSON",
+          "async function pedir(ruta, opciones = {}) {",
+          "    const token = getToken();",
+          "",
+          "    const respuesta = await fetch(`${API_URL}${ruta}`, {",
+          "        ...opciones,",
+          "        headers: {",
+          "            'Content-Type': 'application/json',",
+          "            // Si hay sesión, mandamos el token como pide el middleware verifyToken de la API",
+          "            ...(token && { Authorization: `Bearer ${token}` }),",
+          "        },",
+          "    });"
+        ]
+      }
+    ],
+    "resaltar": [
+      25,
+      32
+    ]
+  },
+  "react.pedir401": {
+    "repo": "Pweb-React",
+    "archivo": "src/utils/api.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 36,
+        "lineas": [
+          "    const datos = await respuesta.json();",
+          "",
+          "    // 401 con sesión iniciada = el token venció o es inválido → cerramos sesión y vamos al login",
+          "    if (respuesta.status === 401 && token) {",
+          "        cerrarSesion();",
+          "        window.location.href = '/login';",
+          "    }",
+          "",
+          "    if (!respuesta.ok) {",
+          "        // La API responde { error, detalles } cuando algo sale mal",
+          "        const detalle = datos.detalles ? `: ${datos.detalles.join(', ')}` : '';",
+          "        throw new Error(`${datos.error || 'Error en la petición'}${detalle}`);",
+          "    }",
+          "",
+          "    return datos;"
+        ]
+      }
+    ],
+    "resaltar": [
+      39,
+      40,
+      41
+    ]
+  }
+}

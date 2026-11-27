@@ -53,6 +53,20 @@ Vienen cargados en la `database.db` de ProgWeb (si no están, correr `npm run se
 - `/categories/new`: alta de categoría (`POST /api/categories`).
 - La foto puede ser una URL (`https://...`) o una ruta del servidor Express (`/images/Bebidas.png`).
 
+## Presentación (`/presentacion`)
+
+Página pública (sin login) para la defensa del proyecto. Muestra cómo viaja una petición por las capas
+del proyecto en 6 flujos: inicio de la tienda, login con JWT, petición protegida, carrito, login con sesión y registro.
+
+- Cada paso anima el recorrido (Navegador → Express → Middlewares → Controller → Service → Model → SQLite).
+- Click en un paso (o **Enter**) abre el código real con las líneas importantes resaltadas.
+- **Demo en vivo del JWT**: hace el login contra la API, separa el token en header/payload/firma y prueba
+  `/api/auth/me` con el token, con el payload alterado y sin token (necesita ProgWeb levantado).
+- Atajos: **← →** pasos · **Enter** código · **P** autoplay · **1–6** flujos · **Esc** volver.
+- Todo está en `src/presentacion/` (componentes y CSS propios con prefijo `pres-`) y se carga aparte con `lazy`.
+- Los fragmentos de código están copiados en `src/presentacion/datos/codigo.json` (archivo + número de línea);
+  los textos de cada paso están en `datos/flujos.js`. Si cambia el código de ProgWeb, hay que actualizarlos.
+
 ## Estructura
 
 ```
@@ -67,6 +81,7 @@ src/
 │   ├── Sales/
 │   ├── Profile/
 │   └── NotFound/
+├── presentacion/    presentación de la defensa (/presentacion), independiente del dashboard
 ├── utils/api.js     funciones fetch para hablar con la API Rest
 ├── utils/session.js guarda/lee el token JWT y el usuario logueado
 ├── App.jsx          definición de rutas
