@@ -1,7 +1,15 @@
+import Header from '../../../components/Header/Header';
 import './CategoriesList.css';
 
 function CategoriesList() {
-    return <h1>Categorías</h1>;
+    return (
+        <>
+            <Header titulo="Categorías" />
+            <div className="content">
+                <p className="aviso">Próximamente.</p>
+            </div>
+        </>
+    );
 }
 
 export default CategoriesList;

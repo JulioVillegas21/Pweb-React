@@ -3,7 +3,7 @@
     text-align: center;
 }
 
-.not-found h1 {
+.not-found h2 {
     margin: 0;
     font-size: 64px;
     color: var(--color-primario);

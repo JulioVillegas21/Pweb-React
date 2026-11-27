@@ -1,7 +1,15 @@
+import Header from '../../components/Header/Header';
 import './Home.css';
 
 function Home() {
-    return <h1>Inicio</h1>;
+    return (
+        <>
+            <Header titulo="Inicio" />
+            <div className="content">
+                <p className="aviso">Próximamente.</p>
+            </div>
+        </>
+    );
 }
 
 export default Home;

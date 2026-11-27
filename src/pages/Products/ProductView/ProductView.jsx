@@ -1,7 +1,15 @@
+import Header from '../../../components/Header/Header';
 import './ProductView.css';
 
 function ProductView() {
-    return <h1>Producto</h1>;
+    return (
+        <>
+            <Header titulo="Producto" />
+            <div className="content">
+                <p className="aviso">Próximamente.</p>
+            </div>
+        </>
+    );
 }
 
 export default ProductView;
