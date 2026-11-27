@@ -1,1 +1,27 @@
-/* Estilos de la página ProductView */
+.producto-resumen {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 640px;
+    margin-bottom: 24px;
+    padding: 20px;
+    border-radius: 10px;
+    background: white;
+}
+
+.producto-resumen img {
+    width: 110px;
+    height: 110px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.producto-resumen h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.producto-resumen p {
+    margin: 2px 0;
+    color: var(--color-gris);
+}
