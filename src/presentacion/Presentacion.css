@@ -1225,3 +1225,359 @@
         overflow-x: auto;
     }
 }
+
+/* =====================================================================
+   Modo en vivo: peticiones reales del servidor Express (por WebSocket)
+   ===================================================================== */
+.pres-boton-vivo {
+    gap: 8px;
+}
+
+/* Punto de "en vivo" (rojo apagado / verde que late cuando hay conexión) */
+.pres-vivo-punto {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff453a;
+}
+
+.pres-vivo-punto-on {
+    background: #30d158;
+    box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.6);
+    animation: pres-latido-vivo 1.8s ease-out infinite;
+}
+
+@keyframes pres-latido-vivo {
+    0% {
+        box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.6);
+    }
+    100% {
+        box-shadow: 0 0 0 10px rgba(48, 209, 88, 0);
+    }
+}
+
+.pres-vivo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+}
+
+.pres-vivo-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 auto;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.pres-vivo-conexion {
+    color: var(--pres-texto-4);
+    font-family: var(--pres-mono);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.pres-vivo-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    padding: 28px 32px 32px;
+}
+
+.pres-vivo-principal {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pres-vivo-principal .pres-diagrama {
+    min-height: 300px;
+    margin: 20px 0;
+}
+
+.pres-vivo-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    animation: pres-aparecer 0.4s var(--pres-curva) both;
+}
+
+.pres-vivo-cabecera h1 {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--pres-mono);
+    font-size: clamp(22px, 2.6vw, 34px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pres-vivo-detalle {
+    margin: 8px 0 0;
+    color: var(--pres-texto-3);
+    font-size: 14px;
+}
+
+/* Etiquetas de método HTTP y status */
+.pres-vivo-metodo {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(41, 151, 255, 0.15);
+    color: var(--pres-azul);
+    font-family: var(--pres-mono);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pres-vivo-metodo-post {
+    background: rgba(48, 209, 88, 0.15);
+    color: #30d158;
+}
+
+.pres-vivo-metodo-put {
+    background: rgba(255, 159, 10, 0.15);
+    color: #ff9f0a;
+}
+
+.pres-vivo-metodo-delete {
+    background: rgba(255, 69, 58, 0.15);
+    color: #ff6961;
+}
+
+.pres-vivo-status {
+    flex-shrink: 0;
+    color: #30d158;
+    font-family: var(--pres-mono);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pres-vivo-status-redirect {
+    color: var(--pres-texto-3);
+}
+
+.pres-vivo-status-aviso {
+    color: #ff9f0a;
+}
+
+.pres-vivo-status-error {
+    color: #ff6961;
+}
+
+.pres-vivo-ms {
+    flex-shrink: 0;
+    color: var(--pres-texto-3);
+    font-family: var(--pres-mono);
+    font-size: 13px;
+}
+
+/* SQL ejecutado */
+.pres-vivo-sqls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 24px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 16px;
+    background: var(--pres-superficie);
+}
+
+.pres-vivo-sqls .pres-sobretitulo {
+    margin-bottom: 4px;
+}
+
+.pres-vivo-sql {
+    display: block;
+    padding: 10px 14px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 10px;
+    background: #0b0b0c;
+    color: var(--pres-texto-2);
+    font-family: var(--pres-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    word-break: break-word;
+    animation: pres-aparecer 0.4s var(--pres-curva) both;
+}
+
+.pres-vivo-sql-clave {
+    color: #c678dd; /* mismo violeta que las palabras clave del tema One Dark */
+}
+
+.pres-vivo-vacio {
+    margin: 0;
+    color: var(--pres-texto-4);
+    font-size: 14px;
+}
+
+.pres-vivo-espera {
+    margin: auto 0;
+    padding: 40px 0;
+    animation: pres-aparecer 0.6s var(--pres-curva) both;
+}
+
+.pres-vivo-espera h1 {
+    max-width: 720px;
+    margin: 12px 0 0;
+    background: linear-gradient(180deg, #ffffff 35%, #8e8e93 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+}
+
+.pres-vivo-espera > p:last-child {
+    max-width: 600px;
+    margin: 16px 0 0;
+    color: var(--pres-texto-3);
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Columna derecha: QR + lista de peticiones */
+.pres-vivo-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.pres-vivo-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 16px;
+    background: var(--pres-superficie);
+    text-align: center;
+}
+
+.pres-vivo-qr button {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.pres-vivo-qr img,
+.pres-vivo-qr-vacio {
+    display: grid;
+    place-items: center;
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    background: #fff; /* el QR va sobre blanco para que cualquier celular lo lea */
+    color: #6e6e73;
+    font-size: 13px;
+}
+
+.pres-vivo-qr-titulo {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.pres-vivo-qr code {
+    color: var(--pres-azul);
+    font-family: var(--pres-mono);
+    font-size: 13px;
+}
+
+.pres-vivo-qr-ayuda {
+    margin: 8px 0 0;
+    color: var(--pres-texto-4);
+    font-size: 12px;
+}
+
+.pres-vivo-lista {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 16px 12px 12px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 16px;
+    background: var(--pres-superficie);
+}
+
+.pres-vivo-lista .pres-sobretitulo {
+    padding: 0 8px 8px;
+}
+
+.pres-vivo-lista ol {
+    max-height: 420px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.pres-vivo-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    animation: pres-aparecer 0.35s var(--pres-curva) both;
+}
+
+.pres-vivo-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.pres-vivo-item-activo {
+    background: rgba(41, 151, 255, 0.12);
+}
+
+.pres-vivo-item .pres-vivo-metodo {
+    padding: 1px 6px;
+    font-size: 10px;
+}
+
+.pres-vivo-item-ruta {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--pres-texto-2);
+    font-family: var(--pres-mono);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pres-vivo-item .pres-vivo-status {
+    font-size: 12px;
+}
+
+.pres-vivo-item-ms {
+    flex-shrink: 0;
+    width: 58px;
+    color: var(--pres-texto-4);
+    font-family: var(--pres-mono);
+    font-size: 11px;
+    text-align: right;
+}
+
+@media (max-width: 1100px) {
+    .pres-vivo-cuerpo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

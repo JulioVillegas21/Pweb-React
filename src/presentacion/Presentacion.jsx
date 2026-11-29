@@ -3,6 +3,7 @@ import Portada from './componentes/Portada';
 import Escena from './componentes/Escena';
 import PanelCodigo from './componentes/PanelCodigo';
 import DemoJwt from './componentes/DemoJwt';
+import EnVivo from './componentes/EnVivo';
 import { flujos } from './datos/flujos';
 import { DURACION_AUTOPLAY } from './datos/config';
 import './Presentacion.css';
@@ -15,6 +16,7 @@ function Presentacion() {
     const [panelAbierto, setPanelAbierto] = useState(false);
     const [demoAbierta, setDemoAbierta] = useState(false);
     const [autoplay, setAutoplay] = useState(false);
+    const [enVivo, setEnVivo] = useState(false); // modo en vivo (peticiones reales)
 
     const flujo = flujoIdx === null ? null : flujos[flujoIdx];
 
@@ -74,10 +76,14 @@ function Presentacion() {
             if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
 
             if (e.key === 'Escape') {
-                if (demoAbierta) setDemoAbierta(false);
+                if (enVivo) setEnVivo(false);
+                else if (demoAbierta) setDemoAbierta(false);
                 else if (panelAbierto) setPanelAbierto(false);
                 else irAPortada();
-            } else if (demoAbierta) {
+            } else if (e.key.toLowerCase() === 'v' && !demoAbierta) {
+                setEnVivo((v) => !v);
+                setAutoplay(false);
+            } else if (demoAbierta || enVivo) {
                 return;
             } else if (e.key === 'ArrowRight' || e.key === ' ') {
                 e.preventDefault();
@@ -94,7 +100,7 @@ function Presentacion() {
         }
         window.addEventListener('keydown', alApretar);
         return () => window.removeEventListener('keydown', alApretar);
-    }, [siguiente, anterior, irAPortada, abrirFlujo, panelAbierto, demoAbierta, flujo]);
+    }, [siguiente, anterior, irAPortada, abrirFlujo, panelAbierto, demoAbierta, enVivo, flujo]);
 
     // Título de la pestaña
     useEffect(() => {
@@ -107,7 +113,9 @@ function Presentacion() {
 
     return (
         <div className="pres">
-            {flujo ? (
+            {enVivo ? (
+                <EnVivo onCerrar={() => setEnVivo(false)} />
+            ) : flujo ? (
                 <Escena
                     flujos={flujos}
                     flujoIdx={flujoIdx}
@@ -126,10 +134,10 @@ function Presentacion() {
                     onDemo={() => setDemoAbierta(true)}
                 />
             ) : (
-                <Portada flujos={flujos} onElegirFlujo={abrirFlujo} onDemo={() => setDemoAbierta(true)} />
+                <Portada flujos={flujos} onElegirFlujo={abrirFlujo} onDemo={() => setDemoAbierta(true)} onEnVivo={() => setEnVivo(true)} />
             )}
 
-            {flujo && (
+            {flujo && !enVivo && (
                 <PanelCodigo
                     abierto={panelAbierto}
                     paso={flujo.pasos[paso]}
