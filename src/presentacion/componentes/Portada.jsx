@@ -3,7 +3,7 @@ import Icono from './Icono';
 // Pantalla inicial: título, tecnologías y un acceso a cada flujo
 const tecnologias = ['Node.js', 'Express', 'EJS', 'SQLite', 'express-session', 'bcrypt', 'JWT', 'WebSocket', 'React'];
 
-function Portada({ flujos, onElegirFlujo, onDemo }) {
+function Portada({ flujos, onElegirFlujo, onDemo, onEnVivo }) {
     return (
         <main className="pres-portada">
             <header className="pres-portada-cabecera">
@@ -14,6 +14,9 @@ function Portada({ flujos, onElegirFlujo, onDemo }) {
                 <div className="pres-portada-acciones">
                     <button className="pres-boton pres-boton-principal" onClick={() => onElegirFlujo(0)}>
                         Empezar
+                    </button>
+                    <button className="pres-boton pres-boton-vivo" onClick={onEnVivo}>
+                        <span className="pres-vivo-punto pres-vivo-punto-on" /> Modo en vivo
                     </button>
                     <button className="pres-enlace" onClick={onDemo}>
                         Demo en vivo del JWT <Icono nombre="derecha" tamano={16} />
@@ -38,7 +41,7 @@ function Portada({ flujos, onElegirFlujo, onDemo }) {
             </div>
 
             <p className="pres-atajos">
-                <kbd>←</kbd> <kbd>→</kbd> pasos · <kbd>Enter</kbd> código · <kbd>P</kbd> reproducir · <kbd>1</kbd>–<kbd>{flujos.length}</kbd> flujos · <kbd>Esc</kbd> volver
+                <kbd>←</kbd> <kbd>→</kbd> pasos · <kbd>Enter</kbd> código · <kbd>P</kbd> reproducir · <kbd>V</kbd> en vivo · <kbd>1</kbd>–<kbd>{flujos.length}</kbd> flujos · <kbd>Esc</kbd> volver
             </p>
         </main>
     );

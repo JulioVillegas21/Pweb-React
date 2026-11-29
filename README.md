@@ -62,7 +62,10 @@ del proyecto en 6 flujos: inicio de la tienda, login con JWT, petición protegid
 - Click en un paso (o **Enter**) abre el código real con las líneas importantes resaltadas.
 - **Demo en vivo del JWT**: hace el login contra la API, separa el token en header/payload/firma y prueba
   `/api/auth/me` con el token, con el payload alterado y sin token (necesita ProgWeb levantado).
-- Atajos: **← →** pasos · **Enter** código · **P** autoplay · **1–6** flujos · **Esc** volver.
+- **Modo en vivo** (tecla **V** o botón en la portada): muestra las peticiones REALES que recibe ProgWeb
+  viajando por las capas, con status, milisegundos y el SQL que ejecutaron. Tiene un QR para entrar a la tienda
+  desde el celular (misma red Wi‑Fi). Los datos llegan por el WebSocket de ProgWeb (`middlewares/trazas.js`).
+- Atajos: **← →** pasos · **Enter** código · **P** autoplay · **V** en vivo · **1–6** flujos · **Esc** volver.
 - Todo está en `src/presentacion/` (componentes y CSS propios con prefijo `pres-`) y se carga aparte con `lazy`.
 - Los fragmentos de código están copiados en `src/presentacion/datos/codigo.json` (archivo + número de línea);
   los textos de cada paso están en `datos/flujos.js`. Si cambia el código de ProgWeb, hay que actualizarlos.
