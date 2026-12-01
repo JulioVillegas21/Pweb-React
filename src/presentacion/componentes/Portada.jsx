@@ -6,7 +6,7 @@ const tecnologias = ['Node.js', 'Express', 'EJS', 'SQLite', 'express-session', '
 // La cantidad de flujos en palabras ("Ocho recorridos…"), así el texto no queda viejo al agregar uno
 const RECORRIDOS = ['Cero', 'Un', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve', 'Diez'];
 
-function Portada({ flujos, onElegirFlujo, onDemo, onEnVivo }) {
+function Portada({ flujos, onElegirFlujo, onDemo, onEnVivo, onPorDentro }) {
     return (
         <main className="pres-portada">
             <header className="pres-portada-cabecera">
@@ -20,6 +20,9 @@ function Portada({ flujos, onElegirFlujo, onDemo, onEnVivo }) {
                     </button>
                     <button className="pres-boton pres-boton-vivo" onClick={onEnVivo}>
                         <span className="pres-vivo-punto pres-vivo-punto-on" /> Modo en vivo
+                    </button>
+                    <button className="pres-boton" onClick={onPorDentro}>
+                        <Icono nombre="react" tamano={16} /> React por dentro
                     </button>
                     <button className="pres-enlace" onClick={onDemo}>
                         Demo en vivo del JWT <Icono nombre="derecha" tamano={16} />
@@ -44,7 +47,7 @@ function Portada({ flujos, onElegirFlujo, onDemo, onEnVivo }) {
             </div>
 
             <p className="pres-atajos">
-                <kbd>←</kbd> <kbd>→</kbd> pasos · <kbd>Enter</kbd> código · <kbd>P</kbd> reproducir · <kbd>V</kbd> en vivo · <kbd>1</kbd>–<kbd>{flujos.length}</kbd> flujos · <kbd>Esc</kbd> volver
+                <kbd>←</kbd> <kbd>→</kbd> pasos · <kbd>Enter</kbd> código · <kbd>P</kbd> reproducir · <kbd>V</kbd> en vivo · <kbd>R</kbd> React por dentro · <kbd>1</kbd>–<kbd>{flujos.length}</kbd> flujos · <kbd>Esc</kbd> volver
             </p>
         </main>
     );
