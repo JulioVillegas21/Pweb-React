@@ -1,18 +1,21 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import Header from '../../../components/Header/Header';
 import ProductForm from '../../../components/ProductForm/ProductForm';
-import { getProduct, getCategories, updateProduct } from '../../../utils/api';
+import { getProduct, getCategories, updateProduct, deleteProduct } from '../../../utils/api';
 import './ProductView.css';
 
 // Página de un producto: resumen arriba y formulario para editarlo abajo
 function ProductView() {
     const { id } = useParams(); // el :id de la URL /products/:id
+    const navigate = useNavigate();
 
     const [producto, setProducto] = useState(null);
     const [categorias, setCategorias] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState('');
+    const [errorEliminar, setErrorEliminar] = useState('');
+    const [eliminando, setEliminando] = useState(false);
 
     // Se vuelve a ejecutar si cambia el id de la URL
     useEffect(() => {
@@ -32,6 +35,22 @@ function ProductView() {
         setProducto(actualizado); // actualiza el resumen con lo que quedó guardado
     }
 
+    // Eliminar: DELETE a la API, pide confirmación y vuelve al listado.
+    // Si el producto ya figura en pedidos, la API responde 409 y mostramos ese mensaje.
+    async function eliminar() {
+        if (!window.confirm(`¿Eliminar el producto "${producto.name}"? No se puede deshacer.`)) return;
+
+        setEliminando(true);
+        setErrorEliminar('');
+        try {
+            await deleteProduct(id);
+            navigate('/products');
+        } catch (err) {
+            setErrorEliminar(err.message);
+            setEliminando(false);
+        }
+    }
+
     if (cargando || error) {
         return (
             <>
@@ -48,8 +67,14 @@ function ProductView() {
 
     return (
         <>
-            <Header titulo={producto.name} />
+            <Header titulo={producto.name}>
+                <button className="boton boton-peligro" onClick={eliminar} disabled={eliminando}>
+                    {eliminando ? 'Eliminando...' : 'Eliminar'}
+                </button>
+            </Header>
             <div className="content">
+                {errorEliminar && <p className="aviso aviso-error producto-error">{errorEliminar}</p>}
+
                 {/* Resumen rápido del producto */}
                 <div className="producto-resumen tarjeta">
                     {producto.images_main && <img src={producto.images_main} alt={producto.name} />}

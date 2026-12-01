@@ -1,13 +1,3 @@
-/* Botón rojo para acciones que borran datos */
-.boton-peligro {
-    border-color: #ef4444;
-    background: #ef4444;
-}
-
-.boton-peligro:hover {
-    background: #dc2626;
-}
-
 .categoria-error {
     max-width: 520px;
     margin-top: 0;

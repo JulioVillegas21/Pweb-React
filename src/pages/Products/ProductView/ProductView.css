@@ -23,3 +23,8 @@
     margin: 2px 0;
     color: var(--color-gris);
 }
+
+.producto-error {
+    max-width: 640px;
+    margin-top: 0;
+}

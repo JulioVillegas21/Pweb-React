@@ -73,6 +73,11 @@ export function updateProduct(id, producto) {
     return pedir(`/products/${id}`, { method: 'PUT', body: JSON.stringify(producto) });
 }
 
+// La API no deja borrar un producto que ya figura en pedidos (responde 409)
+export function deleteProduct(id) {
+    return pedir(`/products/${id}`, { method: 'DELETE' });
+}
+
 // ---------- Categorías ----------
 export function getCategories() {
     return pedir('/categories');
