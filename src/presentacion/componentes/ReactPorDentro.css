@@ -1,0 +1,590 @@
+/* "React por dentro" (árbol de componentes). Usa las variables de .pres (Presentacion.css).
+   Colores: azul = props, verde = eventos, naranja = estado / se vuelve a dibujar. */
+
+.rpd {
+    --rpd-props: var(--pres-azul);
+    --rpd-evento: #30d158;
+    --rpd-estado: #ff9f0a;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Centrado en la barra (deja el logo a la izquierda y la X a la derecha, como el modo en vivo) */
+.rpd-barra-titulo {
+    margin: 0 auto;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.rpd-cuerpo {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(250px, 380px) 560px minmax(260px, 1fr);
+    gap: 24px;
+    padding: 24px 28px 12px;
+    align-items: start;
+}
+
+.rpd-columna,
+.rpd-centro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* ---------- Mini dashboard ---------- */
+.rpd-app {
+    overflow: hidden;
+    border: 1px solid var(--pres-borde-fuerte);
+    border-radius: 14px;
+    background: #f3f4f6;
+    color: #111827;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+.rpd-app-url {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    background: #1d1d1f;
+    color: var(--pres-texto-2);
+    font-family: var(--pres-mono);
+    font-size: 11px;
+}
+
+.rpd-app-puntos {
+    display: flex;
+    gap: 4px;
+}
+
+.rpd-app-puntos i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3a3a3c;
+}
+
+.rpd-app-dir {
+    flex: 1;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #000;
+}
+
+.rpd-app-cuerpo {
+    position: relative;
+    min-height: 300px;
+}
+
+.rpd-app-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #fff;
+}
+
+.rpd-app-header h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.rpd-app-hamburguesa {
+    padding: 2px 7px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.rpd-app-header input {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 9px;
+    border: 1px solid #10b981;
+    border-radius: 8px;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    font: inherit;
+}
+
+.rpd-app-boton {
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: #10b981;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.rpd-app-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 10px 12px;
+    list-style: none;
+}
+
+.rpd-app-lista li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    animation: pres-aparecer 0.35s var(--pres-curva) both;
+}
+
+.rpd-app-lista b {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rpd-app-lista em {
+    color: #6b7280;
+    font-style: normal;
+}
+
+.rpd-app-img {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+}
+
+.rpd-app-lista .rpd-app-mas {
+    justify-content: center;
+    background: none;
+    box-shadow: none;
+    color: #6b7280;
+}
+
+/* Menú abierto (estado de Layout): el Sidebar se abre encima, como en pantallas chicas */
+.rpd-app-fondo {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.rpd-app-menu {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 130px;
+    padding: 12px 10px;
+    background: #fff;
+    box-shadow: 4px 0 18px rgba(0, 0, 0, 0.2);
+    animation: rpd-entrar-menu 0.35s var(--pres-curva) both;
+}
+
+.rpd-app-menu strong {
+    margin-bottom: 8px;
+    color: #10b981;
+}
+
+.rpd-app-menu span {
+    padding: 5px 8px;
+    border-radius: 7px;
+}
+
+.rpd-app-menu .rpd-app-activo {
+    background: #10b981;
+    color: #fff;
+    font-weight: 600;
+}
+
+@keyframes rpd-entrar-menu {
+    from {
+        transform: translateX(-100%);
+    }
+}
+
+/* Qué viajó en este paso */
+.rpd-viaja {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 12px;
+    background: var(--pres-superficie);
+}
+
+.rpd-viaja span {
+    color: var(--pres-texto-4);
+    font-family: var(--pres-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.rpd-viaja code {
+    color: var(--pres-texto);
+    font-family: var(--pres-mono);
+    font-size: 13px;
+}
+
+.rpd-viaja-evento {
+    border-color: rgba(48, 209, 88, 0.4);
+    background: rgba(48, 209, 88, 0.07);
+}
+
+.rpd-viaja-evento code {
+    color: var(--rpd-evento);
+}
+
+.rpd-ayuda {
+    margin: 0;
+    color: var(--pres-texto-4);
+    font-size: 12.5px;
+}
+
+/* ---------- Árbol ---------- */
+.rpd-arbol {
+    position: relative;
+    width: 560px;
+    height: 470px;
+}
+
+.rpd-cables {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+}
+
+.rpd-cable {
+    fill: none;
+    stroke: var(--pres-linea);
+    stroke-width: 1.6;
+    transition: stroke 0.3s;
+}
+
+.rpd-cable-props {
+    stroke: var(--rpd-props);
+    stroke-width: 2.2;
+    stroke-dasharray: 6 6;
+    animation: rpd-fluir 0.8s linear infinite;
+}
+
+@keyframes rpd-fluir {
+    to {
+        stroke-dashoffset: -12;
+    }
+}
+
+.rpd-evento path {
+    fill: none;
+    stroke: var(--rpd-evento);
+    stroke-width: 2.4;
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+    animation: rpd-dibujar 0.7s var(--pres-curva) forwards;
+}
+
+.rpd-evento text {
+    fill: var(--rpd-evento);
+    font-family: var(--pres-mono);
+    font-size: 12px;
+    font-weight: 600;
+    animation: pres-aparecer 0.4s 0.3s both;
+}
+
+@keyframes rpd-dibujar {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.rpd-nodo {
+    position: absolute;
+    width: 170px;
+    min-height: 58px;
+    padding: 8px 10px;
+    border: 1px solid var(--pres-borde-fuerte);
+    border-radius: 11px;
+    background: var(--pres-superficie);
+    font-family: var(--pres-mono);
+    font-size: 10.5px;
+    transition: opacity 0.3s, border-color 0.3s;
+}
+
+.rpd-nodo-nombre {
+    color: var(--pres-texto);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rpd-nodo-nombre::before {
+    content: '<';
+    color: var(--pres-texto-4);
+}
+
+.rpd-nodo-nombre::after {
+    content: ' />';
+    color: var(--pres-texto-4);
+}
+
+.rpd-props {
+    margin-top: 3px;
+    color: var(--rpd-props);
+}
+
+.rpd-estado {
+    margin-top: 3px;
+    color: var(--rpd-estado);
+}
+
+.rpd-nodo-renders {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    color: var(--pres-texto-4);
+    font-size: 10px;
+}
+
+.rpd-nodo-quieto {
+    opacity: 0.42;
+}
+
+.rpd-nodo-cambio .rpd-estado {
+    border-radius: 4px;
+    background: rgba(255, 159, 10, 0.16);
+    box-shadow: 0 0 0 2px rgba(255, 159, 10, 0.16);
+}
+
+.rpd-nodo-render {
+    border-color: var(--rpd-estado);
+    animation: rpd-dibujado 1.2s var(--pres-curva) both;
+}
+
+.rpd-nodo-render .rpd-nodo-renders {
+    color: var(--rpd-estado);
+    font-weight: 700;
+}
+
+@keyframes rpd-dibujado {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 159, 10, 0.7), 0 0 40px rgba(255, 159, 10, 0.5);
+        transform: scale(1.04);
+    }
+    100% {
+        box-shadow: 0 0 0 3px rgba(255, 159, 10, 0.18), 0 0 22px rgba(255, 159, 10, 0.18);
+        transform: scale(1);
+    }
+}
+
+.rpd-nodo-aviso {
+    position: absolute;
+    top: -9px;
+    right: 8px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--rpd-estado);
+    color: #000;
+    font-family: var(--pres-fuente);
+    font-size: 9.5px;
+    font-weight: 700;
+}
+
+.rpd-outlet {
+    position: absolute;
+    left: 20px;
+    bottom: 0;
+    margin: 0;
+    color: var(--pres-texto-4);
+    font-family: var(--pres-mono);
+    font-size: 11px;
+}
+
+.rpd-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    color: var(--pres-texto-3);
+    font-size: 12px;
+}
+
+.rpd-leyenda span::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 3px;
+    margin-right: 6px;
+    border-radius: 2px;
+    vertical-align: middle;
+}
+
+.rpd-ley-props::before {
+    background: var(--rpd-props);
+}
+
+.rpd-ley-evento::before {
+    background: var(--rpd-evento);
+}
+
+.rpd-ley-estado::before,
+.rpd-ley-render::before {
+    background: var(--rpd-estado);
+}
+
+.rpd-ley-render::before {
+    height: 10px !important;
+    border: 1px solid var(--rpd-estado);
+    background: rgba(255, 159, 10, 0.2) !important;
+}
+
+.rpd-ley-cuenta::before {
+    display: none !important;
+}
+
+/* ---------- Explicación ---------- */
+.rpd-explicacion h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    animation: pres-aparecer 0.4s var(--pres-curva) both;
+}
+
+.rpd-explicacion > p:not(.pres-sobretitulo) {
+    margin: 0;
+    color: var(--pres-texto-2);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.rpd-explicacion .pres-boton {
+    align-self: flex-start;
+}
+
+.rpd-notion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.rpd-notion span {
+    color: var(--pres-azul);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.rpd-notion em {
+    padding: 3px 9px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 999px;
+    background: var(--pres-superficie);
+    color: var(--pres-texto-2);
+    font-size: 12px;
+    font-style: normal;
+}
+
+.rpd-codigo {
+    max-height: 300px;
+    overflow: auto;
+    border-radius: 12px;
+}
+
+/* ---------- Pasos ---------- */
+.rpd-pie {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 32px 20px;
+}
+
+.rpd-pie .pres-boton-icono:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.rpd-pasos {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rpd-paso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 4px;
+    border: 0;
+    background: none;
+    color: var(--pres-texto-4);
+    font: inherit;
+    font-size: 11.5px;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+}
+
+.rpd-paso:hover {
+    color: var(--pres-texto-2);
+}
+
+.rpd-paso-punto {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--pres-linea);
+    border-radius: 50%;
+}
+
+.rpd-paso-visto .rpd-paso-punto {
+    border-color: var(--pres-azul);
+    background: var(--pres-azul);
+}
+
+.rpd-paso-activo {
+    color: var(--pres-texto);
+}
+
+.rpd-paso-activo .rpd-paso-punto {
+    border-color: var(--pres-azul);
+    box-shadow: 0 0 0 4px var(--pres-azul-suave);
+}
+
+/* Pantallas angostas: las columnas una debajo de la otra */
+@media (max-width: 1180px) {
+    .rpd-cuerpo {
+        grid-template-columns: minmax(0, 1fr) 560px;
+    }
+
+    .rpd-explicacion {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 960px) {
+    .rpd-cuerpo {
+        grid-template-columns: minmax(0, 1fr);
+        overflow-x: auto;
+    }
+}

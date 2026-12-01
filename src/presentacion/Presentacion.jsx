@@ -4,6 +4,7 @@ import Escena from './componentes/Escena';
 import PanelCodigo from './componentes/PanelCodigo';
 import DemoJwt from './componentes/DemoJwt';
 import EnVivo from './componentes/EnVivo';
+import ReactPorDentro from './componentes/ReactPorDentro';
 import DotGrid from './componentes/DotGrid/DotGrid';
 import { flujos } from './datos/flujos';
 import { DURACION_AUTOPLAY } from './datos/config';
@@ -18,6 +19,7 @@ function Presentacion() {
     const [demoAbierta, setDemoAbierta] = useState(false);
     const [autoplay, setAutoplay] = useState(false);
     const [enVivo, setEnVivo] = useState(false); // modo en vivo (peticiones reales)
+    const [porDentro, setPorDentro] = useState(false); // React por dentro (árbol de componentes)
 
     const flujo = flujoIdx === null ? null : flujos[flujoIdx];
 
@@ -77,14 +79,18 @@ function Presentacion() {
             if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
 
             if (e.key === 'Escape') {
-                if (enVivo) setEnVivo(false);
+                if (porDentro) setPorDentro(false);
+                else if (enVivo) setEnVivo(false);
                 else if (demoAbierta) setDemoAbierta(false);
                 else if (panelAbierto) setPanelAbierto(false);
                 else irAPortada();
-            } else if (e.key.toLowerCase() === 'v' && !demoAbierta) {
+            } else if (e.key.toLowerCase() === 'v' && !demoAbierta && !porDentro) {
                 setEnVivo((v) => !v);
                 setAutoplay(false);
-            } else if (demoAbierta || enVivo) {
+            } else if (e.key.toLowerCase() === 'r' && !demoAbierta && !enVivo) {
+                setPorDentro((r) => !r);
+                setAutoplay(false);
+            } else if (demoAbierta || enVivo || porDentro) {
                 return;
             } else if (e.key === 'ArrowRight' || e.key === ' ') {
                 e.preventDefault();
@@ -101,7 +107,7 @@ function Presentacion() {
         }
         window.addEventListener('keydown', alApretar);
         return () => window.removeEventListener('keydown', alApretar);
-    }, [siguiente, anterior, irAPortada, abrirFlujo, panelAbierto, demoAbierta, enVivo, flujo]);
+    }, [siguiente, anterior, irAPortada, abrirFlujo, panelAbierto, demoAbierta, enVivo, porDentro, flujo]);
 
     // Título de la pestaña
     useEffect(() => {
@@ -128,7 +134,9 @@ function Presentacion() {
                 />
             </div>
 
-            {enVivo ? (
+            {porDentro ? (
+                <ReactPorDentro onCerrar={() => setPorDentro(false)} />
+            ) : enVivo ? (
                 <EnVivo onCerrar={() => setEnVivo(false)} />
             ) : flujo ? (
                 <Escena
@@ -149,10 +157,10 @@ function Presentacion() {
                     onDemo={() => setDemoAbierta(true)}
                 />
             ) : (
-                <Portada flujos={flujos} onElegirFlujo={abrirFlujo} onDemo={() => setDemoAbierta(true)} onEnVivo={() => setEnVivo(true)} />
+                <Portada flujos={flujos} onElegirFlujo={abrirFlujo} onDemo={() => setDemoAbierta(true)} onEnVivo={() => setEnVivo(true)} onPorDentro={() => setPorDentro(true)} />
             )}
 
-            {flujo && !enVivo && (
+            {flujo && !enVivo && !porDentro && (
                 <PanelCodigo
                     abierto={panelAbierto}
                     paso={flujo.pasos[paso]}
