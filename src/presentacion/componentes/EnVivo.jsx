@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import Diagrama from './Diagrama';
 import Icono from './Icono';
+import DetallePeticion from './DetallePeticion';
 import { API_URL } from '../datos/config';
 
 // Dirección del WebSocket del servidor Express (mismo host y puerto que la API, sin /api)
@@ -38,19 +39,6 @@ function pasosDeTraza(t) {
     return pasos;
 }
 
-// Colorea las palabras clave de SQL (sin librerías: un split con una expresión regular)
-const PALABRAS_SQL = /\b(SELECT|FROM|WHERE|LEFT JOIN|INNER JOIN|JOIN|ON|AND|OR|ORDER BY|GROUP BY|LIMIT|INSERT INTO|VALUES|UPDATE|SET|DELETE FROM|AS|COUNT|SUM|AVG|COALESCE|LOWER|DESC|ASC)\b/g;
-
-function Sql({ texto }) {
-    return (
-        <code className="pres-vivo-sql">
-            {texto.split(PALABRAS_SQL).map((parte, i) =>
-                i % 2 === 1 ? <span key={i} className="pres-vivo-sql-clave">{parte}</span> : parte,
-            )}
-        </code>
-    );
-}
-
 function claseStatus(status) {
     if (status >= 500) return 'pres-vivo-status pres-vivo-status-error';
     if (status >= 400) return 'pres-vivo-status pres-vivo-status-aviso';
@@ -72,6 +60,7 @@ function EnVivo({ onCerrar }) {
     const [urls, setUrls] = useState([]);
     const [urlIdx, setUrlIdx] = useState(0);
     const [qr, setQr] = useState('');
+    const [pestana, setPestana] = useState('armado'); // pestaña del detalle (se mantiene al cambiar de petición)
 
     // Conexión al WebSocket (se reconecta sola si se corta)
     useEffect(() => {
@@ -162,19 +151,14 @@ function EnVivo({ onCerrar }) {
 
                             <Diagrama flujo={flujo} paso={Math.min(paso, pasos.length - 1)} />
 
-                            <section className="pres-vivo-sqls">
-                                <p className="pres-sobretitulo">SQL ejecutado en SQLite · {elegida.consultas.length}</p>
-                                {elegida.consultas.length === 0 && <p className="pres-vivo-vacio">Esta petición no consultó la base de datos.</p>}
-                                {elegida.consultas.map((sql, i) => (
-                                    <Sql key={i} texto={sql} />
-                                ))}
-                            </section>
+                            {/* Request, response y cómo se fue armando la respuesta (middlewares, SQL, res.json...) */}
+                            <DetallePeticion traza={elegida} pestana={pestana} onPestana={setPestana} />
                         </>
                     ) : (
                         <div className="pres-vivo-espera">
                             <p className="pres-sobretitulo">Esperando peticiones</p>
                             <h1>Entrá a la tienda y mirá tu petición viajar.</h1>
-                            <p>Cada vez que alguien usa la tienda o la API, la petición real aparece acá con su recorrido, el tiempo que tardó y el SQL que ejecutó.</p>
+                            <p>Cada vez que alguien usa la tienda o la API, la petición real aparece acá con su recorrido, la request y la response completas, cómo se fue armando la respuesta y el SQL que ejecutó.</p>
                         </div>
                     )}
                 </main>
