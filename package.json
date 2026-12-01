@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "verificar-codigo": "node scripts/verificar-codigo.mjs"
   },
   "dependencies": {
     "prism-react-renderer": "^2.4.1",

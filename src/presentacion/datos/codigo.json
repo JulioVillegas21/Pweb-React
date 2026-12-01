@@ -5,18 +5,18 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 62,
+        "desde": 66,
         "lineas": [
           "const server = http.createServer(app);",
-          "ws.init(server);",
+          "ws.init(server, session); // el WebSocket usa la misma sesión para saber de quién es cada conexión",
           "server.listen(PORT, () => console.log(\"Server is Ready! ☝️🤓\"));"
         ]
       }
     ],
     "resaltar": [
-      62,
-      63,
-      64
+      66,
+      67,
+      68
     ]
   },
   "app.middlewares": {
@@ -25,7 +25,7 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 37,
+        "desde": 41,
         "lineas": [
           "app.use(express.static(\"public\"));",
           "",
@@ -48,12 +48,12 @@
       }
     ],
     "resaltar": [
-      37,
       41,
       45,
-      46,
-      47,
-      53
+      49,
+      50,
+      51,
+      57
     ]
   },
   "app.parsers": {
@@ -62,7 +62,7 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 43,
+        "desde": 47,
         "lineas": [
           "app.use(express.json()); //parsea el body en formato JSON",
           "app.use(express.urlencoded({ extended: true })); //parsea el body de formularios HTML (<form method=\"POST\">). Sin esto, req.body sería undefined",
@@ -73,8 +73,8 @@
       }
     ],
     "resaltar": [
-      44,
-      45
+      48,
+      49
     ]
   },
   "session.config": {
@@ -227,7 +227,7 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 19,
+        "desde": 20,
         "lineas": [
           "router.get(\"/\", (req, res) => {",
           "    const productos = productService.getRandomProducts();",
@@ -248,10 +248,10 @@
       }
     ],
     "resaltar": [
-      20,
-      23,
-      25,
-      27
+      21,
+      24,
+      26,
+      28
     ]
   },
   "routes.cart": {
@@ -260,7 +260,7 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 42,
+        "desde": 44,
         "lineas": [
           "// ------------------- Usuarios autenticados -------------------",
           "",
@@ -270,7 +270,7 @@
       }
     ],
     "resaltar": [
-      44
+      46
     ]
   },
   "productService.home": {
@@ -318,7 +318,7 @@
           "",
           "    return [...filtrados]",
           "        .sort(() => Math.random() - 0.5)",
-          "        .slice(0, 5);",
+          "        .slice(0, 6); // 6 para completar la grilla (3 + 3 / 2 + 2 + 2)",
           "}"
         ]
       },
@@ -326,7 +326,7 @@
         "desde": 105,
         "lineas": [
           "function productosMasLlevados(){",
-          "    return database.prepare(\"SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON c.id = p.id_Category ORDER BY p.maspedido DESC LIMIT 5\").all();",
+          "    return database.prepare(\"SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON c.id = p.id_Category ORDER BY p.maspedido DESC LIMIT 6\").all();",
           "}"
         ]
       }
@@ -385,30 +385,30 @@
     "lenguaje": "markup",
     "bloques": [
       {
-        "desde": 13,
+        "desde": 14,
         "lineas": [
           "    <div class=\"flex flex-col flex-1\">",
-          "        <span class=\"text-xs font-semibold text-emerald-600 uppercase mb-1\">",
+          "        <span class=\"text-[10px] sm:text-xs font-semibold text-emerald-600 uppercase mb-1\">",
           "            <%= producto.category_name || 'Sin categoría' %>",
           "        </span>",
-          "        <a href=\"/product/<%= producto.id %>\" class=\"font-bold text-gray-800 text-lg leading-snug line-clamp-2 min-h-[3.5rem] hover:text-emerald-600\">",
+          "        <a href=\"/product/<%= producto.id %>\" class=\"font-bold text-gray-800 text-sm sm:text-lg leading-snug line-clamp-2 min-h-[2.5rem] sm:min-h-[3.5rem] hover:text-emerald-600\">",
           "            <%= producto.name %>",
           "        </a>",
           "        <p class=\"mt-2\">",
-          "            <span class=\"text-2xl font-black text-gray-900\"><%= producto.price %></span>",
-          "            <span class=\"text-sm font-bold text-gray-500 uppercase\">puntos</span>",
+          "            <span class=\"text-lg sm:text-2xl font-black text-gray-900\"><%= producto.price %></span>",
+          "            <span class=\"text-xs sm:text-sm font-bold text-gray-500 uppercase\">puntos</span>",
           "        </p>",
           "        <p class=\"text-xs font-bold uppercase tracking-wide mb-4 <%= producto.stock > 0 ? 'text-gray-700' : 'text-red-500' %>\">",
-          "            Stock: <%= producto.stock %>",
+          "            Stock: <span data-stock><%= producto.stock %></span>",
           "        </p>"
         ]
       }
     ],
     "resaltar": [
-      15,
-      18,
-      21,
-      24
+      16,
+      19,
+      22,
+      26
     ]
   },
   "views.cartForm": {
@@ -419,20 +419,25 @@
       {
         "desde": 29,
         "lineas": [
-          "            <% if (producto.stock > 0) { %>",
-          "                <form action=\"/cart/add\" method=\"POST\">",
+          "        <%# Los dos botones están siempre; se muestra uno según el stock (el WebSocket los cambia en vivo) %>",
+          "        <div class=\"mt-auto\">",
+          "                <form action=\"/cart/add\" method=\"POST\" data-con-stock <%= producto.stock > 0 ? '' : 'hidden' %>>",
           "                    <input type=\"hidden\" name=\"productId\" value=\"<%= producto.id %>\">",
-          "                    <button type=\"submit\" class=\"w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2 px-4 rounded-xl transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer\">",
+          "                    <button type=\"submit\" class=\"w-full bg-emerald-500 hover:bg-emerald-600 text-white text-sm sm:text-base font-semibold py-2 px-2 sm:px-4 rounded-xl transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer\">",
           "                        <img src=\"/images/Carrito.svg\" class=\"h-5 w-5\" alt=\"\">",
-          "                        <span>Agregar al carrito</span>",
+          "                        <span>Agregar<span class=\"hidden sm:inline\"> al carrito</span></span>",
           "                    </button>",
-          "                </form>"
+          "                </form>",
+          "                <button type=\"button\" disabled data-sin-stock <%= producto.stock > 0 ? 'hidden' : '' %> class=\"w-full bg-gray-300 text-gray-600 text-sm sm:text-base font-semibold py-2 px-2 sm:px-4 rounded-xl flex items-center justify-center gap-2 cursor-not-allowed\">",
+          "                    <span>Sin stock</span>",
+          "                </button>"
         ]
       }
     ],
     "resaltar": [
-      30,
-      31
+      31,
+      32,
+      38
     ]
   },
   "authRoutes": {
@@ -828,7 +833,7 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 11,
+        "desde": 12,
         "lineas": [
           "// CORS: permite que clientes de otros dominios/puertos (ej: el dashboard en React) consuman la API",
           "router.use(cors());",
@@ -848,9 +853,9 @@
       }
     ],
     "resaltar": [
-      12,
-      14,
-      24
+      13,
+      15,
+      25
     ]
   },
   "authApiRoutes": {
@@ -1035,7 +1040,7 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 35,
+        "desde": 36,
         "lineas": [
           "// PUT /api/products/:id",
           "function update(req, res) {",
@@ -1052,15 +1057,17 @@
           "        return res.status(400).json({ error: 'Datos inválidos', detalles: resultado.errores });",
           "    }",
           "",
+          "    avisarStock(id, resultado.producto.stock); // si cambió el stock desde el dashboard, la tienda lo ve al instante",
           "    res.status(200).json(resultado.producto);",
           "}"
         ]
       }
     ],
     "resaltar": [
-      42,
-      47,
-      50
+      43,
+      48,
+      51,
+      52
     ]
   },
   "productService.update": {
@@ -1069,7 +1076,7 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 118,
+        "desde": 123,
         "lineas": [
           "function updateProduct(id, body) {",
           "    const existente = productsModel.getProductoPorId(id);",
@@ -1090,9 +1097,9 @@
       }
     ],
     "resaltar": [
-      124,
-      126,
-      131
+      129,
+      131,
+      136
     ]
   },
   "productModel.actualizar": {
@@ -1101,7 +1108,7 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 187,
+        "desde": 201,
         "lineas": [
           "function actualizarProducto(id, producto) {",
           "    database.prepare(`",
@@ -1124,8 +1131,8 @@
       }
     ],
     "resaltar": [
-      188,
-      200
+      202,
+      214
     ]
   },
   "cartRoutes": {
@@ -1155,35 +1162,51 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 30,
+        "desde": 33,
         "lineas": [
           "function addToCart(req, res) {",
           "    const productId = Number(req.body.productId);",
           "    const producto = productsService.getProductById(productId);",
           "",
+          "    // Si la petición la hizo public/js/carrito.js (fetch con \"Accept: application/json\"),",
+          "    // respondemos JSON y la página no se recarga. Si es el formulario común, redirect como siempre.",
+          "    const quiereJson = req.accepts(['html', 'json']) === 'json';",
+          "",
           "    if (!producto) {",
-          "        return res.status(404).send('Producto no encontrado');",
+          "        return quiereJson",
+          "            ? res.status(404).json({ error: 'Producto no encontrado' })",
+          "            : res.status(404).send('Producto no encontrado');",
           "    }",
           "",
           "    const { message } = cartService.addProduct(req.session, productId, producto.name);",
-          "    req.session.flash = message;",
           "",
           "    stockDown(productId);",
           "",
-          "    broadcastCart(req.session);",
+          "    broadcastCart(req);",
+          "    avisarStock(productId); // todos los navegadores ven el stock nuevo",
           "",
+          "    if (quiereJson) {",
+          "        return res.json({",
+          "            message,",
+          "            count: contadorCarrito(req.session.carrito),",
+          "            stock: productsService.getProductById(productId).stock",
+          "        });",
+          "    }",
+          "",
+          "    req.session.flash = message;",
           "    res.redirect(req.get('Referer'));",
           "}"
         ]
       }
     ],
     "resaltar": [
-      32,
-      38,
       39,
-      41,
-      43,
-      45
+      47,
+      49,
+      51,
+      52,
+      55,
+      63
     ]
   },
   "cartService.add": {
@@ -1236,7 +1259,7 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 151,
+        "desde": 164,
         "lineas": [
           "function stockDown(id) {",
           "  return database.prepare(",
@@ -1247,7 +1270,7 @@
       }
     ],
     "resaltar": [
-      153
+      166
     ]
   },
   "cartController.broadcast": {
@@ -1256,10 +1279,12 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 7,
+        "desde": 8,
         "lineas": [
-          "// Arma y envía el estado completo del carrito por WS",
-          "function broadcastCart(session) {",
+          "// Arma y envía el estado completo del carrito por WS, solo a las pestañas de esta sesión",
+          "// (el carrito es de cada persona: antes se mandaba a todos y otro navegador veía un carrito ajeno)",
+          "function broadcastCart(req) {",
+          "    const session = req.session;",
           "    const carrito = cartService.getCart(session);",
           "    const items = carrito.map(item => {",
           "        const obj = productsService.getProductById(item.productId);",
@@ -1277,15 +1302,16 @@
           "    const total = items.reduce((s, i) => s + i.subtotal, 0);",
           "    const count = contadorCarrito(session.carrito);",
           "",
-          "    broadcast({ type: 'cart-update', count });",
-          "    broadcast({ type: 'cart-sync', items, total, count });",
+          "    enviarASesion(req.sessionID, { type: 'cart-update', count });",
+          "    enviarASesion(req.sessionID, { type: 'cart-sync', items, total, count });",
           "}"
         ]
       }
     ],
     "resaltar": [
-      26,
-      27
+      10,
+      29,
+      30
     ]
   },
   "websocket.broadcast": {
@@ -1294,10 +1320,11 @@
     "lenguaje": "javascript",
     "bloques": [
       {
-        "desde": 21,
+        "desde": 30,
         "lineas": [
           "/**",
           " * Envía un mensaje JSON a TODOS los clientes conectados.",
+          " * Sirve para datos públicos, como el stock de un producto.",
           " * @param {object} data - objeto que se serializa y envía",
           " */",
           "function broadcast(data) {",
@@ -1311,8 +1338,9 @@
       }
     ],
     "resaltar": [
-      28,
-      29
+      35,
+      38,
+      39
     ]
   },
   "react.loginSubmit": {
@@ -1487,7 +1515,7 @@
     "lenguaje": "jsx",
     "bloques": [
       {
-        "desde": 29,
+        "desde": 32,
         "lineas": [
           "    // Guardar: PUT a la API con todos los atributos del producto",
           "    async function guardar(datos) {",
@@ -1498,7 +1526,7 @@
       }
     ],
     "resaltar": [
-      31
+      34
     ]
   },
   "react.updateProduct": {
@@ -1577,6 +1605,727 @@
       39,
       40,
       41
+    ]
+  },
+  "websocket.enviarASesion": {
+    "repo": "ProgWeb",
+    "archivo": "src/websocket.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 43,
+        "lineas": [
+          "/**",
+          " * Envía un mensaje JSON solo a las pestañas abiertas por una sesión (por ejemplo su carrito).",
+          " * @param {string} sessionId - req.sessionID de quien hizo el cambio",
+          " * @param {object} data - objeto que se serializa y envía",
+          " */",
+          "function enviarASesion(sessionId, data) {",
+          "  if (!wss || !sessionId) return;",
+          "  const msg = JSON.stringify(data);",
+          "  for (const client of wss.clients) {",
+          "    if (client.readyState === 1 && client.sessionId === sessionId) client.send(msg);",
+          "  }",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      48,
+      52
+    ]
+  },
+  "public.carritoFetch": {
+    "repo": "ProgWeb",
+    "archivo": "public/js/carrito.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 64,
+        "lineas": [
+          "    document.addEventListener('submit', async (evento) => {",
+          "        const form = evento.target;",
+          "        if (form.getAttribute('action') !== '/cart/add') return;",
+          "",
+          "        evento.preventDefault(); // evita la recarga de la página",
+          "        const boton = form.querySelector('button');",
+          "        boton.disabled = true;",
+          "",
+          "        try {",
+          "            const respuesta = await fetch('/cart/add', {",
+          "                method: 'POST',",
+          "                headers: {",
+          "                    'Content-Type': 'application/x-www-form-urlencoded',",
+          "                    Accept: 'application/json', // así el controller responde JSON en vez de redirigir",
+          "                },",
+          "                body: new URLSearchParams(new FormData(form)),",
+          "            });",
+          "",
+          "            // Sin sesión, requireLogin redirige al login: lo mandamos ahí",
+          "            if (respuesta.redirected && respuesta.url.includes('/login')) {",
+          "                window.location.href = '/login';",
+          "                return;",
+          "            }",
+          "",
+          "            const datos = await respuesta.json();",
+          "            if (!respuesta.ok) throw new Error(datos.error);",
+          "",
+          "            mostrarMensaje(datos.message);",
+          "",
+          "            // Contador del header (el WebSocket también lo actualiza)",
+          "            const contador = document.getElementById('cart-count');",
+          "            if (contador) contador.textContent = datos.count;",
+          "",
+          "            // Stock nuevo en la tarjeta o página del producto (si se agotó, queda \"Sin stock\").",
+          "            // Los otros navegadores lo reciben por WebSocket.",
+          "            window.actualizarStock(form.closest('[data-producto]').getAttribute('data-producto'), datos.stock);"
+        ]
+      }
+    ],
+    "resaltar": [
+      68,
+      73,
+      77,
+      79,
+      88,
+      91,
+      99
+    ]
+  },
+  "stockEnVivo.avisar": {
+    "repo": "ProgWeb",
+    "archivo": "src/services/stockEnVivo.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 7,
+        "lineas": [
+          "/**",
+          " * @param {number} productId",
+          " * @param {number} [stock] - si no se pasa, se lee de la base (por ejemplo 0 al eliminar el producto)",
+          " */",
+          "function avisarStock(productId, stock) {",
+          "    if (stock === undefined) {",
+          "        const producto = productsModel.getProductoPorId(productId);",
+          "        stock = producto ? producto.stock : 0;",
+          "    }",
+          "    broadcast({ type: 'stock-update', productId: Number(productId), stock });",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      11,
+      16
+    ]
+  },
+  "productsApiRoutes.todas": {
+    "repo": "ProgWeb",
+    "archivo": "src/routes/api/productsApiRoutes.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 6,
+        "lineas": [
+          "// Públicas",
+          "router.get('/', productsApi.list);",
+          "router.get('/:id', productsApi.detail);",
+          "",
+          "// Solo administradores (token válido + rol admin)",
+          "router.post('/', verifyToken, requireAdmin, productsApi.create);",
+          "router.put('/:id', verifyToken, requireAdmin, productsApi.update);",
+          "router.delete('/:id', verifyToken, requireAdmin, productsApi.remove);"
+        ]
+      }
+    ],
+    "resaltar": [
+      7,
+      13
+    ]
+  },
+  "productsApi.list": {
+    "repo": "ProgWeb",
+    "archivo": "src/controllers/api/productsApiController.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 5,
+        "lineas": [
+          "// GET /api/products",
+          "function list(req, res) {",
+          "    const productos = productService.getAllProducts();",
+          "    res.status(200).json(productos);",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      7,
+      8
+    ]
+  },
+  "productModel.todos": {
+    "repo": "ProgWeb",
+    "archivo": "src/models/productModel.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 110,
+        "lineas": [
+          "function getTodosProductos(){",
+          "    // trae también el nombre de la categoría (category_name) para mostrarlo en las tarjetas y en la API",
+          "    return database.prepare(\"SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON c.id = p.id_Category\").all();",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      112
+    ]
+  },
+  "productsApi.remove": {
+    "repo": "ProgWeb",
+    "archivo": "src/controllers/api/productsApiController.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 55,
+        "lineas": [
+          "// DELETE /api/products/:id",
+          "function remove(req, res) {",
+          "    const id = normalizeId(req.params.id);",
+          "    if (id === null) {",
+          "        return res.status(400).json({ error: 'El id tiene que ser un número entero positivo' });",
+          "    }",
+          "",
+          "    const resultado = productService.deleteProduct(id);",
+          "    if (!resultado) {",
+          "        return res.status(404).json({ error: 'Producto no encontrado' });",
+          "    }",
+          "    if (resultado.conflicto) {",
+          "        return res.status(409).json({ error: resultado.conflicto });",
+          "    }",
+          "",
+          "    avisarStock(id, 0); // en la tienda queda \"Sin stock\" hasta que se recargue la página",
+          "    res.status(200).json({ message: 'Producto eliminado', producto: resultado.producto });",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      62,
+      66,
+      67,
+      70,
+      71
+    ]
+  },
+  "productService.delete": {
+    "repo": "ProgWeb",
+    "archivo": "src/services/productService.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 139,
+        "lineas": [
+          "/**",
+          " * Elimina un producto. Devuelve:",
+          " *  - null si no existe",
+          " *  - { conflicto } si ya figura en pedidos (no se puede borrar sin perder el historial de ventas)",
+          " *  - { producto } con el producto eliminado",
+          " */",
+          "function deleteProduct(id) {",
+          "    const existente = productsModel.getProductoPorId(id);",
+          "    if (!existente) {",
+          "        return null;",
+          "    }",
+          "",
+          "    const cantidadPedidos = productsModel.contarPedidosDeProducto(id);",
+          "    if (cantidadPedidos > 0) {",
+          "        return { conflicto: `El producto figura en ${cantidadPedidos} pedido(s), así que no se puede eliminar. Podés dejarlo con stock 0.` };",
+          "    }",
+          "",
+          "    productsModel.eliminarProducto(id);",
+          "    return { producto: existente };",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      151,
+      152,
+      153,
+      156
+    ]
+  },
+  "productModel.eliminar": {
+    "repo": "ProgWeb",
+    "archivo": "src/models/productModel.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 228,
+        "lineas": [
+          "",
+          "// Cuántas veces aparece el producto en pedidos (si aparece, no se puede borrar: lo protege la foreign key)",
+          "function contarPedidosDeProducto(id) {",
+          "    return database.prepare(\"SELECT COUNT(*) AS total FROM order_items WHERE product_id = ?\").get(id).total;",
+          "}",
+          "",
+          "function eliminarProducto(id) {",
+          "    return database.prepare(\"DELETE FROM products WHERE id = ?\").run(id);",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      231,
+      235
+    ]
+  },
+  "react.sidebarNav": {
+    "repo": "Pweb-React",
+    "archivo": "src/components/Sidebar/Sidebar.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 6,
+        "lineas": [
+          "// Opciones del menú principal (Icono: componente SVG de un solo color, ver components/Iconos)",
+          "const opciones = [",
+          "    { ruta: '/', texto: 'Inicio', Icono: IconoInicio },",
+          "    { ruta: '/products', texto: 'Productos', Icono: IconoProductos },",
+          "    { ruta: '/categories', texto: 'Categorías', Icono: IconoCategorias },",
+          "    { ruta: '/sales', texto: 'Ventas', Icono: IconoVentas },",
+          "];"
+        ]
+      },
+      {
+        "desde": 39,
+        "lineas": [
+          "            <nav className=\"sidebar-nav\">",
+          "                {opciones.map((opcion) => (",
+          "                    // NavLink agrega la clase \"active\" cuando la ruta coincide con la URL actual.",
+          "                    // \"end\" hace que \"/\" solo quede activo en el inicio (y no en todas las rutas)",
+          "                    <NavLink key={opcion.ruta} to={opcion.ruta} end={opcion.ruta === '/'} onClick={cerrarMenu}>",
+          "                        <opcion.Icono /> {opcion.texto}",
+          "                    </NavLink>",
+          "                ))}",
+          "            </nav>"
+        ]
+      }
+    ],
+    "resaltar": [
+      9,
+      43
+    ]
+  },
+  "react.mainRouter": {
+    "repo": "Pweb-React",
+    "archivo": "src/main.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 7,
+        "lineas": [
+          "// BrowserRouter envuelve toda la app para poder usar rutas (Routes, Link, useParams, etc.)",
+          "createRoot(document.getElementById('root')).render(",
+          "    <StrictMode>",
+          "        <BrowserRouter>",
+          "            <App />",
+          "        </BrowserRouter>",
+          "    </StrictMode>,",
+          ");"
+        ]
+      }
+    ],
+    "resaltar": [
+      10,
+      11,
+      12
+    ]
+  },
+  "react.rutas": {
+    "repo": "Pweb-React",
+    "archivo": "src/App.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 39,
+        "lineas": [
+          "            {/* Todas las demás necesitan sesión (RutaProtegida) y comparten el Layout (Sidebar + Main Area) */}",
+          "            <Route",
+          "                element={",
+          "                    <RutaProtegida>",
+          "                        <Layout />",
+          "                    </RutaProtegida>",
+          "                }",
+          "            >",
+          "                <Route path=\"/\" element={<Home />} />",
+          "                <Route path=\"/home\" element={<Navigate to=\"/\" replace />} />",
+          "                <Route path=\"/products\" element={<ProductsList />} />",
+          "                {/* /products/new va antes que /products/:id para que \"new\" no se tome como un id */}",
+          "                <Route path=\"/products/new\" element={<ProductNew />} />",
+          "                <Route path=\"/products/:id\" element={<ProductView />} />",
+          "                <Route path=\"/categories\" element={<CategoriesList />} />",
+          "                <Route path=\"/categories/new\" element={<CategoryNew />} />",
+          "                <Route path=\"/categories/:id\" element={<CategoryView />} />",
+          "                <Route path=\"/sales\" element={<Sales />} />",
+          "                <Route path=\"/profile\" element={<Profile />} />",
+          "                {/* Ruta por defecto: cualquier otra dirección (o que todavía no existe) muestra el 404 */}",
+          "                <Route path=\"*\" element={<NotFound />} />",
+          "            </Route>",
+          "        </Routes>"
+        ]
+      }
+    ],
+    "resaltar": [
+      40,
+      43,
+      49,
+      51,
+      52,
+      59
+    ]
+  },
+  "react.layout": {
+    "repo": "Pweb-React",
+    "archivo": "src/components/Layout/Layout.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 8,
+        "lineas": [
+          "function Layout() {",
+          "    // En pantallas chicas (1024px o menos) el menú está oculto hasta que se abre",
+          "    const [menuAbierto, setMenuAbierto] = useState(false);",
+          "",
+          "    const abrirMenu = () => setMenuAbierto(true);",
+          "    const cerrarMenu = () => setMenuAbierto(false);",
+          "",
+          "    return (",
+          "        <div className=\"layout\">",
+          "            <Sidebar abierto={menuAbierto} cerrarMenu={cerrarMenu} />",
+          "",
+          "            {/* Fondo oscuro detrás del menú abierto: al clickearlo (fuera del menú) se cierra */}",
+          "            {menuAbierto && <div className=\"layout-fondo\" onClick={cerrarMenu} />}",
+          "",
+          "            <main className=\"main-area\">",
+          "                {/* Le pasamos abrirMenu a las páginas para que el Header tenga el botón ☰ */}",
+          "                <Outlet context={{ abrirMenu }} />",
+          "            </main>",
+          "        </div>",
+          "    );"
+        ]
+      }
+    ],
+    "resaltar": [
+      10,
+      17,
+      20,
+      24
+    ]
+  },
+  "react.header": {
+    "repo": "Pweb-React",
+    "archivo": "src/components/Header/Header.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 4,
+        "lineas": [
+          "// Encabezado de cada página (parte de arriba del Main Area).",
+          "// - titulo: texto de la izquierda",
+          "// - children: lo que la página quiera poner a la derecha (buscador, botones, etc.)",
+          "function Header({ titulo, children }) {",
+          "    // abrirMenu viene del Layout a través del <Outlet context>",
+          "    const { abrirMenu } = useOutletContext();",
+          "",
+          "    return (",
+          "        <header className=\"header\">",
+          "            <div className=\"header-izquierda\">",
+          "                <button className=\"header-menu\" onClick={abrirMenu} aria-label=\"Abrir menú\">",
+          "                    ☰",
+          "                </button>",
+          "                <h1>{titulo}</h1>",
+          "            </div>",
+          "            <div className=\"header-derecha\">{children}</div>",
+          "        </header>",
+          "    );"
+        ]
+      }
+    ],
+    "resaltar": [
+      7,
+      17,
+      19
+    ]
+  },
+  "react.listaEstado": {
+    "repo": "Pweb-React",
+    "archivo": "src/pages/Products/ProductsList/ProductsList.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 8,
+        "lineas": [
+          "function ProductsList() {",
+          "    const [productos, setProductos] = useState([]);",
+          "    const [cargando, setCargando] = useState(true);",
+          "    const [error, setError] = useState('');",
+          "    const [busqueda, setBusqueda] = useState(''); // texto del buscador (input controlado)",
+          "",
+          "    useEffect(() => {",
+          "        getProducts()",
+          "            .then((datos) => setProductos(datos))",
+          "            .catch(() => setError('No se pudieron cargar los productos. ¿Está levantada la API?'))",
+          "            .finally(() => setCargando(false));",
+          "    }, []);"
+        ]
+      }
+    ],
+    "resaltar": [
+      9,
+      10,
+      14,
+      15,
+      16,
+      18,
+      19
+    ]
+  },
+  "react.getProducts": {
+    "repo": "Pweb-React",
+    "archivo": "src/utils/api.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 59,
+        "lineas": [
+          "// ---------- Productos ----------",
+          "export function getProducts() {",
+          "    return pedir('/products');",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      61
+    ]
+  },
+  "react.listaRender": {
+    "repo": "Pweb-React",
+    "archivo": "src/pages/Products/ProductsList/ProductsList.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 40,
+        "lineas": [
+          "            <div className=\"content\">",
+          "                {cargando && <p className=\"aviso\">Cargando…</p>}",
+          "                {error && <p className=\"aviso aviso-error\">{error}</p>}",
+          "                {!cargando && !error && productosFiltrados.length === 0 && (",
+          "                    <p className=\"aviso\">No hay productos que coincidan con la búsqueda.</p>",
+          "                )}",
+          "",
+          "                <ul className=\"productos\">",
+          "                    {productosFiltrados.map((producto) => (",
+          "                        <li key={producto.id}>",
+          "                            {/* Cada producto es un link a su página /products/:id */}",
+          "                            <Link to={`/products/${producto.id}`} className=\"producto-item tarjeta\">",
+          "                                <img src={producto.images_main} alt={producto.name} />",
+          "                                <div className=\"producto-info\">",
+          "                                    <strong>{producto.name}</strong>",
+          "                                    <span>ID: {producto.id} · {producto.category_name}</span>",
+          "                                </div>",
+          "                                <span>Stock: {producto.stock}</span>",
+          "                                <span className=\"producto-precio\">${producto.price}</span>",
+          "                            </Link>",
+          "                        </li>",
+          "                    ))}",
+          "                </ul>"
+        ]
+      }
+    ],
+    "resaltar": [
+      41,
+      48,
+      49,
+      51
+    ]
+  },
+  "react.filtro": {
+    "repo": "Pweb-React",
+    "archivo": "src/pages/Products/ProductsList/ProductsList.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 21,
+        "lineas": [
+          "    // Filtro: nos quedamos con los productos cuyo nombre contiene lo que se escribió.",
+          "    // Si el buscador está vacío, includes('') es true para todos y se muestra la lista completa.",
+          "    const productosFiltrados = productos.filter((producto) =>",
+          "        producto.name.toLowerCase().includes(busqueda.trim().toLowerCase()),",
+          "    );",
+          "",
+          "    return (",
+          "        <>",
+          "            <Header titulo=\"Productos\">",
+          "                <input",
+          "                    type=\"search\"",
+          "                    className=\"productos-buscador\"",
+          "                    placeholder=\"Buscar por nombre...\"",
+          "                    value={busqueda}",
+          "                    onChange={(e) => setBusqueda(e.target.value)}",
+          "                />"
+        ]
+      }
+    ],
+    "resaltar": [
+      23,
+      24,
+      34,
+      35
+    ]
+  },
+  "react.productView": {
+    "repo": "Pweb-React",
+    "archivo": "src/pages/Products/ProductView/ProductView.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 9,
+        "lineas": [
+          "function ProductView() {",
+          "    const { id } = useParams(); // el :id de la URL /products/:id",
+          "    const navigate = useNavigate();",
+          "",
+          "    const [producto, setProducto] = useState(null);",
+          "    const [categorias, setCategorias] = useState([]);",
+          "    const [cargando, setCargando] = useState(true);",
+          "    const [error, setError] = useState('');",
+          "    const [errorEliminar, setErrorEliminar] = useState('');",
+          "    const [eliminando, setEliminando] = useState(false);",
+          "",
+          "    // Se vuelve a ejecutar si cambia el id de la URL",
+          "    useEffect(() => {",
+          "        // Pedimos el producto y las categorías al mismo tiempo",
+          "        Promise.all([getProduct(id), getCategories()])",
+          "            .then(([datosProducto, datosCategorias]) => {",
+          "                setProducto(datosProducto);",
+          "                setCategorias(datosCategorias);",
+          "            })",
+          "            .catch((err) => setError(err.message))",
+          "            .finally(() => setCargando(false));",
+          "    }, [id]);"
+        ]
+      }
+    ],
+    "resaltar": [
+      10,
+      21,
+      23,
+      30
+    ]
+  },
+  "react.eliminar": {
+    "repo": "Pweb-React",
+    "archivo": "src/pages/Products/ProductView/ProductView.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 38,
+        "lineas": [
+          "    // Eliminar: DELETE a la API, pide confirmación y vuelve al listado.",
+          "    // Si el producto ya figura en pedidos, la API responde 409 y mostramos ese mensaje.",
+          "    async function eliminar() {",
+          "        if (!window.confirm(`¿Eliminar el producto \"${producto.name}\"? No se puede deshacer.`)) return;",
+          "",
+          "        setEliminando(true);",
+          "        setErrorEliminar('');",
+          "        try {",
+          "            await deleteProduct(id);",
+          "            navigate('/products');",
+          "        } catch (err) {",
+          "            setErrorEliminar(err.message);",
+          "            setEliminando(false);",
+          "        }",
+          "    }"
+        ]
+      }
+    ],
+    "resaltar": [
+      41,
+      46,
+      47,
+      49
+    ]
+  },
+  "react.botonEliminar": {
+    "repo": "Pweb-React",
+    "archivo": "src/pages/Products/ProductView/ProductView.jsx",
+    "lenguaje": "jsx",
+    "bloques": [
+      {
+        "desde": 68,
+        "lineas": [
+          "    return (",
+          "        <>",
+          "            <Header titulo={producto.name}>",
+          "                <button className=\"boton boton-peligro\" onClick={eliminar} disabled={eliminando}>",
+          "                    {eliminando ? 'Eliminando...' : 'Eliminar'}",
+          "                </button>",
+          "            </Header>",
+          "            <div className=\"content\">",
+          "                {errorEliminar && <p className=\"aviso aviso-error producto-error\">{errorEliminar}</p>}"
+        ]
+      }
+    ],
+    "resaltar": [
+      71,
+      76
+    ]
+  },
+  "react.deleteProduct": {
+    "repo": "Pweb-React",
+    "archivo": "src/utils/api.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 76,
+        "lineas": [
+          "// La API no deja borrar un producto que ya figura en pedidos (responde 409)",
+          "export function deleteProduct(id) {",
+          "    return pedir(`/products/${id}`, { method: 'DELETE' });",
+          "}"
+        ]
+      }
+    ],
+    "resaltar": [
+      78
+    ]
+  },
+  "react.pedirError": {
+    "repo": "Pweb-React",
+    "archivo": "src/utils/api.js",
+    "lenguaje": "javascript",
+    "bloques": [
+      {
+        "desde": 44,
+        "lineas": [
+          "    if (!respuesta.ok) {",
+          "        // La API responde { error, detalles } cuando algo sale mal",
+          "        const detalle = datos.detalles ? `: ${datos.detalles.join(', ')}` : '';",
+          "        throw new Error(`${datos.error || 'Error en la petición'}${detalle}`);",
+          "    }",
+          "",
+          "    return datos;"
+        ]
+      }
+    ],
+    "resaltar": [
+      44,
+      47
     ]
   }
 }

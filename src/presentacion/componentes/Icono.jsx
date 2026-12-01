@@ -104,6 +104,20 @@ const trazos = {
             <path d="M19 8v6M22 11h-6" />
         </>
     ),
+    lista: (
+        <>
+            <path d="M8 6h13M8 12h13M8 18h13" />
+            <path d="M3 6h.01M3 12h.01M3 18h.01" />
+        </>
+    ),
+    tacho: (
+        <>
+            <path d="M3 6h18" />
+            <path d="M8 6V4h8v2" />
+            <path d="M5 6l1 14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-14" />
+            <path d="M10 11v6M14 11v6" />
+        </>
+    ),
     codigo: <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />,
     play: <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="currentColor" stroke="none" />,
     pausa: (
