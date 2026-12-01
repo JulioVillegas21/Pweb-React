@@ -1,6 +1,30 @@
 import { useState } from 'react';
 import './ProductForm.css';
 
+// Validaciones del producto (Sprint 7, US9):
+// - el nombre es obligatorio
+// - el precio y el stock son números enteros, mayores o iguales a 0 (si se dejan vacíos valen 0)
+// - la descripción puede quedar vacía
+// Devuelve un objeto { campo: mensaje } con los errores encontrados (vacío si está todo bien).
+function validar(producto) {
+    const errores = {};
+
+    if (!producto.name || producto.name.trim() === '') {
+        errores.name = 'El nombre es obligatorio.';
+    }
+    ['price', 'stock'].forEach((campo) => {
+        const numero = Number(producto[campo]);
+        if (!Number.isInteger(numero) || numero < 0) {
+            errores[campo] = 'Tiene que ser un número entero mayor o igual a 0.';
+        }
+    });
+    if (!producto.id_Category) {
+        errores.id_Category = 'Elegí una categoría.';
+    }
+
+    return errores;
+}
+
 // Formulario de producto. Se usa para editar (ProductView) y para crear (ProductNew).
 // Props:
 // - valoresIniciales: datos con los que arranca el formulario
@@ -11,6 +35,7 @@ function ProductForm({ valoresIniciales, categorias, onGuardar }) {
     const [producto, setProducto] = useState(valoresIniciales);
     const [guardando, setGuardando] = useState(false);
     const [mensaje, setMensaje] = useState(null); // { tipo: 'ok' | 'error', texto }
+    const [errores, setErrores] = useState({}); // errores de validación por campo
 
     // Un solo handler para todos los inputs: usa el atributo "name" para saber qué campo cambiar
     function handleChange(e) {
@@ -28,18 +53,29 @@ function ProductForm({ valoresIniciales, categorias, onGuardar }) {
     function cancelar() {
         setProducto(valoresIniciales);
         setMensaje(null);
+        setErrores({});
     }
 
     async function handleSubmit(e) {
         e.preventDefault(); // evita que el navegador recargue la página
 
-        // Los inputs siempre devuelven texto: convertimos a número lo que la API espera como número
+        // Los inputs siempre devuelven texto: convertimos a número lo que la API espera como número.
+        // Precio y stock vacíos valen 0 (Number('') es 0); la descripción puede ir vacía.
         const datos = {
             ...producto,
+            name: producto.name.trim(),
+            description: producto.description || '',
             price: Number(producto.price),
             stock: Number(producto.stock),
             id_Category: Number(producto.id_Category),
         };
+
+        const erroresEncontrados = validar(producto);
+        setErrores(erroresEncontrados);
+        if (Object.keys(erroresEncontrados).length > 0) {
+            setMensaje({ tipo: 'error', texto: 'Revisá los campos marcados.' });
+            return;
+        }
 
         setGuardando(true);
         setMensaje(null);
@@ -54,10 +90,12 @@ function ProductForm({ valoresIniciales, categorias, onGuardar }) {
     }
 
     return (
-        <form className="product-form tarjeta" onSubmit={handleSubmit}>
+        // noValidate: usamos nuestras validaciones (con mensajes debajo de cada campo) en lugar de las del navegador
+        <form className="product-form tarjeta" onSubmit={handleSubmit} noValidate>
             <label>
                 Nombre
                 <input name="name" value={producto.name} onChange={handleChange} required />
+                {errores.name && <span className="product-form-error">{errores.name}</span>}
             </label>
 
             <label>
@@ -68,16 +106,18 @@ function ProductForm({ valoresIniciales, categorias, onGuardar }) {
             <div className="product-form-fila">
                 <label>
                     Precio
-                    <input type="number" name="price" min="0" step="0.01" value={producto.price} onChange={handleChange} required />
+                    <input type="number" name="price" min="0" step="1" value={producto.price} onChange={handleChange} placeholder="0" />
+                    {errores.price && <span className="product-form-error">{errores.price}</span>}
                 </label>
 
                 <label>
                     Stock
                     <div className="product-form-stock">
                         <button type="button" onClick={() => cambiarStock(-1)}>−</button>
-                        <input type="number" name="stock" min="0" step="1" value={producto.stock} onChange={handleChange} required />
+                        <input type="number" name="stock" min="0" step="1" value={producto.stock} onChange={handleChange} placeholder="0" />
                         <button type="button" onClick={() => cambiarStock(1)}>+</button>
                     </div>
+                    {errores.stock && <span className="product-form-error">{errores.stock}</span>}
                 </label>
             </div>
 
@@ -89,6 +129,7 @@ function ProductForm({ valoresIniciales, categorias, onGuardar }) {
                         <option key={categoria.id} value={categoria.id}>{categoria.name}</option>
                     ))}
                 </select>
+                {errores.id_Category && <span className="product-form-error">{errores.id_Category}</span>}
             </label>
 
             <label>

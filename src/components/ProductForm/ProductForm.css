@@ -70,3 +70,10 @@
     justify-content: flex-end;
     gap: 8px;
 }
+
+/* Mensaje de validación debajo de cada campo */
+.product-form-error {
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: normal;
+}
