@@ -1,7 +1,10 @@
 import Icono from './Icono';
 
 // Pantalla inicial: título, tecnologías y un acceso a cada flujo
-const tecnologias = ['Node.js', 'Express', 'EJS', 'SQLite', 'express-session', 'bcrypt', 'JWT', 'WebSocket', 'React'];
+const tecnologias = ['Node.js', 'Express', 'EJS', 'SQLite', 'express-session', 'bcrypt', 'JWT', 'WebSocket', 'React', 'React Router'];
+
+// La cantidad de flujos en palabras ("Ocho recorridos…"), así el texto no queda viejo al agregar uno
+const RECORRIDOS = ['Cero', 'Un', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve', 'Diez'];
 
 function Portada({ flujos, onElegirFlujo, onDemo, onEnVivo }) {
     return (
@@ -9,7 +12,7 @@ function Portada({ flujos, onElegirFlujo, onDemo, onEnVivo }) {
             <header className="pres-portada-cabecera">
                 <p className="pres-sobretitulo">MiEcommerce · Programación Web</p>
                 <h1 className="pres-titular">Cómo viaja una petición.</h1>
-                <p className="pres-bajada">Seis recorridos por el proyecto, paso a paso y con el código real.</p>
+                <p className="pres-bajada">{RECORRIDOS[flujos.length] || flujos.length} recorridos por el proyecto, paso a paso y con el código real.</p>
                 <p className="pres-tecnologias">{tecnologias.join('  ·  ')}</p>
                 <div className="pres-portada-acciones">
                     <button className="pres-boton pres-boton-principal" onClick={() => onElegirFlujo(0)}>
