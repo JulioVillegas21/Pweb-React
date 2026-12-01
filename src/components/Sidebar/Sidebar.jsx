@@ -1,13 +1,14 @@
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { getUsuarioActual, cerrarSesion } from '../../utils/session';
+import { IconoInicio, IconoProductos, IconoCategorias, IconoVentas } from '../Iconos/Iconos';
 import './Sidebar.css';
 
-// Opciones del menú principal
+// Opciones del menú principal (Icono: componente SVG de un solo color, ver components/Iconos)
 const opciones = [
-    { ruta: '/', texto: 'Inicio', icono: '🏠' },
-    { ruta: '/products', texto: 'Productos', icono: '📦' },
-    { ruta: '/categories', texto: 'Categorías', icono: '🏷️' },
-    { ruta: '/sales', texto: 'Ventas', icono: '📈' },
+    { ruta: '/', texto: 'Inicio', Icono: IconoInicio },
+    { ruta: '/products', texto: 'Productos', Icono: IconoProductos },
+    { ruta: '/categories', texto: 'Categorías', Icono: IconoCategorias },
+    { ruta: '/sales', texto: 'Ventas', Icono: IconoVentas },
 ];
 
 // Menú lateral con la navegación de la app.
@@ -40,7 +41,7 @@ function Sidebar({ abierto, cerrarMenu }) {
                     // NavLink agrega la clase "active" cuando la ruta coincide con la URL actual.
                     // "end" hace que "/" solo quede activo en el inicio (y no en todas las rutas)
                     <NavLink key={opcion.ruta} to={opcion.ruta} end={opcion.ruta === '/'} onClick={cerrarMenu}>
-                        <span>{opcion.icono}</span> {opcion.texto}
+                        <opcion.Icono /> {opcion.texto}
                     </NavLink>
                 ))}
             </nav>
