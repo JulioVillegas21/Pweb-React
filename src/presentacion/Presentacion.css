@@ -31,14 +31,19 @@
     font-family: var(--pres-fuente);
     -webkit-font-smoothing: antialiased;
     letter-spacing: -0.01em;
-    /* Fondo: un halo azul muy suave arriba + una grilla fina, casi imperceptible */
+    /* Fondo: un halo azul muy suave arriba. La grilla de puntos la dibuja el componente DotGrid */
     background-color: var(--pres-fondo);
-    background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(41, 151, 255, 0.16), transparent 70%),
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 100% 100%, 56px 56px, 56px 56px;
+    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(41, 151, 255, 0.16), transparent 70%);
     background-attachment: fixed;
+}
+
+/* Capa de la grilla de puntos (React Bits · DotGrid): fija, detrás de todo el contenido.
+   z-index -1 dentro de .pres: queda arriba del fondo negro pero debajo de todo lo demás */
+.pres-fondo-puntos {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
 }
 
 .pres,

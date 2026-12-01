@@ -65,6 +65,8 @@ del proyecto en 6 flujos: inicio de la tienda, login con JWT, petición protegid
 - **Modo en vivo** (tecla **V** o botón en la portada): muestra las peticiones REALES que recibe ProgWeb
   viajando por las capas, con status, milisegundos y el SQL que ejecutaron. Tiene un QR para entrar a la tienda
   desde el celular (misma red Wi‑Fi). Los datos llegan por el WebSocket de ProgWeb (`middlewares/trazas.js`).
+- **Fondo DotGrid** (componente de [React Bits](https://reactbits.dev), en `componentes/DotGrid/`): grilla de puntos
+  con WebGL que se ilumina y se mueve con el mouse; un click lanza una onda. Sin dependencias extra.
 - Atajos: **← →** pasos · **Enter** código · **P** autoplay · **V** en vivo · **1–6** flujos · **Esc** volver.
 - Todo está en `src/presentacion/` (componentes y CSS propios con prefijo `pres-`) y se carga aparte con `lazy`.
 - Los fragmentos de código están copiados en `src/presentacion/datos/codigo.json` (archivo + número de línea);

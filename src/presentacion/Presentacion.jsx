@@ -4,6 +4,7 @@ import Escena from './componentes/Escena';
 import PanelCodigo from './componentes/PanelCodigo';
 import DemoJwt from './componentes/DemoJwt';
 import EnVivo from './componentes/EnVivo';
+import DotGrid from './componentes/DotGrid/DotGrid';
 import { flujos } from './datos/flujos';
 import { DURACION_AUTOPLAY } from './datos/config';
 import './Presentacion.css';
@@ -113,6 +114,20 @@ function Presentacion() {
 
     return (
         <div className="pres">
+            {/* Fondo vivo: grilla de puntos que reacciona al mouse y a los clicks (React Bits) */}
+            <div className="pres-fondo-puntos" aria-hidden="true">
+                <DotGrid
+                    dotSize={3}
+                    gap={24}
+                    baseColor="#38383e"
+                    activeColor="#2997ff"
+                    proximity={150}
+                    glow={0.7}
+                    fade={0.35}
+                    shockRadius={360}
+                />
+            </div>
+
             {enVivo ? (
                 <EnVivo onCerrar={() => setEnVivo(false)} />
             ) : flujo ? (
