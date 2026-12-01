@@ -1,0 +1,293 @@
+/* Detalle de una petición del modo en vivo (pestañas: Cómo se armó, Request, Response, SQL).
+   Usa las variables de .pres (Presentacion.css): fondo negro, grafito, acento azul y monoespaciada. */
+
+.pres-detalle {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--pres-borde);
+    border-radius: 16px;
+    background: var(--pres-superficie);
+    overflow: hidden;
+}
+
+/* ---------- Pestañas ---------- */
+.pres-detalle-pestanas {
+    display: flex;
+    gap: 4px;
+    padding: 8px 8px 0;
+    border-bottom: 1px solid var(--pres-borde);
+    overflow-x: auto;
+}
+
+.pres-detalle-pestana {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--pres-texto-3);
+    font: inherit;
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.pres-detalle-pestana:hover {
+    color: var(--pres-texto);
+}
+
+.pres-detalle-pestana-activa {
+    border-bottom-color: var(--pres-azul);
+    color: var(--pres-texto);
+}
+
+.pres-detalle-cantidad {
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--pres-azul-suave);
+    color: var(--pres-azul);
+    font-family: var(--pres-mono);
+    font-size: 11px;
+    text-align: center;
+}
+
+.pres-detalle-contenido {
+    max-height: 460px;
+    padding: 18px 22px 22px;
+    overflow: auto;
+    animation: pres-aparecer 0.35s var(--pres-curva) both;
+}
+
+.pres-detalle-sqls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ---------- Cómo se armó (línea de tiempo) ---------- */
+.pres-armado {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Línea vertical que une los pasos */
+.pres-armado::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 79px;
+    width: 1px;
+    background: var(--pres-linea);
+}
+
+.pres-armado-paso {
+    --color-rol: var(--pres-texto-3);
+    position: relative;
+    display: grid;
+    grid-template-columns: 64px 96px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 7px 0;
+    animation: pres-aparecer 0.4s var(--pres-curva) both;
+}
+
+/* Punto sobre la línea */
+.pres-armado-paso::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 75px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-rol);
+    box-shadow: 0 0 0 3px var(--pres-superficie);
+}
+
+.pres-armado-tiempo {
+    padding-top: 2px;
+    color: var(--pres-texto-4);
+    font-family: var(--pres-mono);
+    font-size: 12px;
+    text-align: right;
+}
+
+.pres-armado-rol {
+    justify-self: start;
+    margin-left: 22px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--color-rol) 15%, transparent);
+    color: var(--color-rol);
+    font-family: var(--pres-mono);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pres-armado-texto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    min-width: 0;
+    color: var(--pres-texto-2);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.pres-armado-texto strong {
+    color: var(--pres-texto);
+    font-weight: 600;
+}
+
+.pres-armado-texto code {
+    color: var(--pres-texto);
+    font-family: var(--pres-mono);
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.pres-armado-desc {
+    flex-basis: 100%;
+    color: var(--pres-texto-3);
+    font-size: 13px;
+}
+
+.pres-armado-texto .pres-vivo-sql {
+    flex-basis: 100%;
+    padding: 6px 10px;
+    font-size: 12px;
+    animation: none;
+}
+
+/* Un color por rol */
+.pres-armado-llega,
+.pres-armado-enviada {
+    --color-rol: var(--pres-azul);
+}
+
+.pres-armado-middleware {
+    --color-rol: #a1a1a6;
+}
+
+.pres-armado-router,
+.pres-armado-ruta {
+    --color-rol: #ff9f0a;
+}
+
+.pres-armado-controller {
+    --color-rol: #30d158;
+}
+
+.pres-armado-sql {
+    --color-rol: #c678dd;
+}
+
+.pres-armado-respuesta {
+    --color-rol: #64d2ff;
+}
+
+/* ---------- Request / Response ---------- */
+.pres-http {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.pres-http-linea {
+    margin: 0;
+    color: var(--pres-texto);
+    font-family: var(--pres-mono);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.pres-http-headers {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 10px;
+    background: #0b0b0c;
+    font-family: var(--pres-mono);
+    font-size: 12.5px;
+    line-height: 1.7;
+}
+
+.pres-http-headers div {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pres-http-headers dt {
+    flex-shrink: 0;
+    color: var(--pres-azul);
+}
+
+.pres-http-headers dd {
+    margin: 0;
+    min-width: 0;
+    color: var(--pres-texto-2);
+    word-break: break-all;
+}
+
+.pres-http-subtitulo {
+    margin: 8px 0 0;
+    color: var(--pres-texto-4);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.pres-http-body {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--pres-borde);
+    border-radius: 10px;
+    background: #0b0b0c;
+    color: var(--pres-texto-2);
+    font-family: var(--pres-mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.pres-http-html {
+    max-height: 260px;
+    overflow: auto;
+}
+
+.pres-http-nota {
+    margin: 0;
+    color: var(--pres-texto-4);
+    font-size: 12px;
+}
+
+/* Colores del JSON (tema One Dark, como el SQL) */
+.pres-json-clave {
+    color: #61afef;
+}
+
+.pres-json-texto {
+    color: #98c379;
+}
+
+.pres-json-numero {
+    color: #d19a66;
+}
+
+.pres-json-literal {
+    color: #c678dd;
+}
