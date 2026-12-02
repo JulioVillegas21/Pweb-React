@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Icono from './Icono';
 import Fragmento from './Fragmento';
 import { pasos, filtrar, NODOS, CABLES, EVENTOS } from '../datos/reactPorDentro';
@@ -140,6 +140,17 @@ function ReactPorDentro({ onCerrar }) {
     const escena = libre || paso;
     const renders = libre ? libre.renders : rendersHasta(pasoIdx);
     const pulso = libre ? libre.pulso : pasoIdx;
+    const idCodigo = (libre ? pasos[libre.cambio === 'layout' ? 6 : 2] : paso).codigo;
+
+    // Si el código no entra entero, lo desplazamos para que se vean las líneas resaltadas del paso
+    const cajaCodigo = useRef(null);
+    useEffect(() => {
+        const caja = cajaCodigo.current;
+        const primera = caja && caja.querySelector('.pres-linea-importante');
+        if (!primera) return;
+        const arriba = primera.getBoundingClientRect().top - caja.getBoundingClientRect().top + caja.scrollTop;
+        caja.scrollTo({ top: Math.max(0, arriba - 60), behavior: 'smooth' });
+    }, [idCodigo]);
 
     function irAPaso(i) {
         setLibre(null);
@@ -246,8 +257,8 @@ function ReactPorDentro({ onCerrar }) {
                             </div>
                         </>
                     )}
-                    <div className="rpd-codigo">
-                        <Fragmento id={(libre ? pasos[libre.cambio === 'layout' ? 6 : 2] : paso).codigo} />
+                    <div className="rpd-codigo" ref={cajaCodigo}>
+                        <Fragmento id={idCodigo} />
                     </div>
                 </section>
             </div>
