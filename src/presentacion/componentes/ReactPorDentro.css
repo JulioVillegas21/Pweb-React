@@ -7,7 +7,9 @@
     --rpd-estado: #ff9f0a;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    /* Ocupa justo la pantalla: así el código de la derecha puede estirarse hasta la barra de pasos */
+    height: 100vh;
+    min-height: 620px;
 }
 
 /* Centrado en la barra (deja el logo a la izquierda y la X a la derecha, como el modo en vivo) */
@@ -23,6 +25,8 @@
     grid-template-columns: minmax(250px, 380px) 560px minmax(260px, 1fr);
     gap: 24px;
     padding: 24px 28px 12px;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
     align-items: start;
 }
 
@@ -500,8 +504,15 @@
     font-style: normal;
 }
 
+/* El código ocupa todo el alto que queda en la columna (con scroll solo si no entra) */
+.rpd-explicacion {
+    align-self: stretch;
+    min-height: 0;
+}
+
 .rpd-codigo {
-    max-height: 300px;
+    flex: 1;
+    min-height: 160px;
     overflow: auto;
     border-radius: 12px;
 }
@@ -573,6 +584,15 @@
 
 /* Pantallas angostas: las columnas una debajo de la otra */
 @media (max-width: 1180px) {
+    .rpd {
+        height: auto;
+    }
+
+    .rpd-codigo {
+        flex: none;
+        max-height: 460px;
+    }
+
     .rpd-cuerpo {
         grid-template-columns: minmax(0, 1fr) 560px;
     }
@@ -587,4 +607,16 @@
         grid-template-columns: minmax(0, 1fr);
         overflow-x: auto;
     }
+}
+
+/* Código más compacto en esta sección: entran más líneas sin scroll */
+.rpd-codigo .pres-codigo {
+    padding: 8px 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.rpd-codigo .pres-linea-numero {
+    width: 44px;
+    padding-right: 14px;
 }
